@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { copyFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { parseHTML } from 'linkedom'
 import { copy } from './content.js'
@@ -16,8 +17,25 @@ const tasks = ['chart', 'theme', 'mail']
 const paths = { home: '', demo: 'demo/', compare: 'openai-skydive/' }
 const urls = []
 
+function versionAssets(html, root) {
+  const localAsset = /((?:href|src)="(?:\.\.\/|\/)?)([\w.-]+\.(?:css|js))(?:\?v=[\da-f]+)?"/g
+  return html.replace(localAsset, (_, prefix, file) => {
+    const hash = createHash('sha256').update(readFileSync(root + '/' + file)).digest('hex').slice(0, 12)
+    return `${prefix}${file}?v=${hash}"`
+  })
+}
+
+// GitHub Pages serves the checked-in HTML, including relative paths for offline use.
+for (const {path} of locales) {
+  const file = '../docs' + path + 'index.html'
+  const html = read(file)
+  const versioned = versionAssets(html, '../docs')
+  if (versioned !== html) writeFileSync(file, versioned)
+}
+
 rmSync('dist', {recursive: true, force: true})
 cpSync('public', 'dist', {recursive: true})
+writeFileSync('dist/404.html', versionAssets(read('dist/404.html'), 'dist'))
 mkdirSync('dist/assets')
 for (const asset of ['icon.svg', 'icon.webp', 'icon-dark.webp', 'harbor.webp', 'openskydive-social.jpg']) {
   copyFileSync('../docs/assets/' + asset, 'dist/assets/' + asset)
@@ -44,7 +62,7 @@ const githubIcon = `<svg viewBox="0 0 24 24" aria-hidden="true" width="21" heigh
   <path fill="currentColor" stroke="none" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54l-.02-2.07c-3.09.66-3.74-1.31-3.74-1.31-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.14 1.71 1.14 1 1.72 2.62 1.22 3.25.93.1-.72.4-1.21.71-1.49-2.46-.28-5.05-1.23-5.05-5.49 0-1.21.43-2.2 1.14-2.98-.12-.28-.49-1.41.11-2.94 0 0 .93-.29 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.43 3.05-1.14 3.05-1.14.6 1.53.23 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.27-2.6 5.21-5.07 5.48.4.35.75 1.02.75 2.06l-.01 3.05c0 .3.2.64.76.53A11.1 11.1 0 0 0 12 .9Z"/>
 </svg>`
 const play = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8a1.2 1.2 0 0 1 1.8-1l9 5.2a1.2 1.2 0 0 1 0 2l-9 5.2a1.2 1.2 0 0 1-1.8-1z"/></svg>'
-const globe = english.querySelector('.languages svg').outerHTML
+const translateIcon = english.querySelector('.languages svg').outerHTML
 const menu = '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M2 5h18M2 11h18M2 17h18"/></svg>'
 
 function header(locale, page, ui, docs) {
@@ -59,7 +77,7 @@ function header(locale, page, ui, docs) {
     <nav class="desktop">${links}</nav>
     <div class="tools">
       <details class="picker">
-        <summary aria-label="${name}">${globe}<span>${name}</span></summary>
+        <summary aria-label="${name}">${translateIcon}<span>${name}</span></summary>
         <div class="popover">${locales.map(l => `<a dir="auto" lang="${l.lang}" hreflang="${l.lang}" href="${l.path}${paths[page]}" ${l === locale ? 'aria-current="page"' : ''}>${l.name}</a>`).join('')}</div>
       </details>
       <a class="repo" href="${github}" aria-label="GitHub">${githubIcon}</a>
@@ -216,7 +234,7 @@ function renderPage(locale, page) {
 </html>`
   const dir = 'dist' + path + paths[page]
   mkdirSync(dir, {recursive: true})
-  writeFileSync(dir + 'index.html', html)
+  writeFileSync(dir + 'index.html', versionAssets(html, 'dist'))
   urls.push(url)
 }
 

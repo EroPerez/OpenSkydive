@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { parseHTML } from 'linkedom'
 import { copy } from './content.js'
 
@@ -18,7 +20,26 @@ assert(read('/robots.txt').includes('Sitemap: ' + origin + '/sitemap.xml'))
 const titles = new Set()
 const descriptions = new Set()
 const releases = new Set()
+
+function checkAssets(doc, dir) {
+  const assets = doc.querySelectorAll('link[rel=stylesheet], script[src]')
+  assert(doc.querySelector('link[rel=stylesheet]'), dir)
+  for (const asset of assets) {
+    const ref = asset.getAttribute('href') || asset.getAttribute('src')
+    const [path, query] = ref.split('?')
+    const digest = createHash('sha256').update(readFileSync(join(dir, path))).digest('hex').slice(0, 12)
+    assert.equal(query, 'v=' + digest, ref)
+  }
+}
+
+checkAssets(parseHTML(read('/404.html')).document, 'dist')
+for (const locale of locales) {
+  const dir = join('../docs', locale === 'en' ? '' : locale)
+  const { document } = parseHTML(readFileSync(join(dir, 'index.html'), 'utf8'))
+  checkAssets(document, dir)
+}
 for (const [url, doc] of pages) {
+  checkAssets(doc, 'dist')
   const lang = doc.documentElement.lang
   const description = doc.querySelector('meta[name=description]').content
   const schema = JSON.parse(doc.querySelector('[type="application/ld+json"]').textContent)
@@ -42,7 +63,7 @@ for (const [url, doc] of pages) {
   assert.equal(schema.inLanguage, lang)
   assert.equal(schema.description, description)
   assert(doc.querySelector('footer a[href^="https://ullrai.github.io/OpenSkydive/"]'), url)
-  assert(doc.querySelector('script[src="/analytics.js"]'), url)
+  assert(doc.querySelector('script[src^="/analytics.js?v="]'), url)
   titles.add(doc.title)
   descriptions.add(description)
 

@@ -6,6 +6,8 @@ The build outputs static home, demo and comparison pages for each language in th
 
 The sky illustrations and task strip in `public/` were generated with OpenAI ImageGen using the [project banner](../docs/assets/openskydive.webp) as visual reference. The site serves Inter locally and ships its license.
 
+The build adds `?v=<hash>` to local CSS and JavaScript URLs using the first 12 hex digits of each file’s SHA-256. Run `npm run build` after changing these assets and commit updated Pages HTML alongside them. The production demo uses its own hashes because the build rewrites asset paths.
+
 ## Hosting
 
 Use the repository root as the Coolify Dockerfile build context on Coolify-US-1. Nginx listens on port 8080. Use `http://127.0.0.1:8080/healthz` for the container health check. Route both HTTPS hosts through Cloudflare to the verified US-1 ingress. The canonical host is `openskydive.run`. The www host redirects to the same path and query on the apex domain.
