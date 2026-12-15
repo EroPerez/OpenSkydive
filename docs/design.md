@@ -2,6 +2,8 @@
 
 [Product requirements](PRD.md) · [Skydive observations](skydive.md) · [Try the three tasks](https://openskydive.run/) · [SwiftUI source](screens/Render.swift)
 
+The screenshots are studies. See the [0.1 controls and supported actions](mac.md) for the running client. The shipped control keeps the mic and menu within reach when collapsed.
+
 ## Keep the app in front
 
 The work surface belongs to the app being used. A compact control sits above it. Mark the next control in place, make a requested change in the app and let the result speak for itself. Keep task selection and example instructions outside the desktop on the website. The Mac client has no permanent transcript or task rail.

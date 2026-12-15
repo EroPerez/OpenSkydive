@@ -25,6 +25,15 @@ Start once with a light system preference and once with dark. Check the header, 
 
 On the hosted page, allow analytics and verify one pageview for the OpenSkydive site. Check that a query string and hash are omitted. Typing, changing tasks and reviewing the draft should add no content events. Only HTTPS pages on `openskydive.run` and `www.openskydive.run` may load the tracker. Verify that local files, localhost and preview hosts skip it.
 
+## Native checks available now
+
+Run `swift test` and [package the Mac app](mac.md). Tests use a synthetic desktop, delayed model replies, simulated partial speech and an isolated random Keychain service. They cover request framing, bounds, action restrictions, correction and takeover, access revocation, failed receipts, checkpoint resume, text review, draft revision and offline chart timing.
+
+1. In a new build, use offline practice without granting permissions. Check the highlighted picker. Request bars and immediately redirect the legend to the right. Wait six seconds. Repeat and move into the plot to pause. Resume or stop with double Esc.
+2. Verify that the wing focuses a text field and Return submits. Try a shortcut conflict, custom model ID, unavailable screen access and denied voice. Confirm the text field remains usable.
+3. With an authorized key, test the app icon first. In a clean account grant screen access and check that a question points without changing state. Grant Accessibility for a follow-up. Move the window before dispatch. Try a real scroll, an insertion in an empty test document and an email preview using example.com. Do not send.
+4. Set a one-request checkpoint and start a multi-step action. Check that the next observation waits for Resume. Interrupt with text and speech separately. Lock, hide and quit while the assistant is working and check macOS capture indicators.
+
 ## Native release gates
 
 These tests are planned for the Mac runtime. A rendered study does not pass a runtime gate.

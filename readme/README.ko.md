@@ -41,7 +41,7 @@
 
 ## Mac에 설치할 수 있나요?
 
-기본 앱은 아직 설계 단계라 설치 파일이 없습니다. 첫 버전은 [SayKuku](https://github.com/UllrAI/SayKuku)의 플로팅 패널과 음성 녹음, 단축키 기능을 활용할 예정입니다. [SayKuku → OpenSkydive](../docs/saykuku.md) · [개인정보 및 방문 통계](../docs/privacy.md)
+macOS 14 이상에서 [Mac 미리 보기 버전](../docs/mac.md)을 소스에서 빌드할 수 있습니다. 오프라인으로 차트 편집을 연습한 다음 OpenRouter 키를 설정하면 음성이나 텍스트로 화면 안내와 작업을 요청할 수 있습니다. [SayKuku → OpenSkydive](../docs/saykuku.md) · [개인정보 및 방문 통계](../docs/privacy.md)
 
 ## 오프라인에서 실행하려면 어떻게 하나요?
 

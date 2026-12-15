@@ -12,7 +12,14 @@ OpenSkydive is an independent, open-source alternative to OpenAI Skydive for mac
 
 **[Try the browser demo](https://openskydive.run/demo/)** · [Product requirements](docs/PRD.md) · [Comparison](https://openskydive.run/openai-skydive/) · [Mac interface](docs/design.md) · [Architecture](docs/architecture.md)
 
-The browser prototype runs three built-in tasks. No account, API key, microphone or screen access is needed. The native Mac app is in design. There is no installer yet.
+Build the [Mac preview](docs/mac.md) from source on macOS 14+. Try the offline chart, then add your OpenRouter key for voice, screen guidance and interruptible actions.
+
+```sh
+Scripts/package-app.sh
+open Build/OpenSkydive.app
+```
+
+The browser prototype runs three built-in tasks. No account, API key, microphone or screen access is needed.
 
 ## Try changing your mind halfway through
 
@@ -51,14 +58,14 @@ open docs/index.html  # macOS
 
 [OpenAI Skydive](https://openai.com/index/meet-skydive/) lets people guide a Mac by voice or text and redirect actions in progress. We used its [Mac guide](https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac) to design the chart and appearance tasks. [Our research](docs/skydive.md) separates observed behavior from OpenSkydive design choices.
 
-| Capability | Browser today | Planned Mac client |
+| Capability | Browser today | Mac preview |
 | --- | --- | --- |
-| Screen guidance | Pointers over sample windows | Identify controls on a permitted display |
+| Screen guidance | Pointers over sample windows | Point to controls in the front window |
 | Voice and text | Input states, English presets and typed keywords | Streaming speech and typed corrections in one session |
-| App control | Local changes to a chart, appearance and a draft | Observe, click, scroll, type and verify across supported apps |
-| Model and privacy | No inference or access to other apps | Choose a provider, review its data scope and confirm external actions |
+| App control | Local changes to a chart, appearance and a draft | Check named controls, scroll, review text insertions and open mail drafts |
+| Model and privacy | No inference or access to other apps | Choose a vision model on OpenRouter. Send mail manually. |
 
-The first native version will adapt [SayKuku](https://github.com/UllrAI/SayKuku) for its floating panel, audio capture and shortcuts. See the [port plan](docs/saykuku.md), [permission design](docs/privacy.md) and [release checks](docs/testing.md).
+The first native version adapts [SayKuku](https://github.com/UllrAI/SayKuku) for its floating panel, audio capture and shortcuts. See the [adaptation notes](docs/saykuku.md), [permission design](docs/privacy.md) and [release checks](docs/testing.md).
 
 ## What stays on your device?
 
@@ -69,8 +76,8 @@ The demo runs a [local state machine](docs/prototype.js). It uses sample windows
 | Stage | What to look for |
 | --- | --- |
 | Available now | Three offline browser tasks, [SwiftUI interface studies](docs/design.md) and reproducible [interaction checks](docs/testing.md) |
-| Mac proof of concept | Planned screen guidance in a controlled app, typed commands and permission handling |
-| Private alpha | Planned voice input, interruptible edits and a test mailbox with a review step |
+| Mac source preview | Window guidance, on-device speech, typed corrections and checked app actions |
+| Private alpha | Verify app compatibility, interruption timing and draft handoff with a test mailbox |
 
 See the [release criteria](docs/PRD.md#milestones-and-release-gates) for the checks required at each stage.
 

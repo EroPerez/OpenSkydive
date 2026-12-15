@@ -10,7 +10,14 @@
 
 [官方網站](https://openskydive.run/zh-tw/) · **[線上體驗](https://openskydive.run/zh-tw/demo/)** · [互動研究](../docs/skydive.md) · [產品需求](../docs/PRD.md) · [功能比較](https://openskydive.run/zh-tw/openai-skydive/) · [介面設計](../docs/design.md) · [技術架構](../docs/architecture.md)
 
-網頁提供三個預設任務，不需要帳號、API 金鑰、麥克風或螢幕錄製權限。原生 Mac App 還在設計階段，目前沒有安裝檔。
+網頁提供三個預設任務，不需要帳號、API 金鑰、麥克風或螢幕錄製權限。
+
+在 macOS 14 以上可從原始碼[建置 Mac 預覽版](../docs/mac.md)。先離線練習修改圖表，再設定 OpenRouter 金鑰，用語音或文字詢問操作方式，執行中也能改口。
+
+```sh
+Scripts/package-app.sh
+open Build/OpenSkydive.app
+```
 
 ## 試著在操作途中改口
 
@@ -51,7 +58,7 @@ open docs/index.html  # macOS
 | App 操作 | 在網頁中調整圖表、外觀與草稿 | 在支援的 App 之間點選、捲動、輸入並核對結果 |
 | 模型與隱私 | 不呼叫模型，也不存取其他 App | 自選模型服務，檢視資料範圍，寄出前確認 |
 
-首版預計以 [SayKuku](https://github.com/UllrAI/SayKuku) 的浮動視窗、音訊擷取和快速鍵為基礎。詳見[改造計畫](../docs/saykuku.md)、[權限設計](../docs/privacy.md)和[驗收項目](../docs/testing.md)。
+首版以 [SayKuku](https://github.com/UllrAI/SayKuku) 的浮動視窗、音訊擷取和快速鍵為基礎。詳見[改造計畫](../docs/saykuku.md)、[權限設計](../docs/privacy.md)和[驗收項目](../docs/testing.md)。
 
 ## 專案導覽
 

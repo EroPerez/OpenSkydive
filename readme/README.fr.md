@@ -41,7 +41,7 @@ Avec votre accord, [OpenAI Skydive](https://openai.com/index/meet-skydive/) peut
 
 ## Peut-on installer OpenSkydive sur Mac ?
 
-L’app native est encore en cours de conception. Il n’y a pas encore de programme d’installation. La première version s’appuiera sur le panneau flottant, la capture audio et les raccourcis clavier de [SayKuku](https://github.com/UllrAI/SayKuku). [SayKuku → OpenSkydive](../docs/saykuku.md) · [Confidentialité et mesure d’audience](../docs/privacy.md)
+Sous macOS 14 ou ultérieur, compilez la [version préliminaire pour Mac](../docs/mac.md). Essayez le graphique hors ligne, puis ajoutez une clé OpenRouter pour demander de l’aide et corriger une action à la voix ou au clavier. [SayKuku → OpenSkydive](../docs/saykuku.md) · [Confidentialité et mesure d’audience](../docs/privacy.md)
 
 ## Comment utiliser le prototype hors ligne ?
 

@@ -41,7 +41,7 @@ Dengan izin Anda, [OpenAI Skydive](https://openai.com/index/meet-skydive/) dapat
 
 ## Apakah OpenSkydive sudah bisa diinstal di Mac?
 
-Aplikasi Mac masih dalam tahap desain dan belum tersedia untuk diunduh. Versi pertama direncanakan memakai panel mengambang, perekaman suara, dan pintasan dari [SayKuku](https://github.com/UllrAI/SayKuku). [SayKuku → OpenSkydive](../docs/saykuku.md) · [Privasi dan analitik](../docs/privacy.md)
+Di macOS 14 atau lebih baru, Anda dapat mengompilasi [versi pratinjau Mac](../docs/mac.md). Coba grafik secara luring, lalu tambahkan kunci OpenRouter untuk meminta panduan dan mengoreksi tindakan lewat suara atau teks. [SayKuku → OpenSkydive](../docs/saykuku.md) · [Privasi dan analitik](../docs/privacy.md)
 
 ## Coba tanpa internet
 

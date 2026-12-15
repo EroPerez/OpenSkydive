@@ -2,7 +2,17 @@
 
 [PRD](PRD.md) · [Adapting SayKuku](saykuku.md) · [Privacy](privacy.md) · [Verification](testing.md)
 
-This is the proposed macOS runtime. The browser uses a small local state machine in [prototype.js](prototype.js). The SwiftUI renderer draws fixed studies. Neither implements the services below.
+## Version 0.1 runtime
+
+[App](../Sources/OpenSkydive/App.swift) owns the menu, events and windows. [Session](../Sources/OpenSkydive/Session.swift) serializes task state on the main actor. Each correction cancels the worker and advances a revision. The coordinator checks cancellation after asynchronous work and validates the window and permissions before dispatch. Explicitly named app changes are resolved locally. Navigation from partial speech is limited to opening a supported app.
+
+[MacDesktop](../Sources/OpenSkydive/Desktop.swift) binds the coordinator to ScreenCaptureKit, Accessibility and OpenRouter. The local stream retains the latest complete frame. A decision uses one JPEG and the supported controls observed in the window. [OpenRouter](../Sources/OpenSkydive/OpenRouter.swift) accepts a closed JSON vocabulary. A proposed press must also match an actual allowed accessibility element. Text insertion requires review. The executor checks the AX result. For controls without readable state, a changed frame and positive visual verification are required before proceeding. A failed or unclear dispatch stops the loop.
+
+[Voice](../Sources/OpenSkydive/Voice.swift) starts on demand, streams buffers into local Speech recognition and keeps partial transcripts separate from typed input. The browser uses [prototype.js](prototype.js) independently.
+
+## Target architecture
+
+The following design also covers future external effects and approval receipts. Version 0.1 has no mail send executor, background automation or persistent task store.
 
 ## Component boundaries
 

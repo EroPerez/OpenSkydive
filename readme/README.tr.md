@@ -41,7 +41,7 @@ Duraklatmak için işaretçiyi çalışma penceresine taşıyın. Devam etmek i�
 
 ## OpenSkydive’ı Mac’e yükleyebilir miyim?
 
-Mac uygulaması tasarım aşamasında. Henüz bir kurulum paketi yok. İlk sürümde [SayKuku](https://github.com/UllrAI/SayKuku) projesinin kayan panelini, ses kaydını ve kısayollarını uyarlamayı planlıyoruz. [SayKuku → OpenSkydive](../docs/saykuku.md) · [Gizlilik ve ziyaret istatistikleri](../docs/privacy.md)
+macOS 14 ve üstünde [Mac önizlemesini](../docs/mac.md) kaynak koddan derleyebilirsiniz. Grafiği çevrimdışı deneyin. Sesle veya yazıyla yardım istemek ve işlemleri yönlendirmek için OpenRouter anahtarınızı ekleyin. [SayKuku → OpenSkydive](../docs/saykuku.md) · [Gizlilik ve ziyaret istatistikleri](../docs/privacy.md)
 
 ## Çevrimdışı deneyin
 

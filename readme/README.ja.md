@@ -10,7 +10,14 @@
 
 [公式サイト](https://openskydive.run/ja/) · **[ブラウザで試す](https://openskydive.run/ja/demo/)** · [製品要件](../docs/PRD.md) · [機能比較](https://openskydive.run/ja/openai-skydive/) · [画面設計](../docs/design.md) · [アーキテクチャ](../docs/architecture.md)
 
-ブラウザ版では、あらかじめ用意した 3 つの操作を試せます。アカウント、API キー、マイクや画面収録の許可は不要です。Mac 向けのネイティブアプリは設計段階で、インストーラはまだありません。
+ブラウザ版では、あらかじめ用意した 3 つの操作を試せます。アカウント、API キー、マイクや画面収録の許可は不要です。
+
+macOS 14 以降ではソースから [Mac プレビュー版](../docs/mac.md)をビルドできます。オフラインでグラフの編集を試し、OpenRouter の API キーを設定すると、音声や文字で画面の案内や操作を依頼できます。
+
+```sh
+Scripts/package-app.sh
+open Build/OpenSkydive.app
+```
 
 ## 途中で指示を変えてみる
 
@@ -51,7 +58,7 @@ open docs/index.html  # macOS
 | アプリの操作 | ページ内でグラフ、外観、下書きを変更する | 対応アプリでクリック、スクロール、入力を行い、結果を確認する |
 | モデルとプライバシー | モデルの呼び出しや他のアプリへのアクセスはない | モデルを選び、共有範囲や送信内容を確認する |
 
-初版は [SayKuku](https://github.com/UllrAI/SayKuku) のフローティングパネル、音声入力、ショートカットを活用する予定です。[移植計画](../docs/saykuku.md)、[権限の設計](../docs/privacy.md)、[検証項目](../docs/testing.md)をご覧ください。
+初版は [SayKuku](https://github.com/UllrAI/SayKuku) のフローティングパネル、音声入力、ショートカットを活用しています。[移植計画](../docs/saykuku.md)、[権限の設計](../docs/privacy.md)、[検証項目](../docs/testing.md)をご覧ください。
 
 ## 開発資料
 

@@ -6,7 +6,15 @@ The [web experience](index.html) runs static examples. It does not request scree
 
 The HTTPS site at `openskydive.run` uses Umami at `track.ullrai.com` for pageviews. It sends page and referrer information, screen dimensions and browser language. Query strings and fragments are excluded and the tracker respects Do Not Track. We do not instrument typed instructions, capture draft content or send task events. GitHub Pages and local copies skip the tracker entirely.
 
-## Proposed Mac permission flow
+## Mac preview 0.1
+
+The [native client](mac.md) uses only OpenRouter for hosted inference. Each decision sends one JPEG of the foreground window, which can include covered areas, the application identifier, supported control names and positions, instructions, recent task context, step receipts and any draft being revised. There may be multiple decisions per request. A planned app switch changes the window being shared. Audio stays in on-device recognition. A transcript is submitted after a pause. The connection test uses the app icon. Offline chart practice makes no model calls.
+
+Read [OpenRouter data collection](https://openrouter.ai/docs/guides/privacy/data-collection) and [provider policies](https://openrouter.ai/docs/guides/privacy/provider-logging) before use. Routing, pricing and retention depend on your account and model. Close sensitive content first. The protected-app list and secure field checks cannot detect every secret.
+
+The app stores its key in a bundle-specific Keychain service and explicit preferences in UserDefaults. Custom instructions persist and are included in model requests. Stop clears task context. Hide disconnects voice and stops capture. Lock or quit clears the session. No recording archive or app analytics are included. Draft handoff uses the system mail service and can trigger mail sync. Sending is manual.
+
+## Permission and release targets
 
 | Capability | When requested | If declined or revoked |
 | --- | --- | --- |

@@ -10,7 +10,14 @@
 
 **[中文官网](https://openskydive.run/zh/)** · [在线体验](https://openskydive.run/zh/demo/) · [对标调研](../docs/skydive.md) · [产品需求](../docs/PRD.md) · [功能对比](https://openskydive.run/zh/openai-skydive/) · [界面设计](../docs/design.md) · [技术架构](../docs/architecture.md)
 
-网页提供三个预设任务，无需账号、API 密钥、麦克风或屏幕权限。原生 Mac 客户端处于设计阶段，暂未发布安装包。
+网页提供三个预设任务，无需账号、API 密钥、麦克风或屏幕权限。
+
+在 macOS 14 及以上系统可从源码[构建 Mac 预览版](../docs/mac.md#中文使用说明)。先离线练习改图，再配置 OpenRouter 密钥，用语音或文字请求屏幕引导，操作途中也能改口。
+
+```sh
+Scripts/package-app.sh
+open Build/OpenSkydive.app
+```
 
 ## 试试在执行途中改口
 
@@ -49,14 +56,14 @@ open docs/index.html  # macOS
 
 [OpenAI Skydive](https://openai.com/index/meet-skydive/) 支持通过语音或文字操作 Mac，并在执行过程中改变方向。图表和深色模式两个场景取自 [Mac 使用指南](https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac)。[调研笔记](../docs/skydive.md)记录了官方交互、实机报道与我们的设计取舍。
 
-| 能力 | 当前网页 | 原生客户端计划 |
+| 能力 | 当前网页 | Mac 预览版 |
 | --- | --- | --- |
-| 屏幕引导 | 在示例窗口里标出控件 | 识别已授权屏幕上的控件 |
+| 屏幕引导 | 在示例窗口里标出控件 | 在前台窗口标注控件 |
 | 语音和文字 | 输入状态切换、英文预设和关键词 | 同一会话中持续接收语音和文字纠正 |
-| 应用操作 | 在网页里修改图表、外观和草稿 | 在支持的应用间点击、滚动、键入并核验结果 |
-| 模型和隐私 | 不调用模型，不访问其他应用 | 自选模型服务，明确数据范围，对外发送前确认 |
+| 应用操作 | 在网页里修改图表、外观和草稿 | 操作已支持的控件、滚动、核对文字插入和打开邮件草稿 |
+| 模型和隐私 | 不调用模型，不访问其他应用 | 通过 OpenRouter 选择视觉模型，邮件手动发送 |
 
-首版计划基于 [SayKuku](https://github.com/UllrAI/SayKuku) 改造悬浮窗、音频采集和快捷键。详见[改造方案](../docs/saykuku.md)、[权限设计](../docs/privacy.md)和[验收用例](../docs/testing.md)。
+首版基于 [SayKuku](https://github.com/UllrAI/SayKuku) 改造悬浮窗、音频采集和快捷键。详见[改造方案](../docs/saykuku.md)、[权限设计](../docs/privacy.md)和[验收用例](../docs/testing.md)。
 
 ## 哪些数据会离开设备？
 
@@ -67,8 +74,8 @@ open docs/index.html  # macOS
 | 阶段 | 内容 |
 | --- | --- |
 | 已可体验 | 三个可离线运行的网页任务、[SwiftUI 界面设计](../docs/design.md)和[可复现的交互用例](../docs/testing.md) |
-| Mac 原型计划 | 先在受控应用中验证屏幕引导、文字指令和权限处理 |
-| 内测计划 | 加入语音输入、可中断的编辑和使用测试邮箱的发送确认流程 |
+| Mac 源码预览版 | 窗口引导、本地语音识别、文字纠正和连续操作 |
+| 内测计划 | 验证不同应用的兼容性、中途改口和测试邮箱的草稿交接 |
 
 各阶段的发布条件见[里程碑与验收标准](../docs/PRD.md#milestones-and-release-gates)。
 

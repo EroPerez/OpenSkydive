@@ -8,7 +8,7 @@
 
 Ask for help in the Mac app you are using. See the relevant control, ask the assistant to act and change direction while it works. The document stays in view. A small control always tells you when the microphone is live and how to stop the task.
 
-The [browser prototype](https://openskydive.run/) implements three fixed tasks with page-local data. SwiftUI studies show the native layout. The requirements below describe the future client. No Mac build, model connection, microphone or system automation ships here.
+The [browser prototype](https://openskydive.run/) implements three fixed tasks with page-local data. SwiftUI studies show the native layout. The [Mac source preview](mac.md) implements a first pass through R1–R10. The requirements below remain release targets. Version 0.1 scopes capture to a front window, uses OpenRouter with local transcription, limits actions to supported controls, counts requests for checkpoints and hands drafts to the mail app for manual sending. The M1–M3 gates still require hardware and application testing.
 
 ## Who this serves
 

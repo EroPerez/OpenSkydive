@@ -41,7 +41,7 @@ Khi bạn cho phép, [OpenAI Skydive](https://openai.com/index/meet-skydive/) c�
 
 ## Đã có thể cài OpenSkydive trên Mac chưa?
 
-Ứng dụng Mac đang trong giai đoạn thiết kế, chưa có bộ cài. Phiên bản đầu dự kiến sẽ dùng bảng điều khiển nổi, tính năng thu âm và phím tắt của [SayKuku](https://github.com/UllrAI/SayKuku). [SayKuku → OpenSkydive](../docs/saykuku.md) · [Quyền riêng tư và thống kê](../docs/privacy.md)
+Trên macOS 14 trở lên, bạn có thể biên dịch [bản xem trước cho Mac](../docs/mac.md). Hãy thử chỉnh biểu đồ ngoại tuyến, rồi thêm khóa OpenRouter để yêu cầu hướng dẫn và điều chỉnh thao tác bằng giọng nói hoặc văn bản. [SayKuku → OpenSkydive](../docs/saykuku.md) · [Quyền riêng tư và thống kê](../docs/privacy.md)
 
 ## Thử ngoại tuyến
 

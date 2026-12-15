@@ -41,7 +41,7 @@ Con il tuo consenso, [OpenAI Skydive](https://openai.com/index/meet-skydive/) pu
 
 ## Posso installarlo sul Mac?
 
-L’app nativa è ancora in fase di progettazione e non è disponibile per il download. Per la prima versione prevediamo di adattare il pannello mobile, l’acquisizione audio e le scorciatoie da tastiera di [SayKuku](https://github.com/UllrAI/SayKuku). [SayKuku → OpenSkydive](../docs/saykuku.md) · [Privacy e statistiche di accesso](../docs/privacy.md)
+Da macOS 14 puoi compilare la [versione di anteprima per Mac](../docs/mac.md). Prova il grafico offline, poi aggiungi la chiave OpenRouter per chiedere indicazioni e correggere le azioni con la voce o il testo. [SayKuku → OpenSkydive](../docs/saykuku.md) · [Privacy e statistiche di accesso](../docs/privacy.md)
 
 ## Come si usa senza connessione?
 

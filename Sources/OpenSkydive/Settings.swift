@@ -1,0 +1,228 @@
+import AppKit
+import SwiftUI
+
+enum Access: String, CaseIterable {
+    case screen = "ScreenCapture"
+    case control = "Accessibility"
+    case mic = "Microphone"
+    case speech = "SpeechRecognition"
+
+    var title: String {
+        switch self {
+        case .screen: t("Screen Recording", "屏幕录制")
+        case .control: t("Accessibility", "辅助功能")
+        case .mic: t("Microphone", "麦克风")
+        case .speech: t("Speech Recognition", "语音识别")
+        }
+    }
+
+    @MainActor func open() {
+        if self == .screen, !CGPreflightScreenCaptureAccess() { _ = CGRequestScreenCaptureAccess() }
+        NSWorkspace.shared.open(
+            URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_\(rawValue)")!)
+    }
+}
+
+struct Wing: View {
+    @Environment(\.colorScheme) var scheme
+    var body: some View {
+        Image(
+            nsImage: Bundle.main.image(forResource: scheme == .dark ? "icon-dark" : "icon")
+                ?? NSApp.applicationIconImage
+        )
+        .resizable().interpolation(.high).clipShape(Circle())
+        .overlay(Circle().strokeBorder(.white.opacity(0.45), lineWidth: 1))
+    }
+}
+
+struct Settings: View {
+    @Bindable var session: Session
+    let save: () -> Void
+    @State private var key = ""
+    @State private var model = ""
+    @State private var custom = ""
+    @State private var feedback = ""
+    @State private var testing: Task<Void, Never>?
+    private var selected: String { model.isEmpty ? custom.trimmingCharacters(in: .whitespacesAndNewlines) : model }
+    private var trimmed: String { key.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 14) {
+                Wing().frame(width: 56, height: 56)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("OpenSkydive").font(.title.bold())
+                    Text(t("Ask where to click, then decide what to change.", "先问在哪儿改，再决定怎么改。")).foregroundStyle(
+                        .secondary)
+                }
+                Spacer()
+                Button(t("Try offline", "离线体验"), action: session.openSample)
+            }.padding(.horizontal, 24).padding(.vertical, 14)
+            Form {
+                Section {
+                    SecureField(
+                        t("API key", "API 密钥"), text: $key,
+                        prompt: Text(session.configured ? t("Saved in Keychain", "已存入钥匙串") : "sk-or-…")
+                    )
+                    .textFieldStyle(.roundedBorder)
+                    Picker(t("Vision model", "视觉模型"), selection: $model) {
+                        ForEach(OpenRouter.presets, id: \.self) { Text($0).tag($0) }
+                        Text(t("Custom…", "自定义…")).tag("")
+                    }
+                    if model.isEmpty {
+                        TextField(t("Model ID", "模型 ID"), text: $custom, prompt: Text("provider/model"))
+                            .textFieldStyle(.roundedBorder)
+                    }
+                    HStack {
+                        Link(t("Get a key", "获取密钥"), destination: URL(string: "https://openrouter.ai/keys")!)
+                        Link(t("Models & prices", "模型和价格"), destination: URL(string: "https://openrouter.ai/models")!)
+                        Spacer()
+                        if session.configured {
+                            Button(t("Forget key", "移除密钥"), role: .destructive) {
+                                do {
+                                    cancelTest()
+                                    try session.keychain.remove()
+                                    session.configured = false
+                                    UserDefaults.standard.removeObject(forKey: "model")
+                                    key = ""
+                                } catch { feedback = error.localizedDescription }
+                            }
+                        }
+                        Button(t("Test model", "测试模型"), action: test).disabled(testing != nil || !canUse)
+                    }
+                    if session.reportedCosts > 0 {
+                        LabeledContent(
+                            t("Reported cost this launch (USD)", "本次启动已报告费用（美元）"),
+                            value: String(format: "$%.5f", session.cost))
+                    }
+                    Stepper(
+                        t("Check in every \(session.checkpoint) requests", "每 \(session.checkpoint) 次请求确认一次"),
+                        value: $session.checkpoint, in: 1...100)
+                } header: {
+                    Text("OpenRouter")
+                } footer: {
+                    Text(
+                        t(
+                            "While working, each step sends the front window image (including covered areas), app ID, request, preferences and recent context to OpenRouter and its providers. Close sensitive content first. Tests send a sample image. Both may incur charges.",
+                            "执行期间，每一步都会将前台窗口图片（含被遮挡部分）、应用 ID、指令、自定义偏好和近期上下文发给 OpenRouter 及其服务商。请先关闭敏感内容。测试只发送示例图，两种请求都可能计费。"
+                        ))
+                }
+                Section {
+                    TextField(
+                        t("Custom instructions", "自定义指令"), text: $session.instructions,
+                        prompt: Text(t("Keep answers short", "回答尽量简短")), axis: .vertical
+                    )
+                    .lineLimit(1...3)
+                    .onChange(of: session.instructions) {
+                        session.instructions = String(session.instructions.prefix(1000))
+                    }
+                    Toggle(t("Keep keyboard focus after submitting", "提交后保留输入焦点"), isOn: $session.keepFocus)
+                    Picker(t("Drawing color", "标注颜色"), selection: $session.tint) {
+                        Text(t("Orange", "橙色")).tag("orange")
+                        Text(t("Blue", "蓝色")).tag("blue")
+                        Text(t("Pink", "粉色")).tag("pink")
+                    }
+                    Picker(
+                        t("Show or hide", "显示或隐藏"), selection: Binding(get: { session.shortcut }, set: session.register)
+                    ) {
+                        ForEach(Shortcut.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+                    }
+                    if session.conflict {
+                        Text(t("Shortcut in use. Choose another or use the menu bar.", "快捷键已被占用，请换一个或使用菜单栏。"))
+                            .foregroundStyle(.orange)
+                    }
+                    Picker(t("On-device speech", "本机语音识别"), selection: $session.locale) {
+                        Text("English (US)").tag("en-US")
+                        Text("普通话").tag("zh-CN")
+                    }
+                    Picker(t("Action speed", "操作速度"), selection: $session.pace) {
+                        ForEach(Pace.allCases, id: \.self) { Text($0.title).tag($0) }
+                    }
+                    HStack {
+                        ForEach(Access.allCases, id: \.self) { access in
+                            Button(access.title) { access.open() }
+                        }
+                    }.buttonStyle(.link)
+                } header: {
+                    Text(t("Controls & permissions", "操作与权限"))
+                } footer: {
+                    Text(
+                        t(
+                            "Use Screen Recording for guidance and Accessibility for actions. ⌘D in the input switches voice on or off. When listening, speech is submitted after a pause. No audio is uploaded.",
+                            "屏幕引导需要录屏权限，操作需要辅助功能权限。输入时按 ⌘D 开关语音。聆听时停顿后会自动提交文字，音频不上传。"))
+                }
+            }.formStyle(.grouped)
+            Divider()
+            HStack {
+                if testing != nil { ProgressView().controlSize(.small) }
+                Text(feedback).font(.callout).foregroundStyle(.secondary).lineLimit(2)
+                Spacer()
+                Button(t("Save & show control", "保存并显示悬浮窗"), action: commit)
+                    .keyboardShortcut(.defaultAction).disabled(!canUse || testing != nil)
+            }.padding(.horizontal, 20).frame(height: 62)
+        }
+        .frame(width: 570, height: 680)
+        .onAppear {
+            model = OpenRouter.presets.contains(session.model) ? session.model : ""
+            custom = model.isEmpty ? session.model : ""
+        }
+        .onChange(of: selected) { cancelTest() }
+        .onChange(of: key) { cancelTest() }
+        .onDisappear {
+            cancelTest()
+            key = ""
+        }
+    }
+
+    private var canUse: Bool {
+        OpenRouter.validModel(selected) && (!trimmed.isEmpty || session.configured)
+            && !trimmed.contains(where: \.isWhitespace)
+    }
+
+    private func cancelTest() {
+        testing?.cancel()
+        testing = nil
+        feedback = ""
+    }
+
+    private func test() {
+        feedback = t("Testing with the app icon…", "正在用应用图标测试…")
+        testing = Task {
+            defer { if !Task.isCancelled { testing = nil } }
+            do {
+                let secret = try trimmed.isEmpty ? session.keychain.read() ?? "" : trimmed
+                guard let icon = Bundle.main.image(forResource: "icon")?.tiffRepresentation,
+                    let data = NSBitmapImageRep(data: icon)?.representation(using: .jpeg, properties: [:])
+                else { throw Problem.invalid }
+                _ = try await OpenRouter(key: secret, model: selected).ask(
+                    "Describe this icon in three words.", image: data, context: "")
+                guard !Task.isCancelled else { return }
+                feedback = t("Vision request succeeded.", "视觉请求成功。")
+            } catch { if !Task.isCancelled { feedback = error.localizedDescription } }
+        }
+    }
+
+    private func commit() {
+        do {
+            if !trimmed.isEmpty {
+                try session.keychain.set(trimmed)
+            } else if try session.keychain.read() == nil {
+                session.configured = false
+                feedback = t("Enter an API key.", "请输入 API 密钥。")
+                return
+            }
+            session.model = selected
+            session.configured = true
+            let defaults = UserDefaults.standard
+            defaults.set(session.keepFocus, forKey: "keepFocus")
+            defaults.set(session.instructions, forKey: "instructions")
+            defaults.set(session.tint, forKey: "tint")
+            defaults.set(selected, forKey: "model")
+            defaults.set(session.locale, forKey: "locale")
+            defaults.set(session.pace.rawValue, forKey: "pace")
+            defaults.set(session.checkpoint, forKey: "checkpoint")
+            key = ""
+            save()
+        } catch { feedback = error.localizedDescription }
+    }
+}
