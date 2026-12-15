@@ -3,11 +3,11 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
 [Deutsch](README.de.md) · [Français](README.fr.md) · **Español** · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md)
 
-[![OpenSkydive · Un paracaidista sobre las nubes](docs/assets/openskydive.webp)](https://ullrai.github.io/OpenSkydive/es/)
+[![OpenSkydive · Un paracaidista sobre las nubes](docs/assets/openskydive.webp)](https://openskydive.run/es/)
 
 ¿Dónde se cambia el tipo de gráfico? Pide a OpenSkydive que te señale el botón y luego que haga el cambio. Queremos que puedas controlar tu Mac por voz o por escrito y corregir las instrucciones sobre la marcha.
 
-**[Sitio web](https://ullrai.github.io/OpenSkydive/es/)** · [Probar en el navegador](https://ullrai.github.io/OpenSkydive/#workspace) · [Requisitos del producto](docs/PRD.md) · [Diseño de la app para Mac](docs/design.md) · [Arquitectura](docs/architecture.md)
+**[Sitio web](https://openskydive.run/es/)** · [Probar en el navegador](https://openskydive.run/#workspace) · [Requisitos del producto](docs/PRD.md) · [Diseño de la app para Mac](docs/design.md) · [Arquitectura](docs/architecture.md)
 
 La interfaz está en inglés y utiliza datos de ejemplo. No necesitas una cuenta ni una clave de API. El prototipo no accede a tu pantalla ni al micrófono y no envía correos.
 
@@ -18,9 +18,9 @@ La interfaz está en inglés y utiliza datos de ejemplo. No necesitas una cuenta
 
 ## ¿Qué puedo probar en el navegador?
 
-- **[Editar un gráfico](https://ullrai.github.io/OpenSkydive/?task=chart#workspace)** · Cambia las líneas por columnas. Cuando aparezcan las columnas, pide que la leyenda se mueva a la derecha. El tipo de gráfico se conserva.
-- **[Encontrar el modo oscuro](https://ullrai.github.io/OpenSkydive/?task=theme#workspace)** · Mira dónde está el ajuste. Puedes activarlo con un clic o pedírselo al asistente.
-- **[Redactar un correo](https://ullrai.github.io/OpenSkydive/?task=mail#workspace)** · Convierte las notas de una sesión de fotos en un borrador y pide que solo se incluyan la hora y el equipo necesario.
+- **[Editar un gráfico](https://openskydive.run/?task=chart#workspace)** · Cambia las líneas por columnas. Cuando aparezcan las columnas, pide que la leyenda se mueva a la derecha. El tipo de gráfico se conserva.
+- **[Encontrar el modo oscuro](https://openskydive.run/?task=theme#workspace)** · Mira dónde está el ajuste. Puedes activarlo con un clic o pedírselo al asistente.
+- **[Redactar un correo](https://openskydive.run/?task=mail#workspace)** · Convierte las notas de una sesión de fotos en un borrador y pide que solo se incluyan la hora y el equipo necesario.
 
 Mueve el puntero a la ventana de trabajo para tomar el control. Pulsa Resume para continuar o Stop para terminar la tarea.
 

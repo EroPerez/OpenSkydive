@@ -3,11 +3,11 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · **繁體中文** · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
 [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md)
 
-[![OpenSkydive 主視覺，身穿紅色飛行服的跳傘者飛越雲海](docs/assets/openskydive.webp)](https://ullrai.github.io/OpenSkydive/zh-tw/)
+[![OpenSkydive 主視覺，身穿紅色飛行服的跳傘者飛越雲海](docs/assets/openskydive.webp)](https://openskydive.run/zh-tw/)
 
 **先問「在哪裡改」，再說「幫我改」。** OpenSkydive 是一款為 macOS 設計的開源桌面 AI 助理。我們希望你能一邊看著手上的 App，一邊用語音或文字操作 Mac，做到一半也能改口。
 
-[官方網站](https://ullrai.github.io/OpenSkydive/zh-tw/) · **[線上體驗](https://ullrai.github.io/OpenSkydive/#workspace)** · [互動研究](docs/skydive.md) · [產品需求](docs/PRD.md) · [介面設計](docs/design.md) · [技術架構](docs/architecture.md)
+[官方網站](https://openskydive.run/zh-tw/) · **[線上體驗](https://openskydive.run/#workspace)** · [互動研究](docs/skydive.md) · [產品需求](docs/PRD.md) · [介面設計](docs/design.md) · [技術架構](docs/architecture.md)
 
 網頁提供三個預設任務，不需要帳號、API 金鑰、麥克風或螢幕錄製權限。原生 Mac App 還在設計階段，目前沒有安裝檔。
 

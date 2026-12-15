@@ -3,11 +3,11 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
 **Deutsch** · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md)
 
-[![OpenSkydive · Ein Fallschirmspringer über den Wolken](docs/assets/openskydive.webp)](https://ullrai.github.io/OpenSkydive/de/)
+[![OpenSkydive · Ein Fallschirmspringer über den Wolken](docs/assets/openskydive.webp)](https://openskydive.run/de/)
 
 Wo lässt sich der Diagrammtyp ändern? Lass dir die Stelle zeigen und gib dann die Änderung in Auftrag. Mit OpenSkydive sollst du deinen Mac per Sprache oder Text steuern und auch während der Ausführung eingreifen können.
 
-**[Website](https://ullrai.github.io/OpenSkydive/de/)** · [Im Browser ausprobieren](https://ullrai.github.io/OpenSkydive/#workspace) · [Produktanforderungen](docs/PRD.md) · [Oberfläche der Mac-App](docs/design.md) · [Architektur](docs/architecture.md)
+**[Website](https://openskydive.run/de/)** · [Im Browser ausprobieren](https://openskydive.run/#workspace) · [Produktanforderungen](docs/PRD.md) · [Oberfläche der Mac-App](docs/design.md) · [Architektur](docs/architecture.md)
 
 Der englischsprachige Prototyp verwendet Beispieldaten. Du brauchst weder ein Konto noch einen API-Schlüssel. Er greift nicht auf deinen Bildschirm oder dein Mikrofon zu und versendet keine E-Mails.
 
@@ -18,9 +18,9 @@ Der englischsprachige Prototyp verwendet Beispieldaten. Du brauchst weder ein Ko
 
 ## Was kann ich im Browser ausprobieren?
 
-- **[Diagramm bearbeiten](https://ullrai.github.io/OpenSkydive/?task=chart#workspace)** · Wechsle vom Linien- zum Säulendiagramm. Sobald die Säulen erscheinen, verschiebe die Legende nach rechts. Die Säulen bleiben erhalten.
-- **[Dunkelmodus finden](https://ullrai.github.io/OpenSkydive/?task=theme#workspace)** · Lass dir die Einstellung zeigen. Du kannst sie selbst anklicken oder den Assistenten umschalten lassen.
-- **[E-Mail entwerfen](https://ullrai.github.io/OpenSkydive/?task=mail#workspace)** · Übernimm den Fototermin aus der Notiz in eine E-Mail. Kürze den Entwurf anschließend auf Uhrzeit und Ausrüstung.
+- **[Diagramm bearbeiten](https://openskydive.run/?task=chart#workspace)** · Wechsle vom Linien- zum Säulendiagramm. Sobald die Säulen erscheinen, verschiebe die Legende nach rechts. Die Säulen bleiben erhalten.
+- **[Dunkelmodus finden](https://openskydive.run/?task=theme#workspace)** · Lass dir die Einstellung zeigen. Du kannst sie selbst anklicken oder den Assistenten umschalten lassen.
+- **[E-Mail entwerfen](https://openskydive.run/?task=mail#workspace)** · Übernimm den Fototermin aus der Notiz in eine E-Mail. Kürze den Entwurf anschließend auf Uhrzeit und Ausrüstung.
 
 Bewege den Mauszeiger ins Arbeitsfenster, um selbst zu übernehmen. Mit Resume geht es weiter, mit Stop beendest du die Aufgabe.
 

@@ -3,11 +3,11 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
 [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · **Nederlands**
 
-[![OpenSkydive · Een parachutist boven de wolken](docs/assets/openskydive.webp)](https://ullrai.github.io/OpenSkydive/nl/)
+[![OpenSkydive · Een parachutist boven de wolken](docs/assets/openskydive.webp)](https://openskydive.run/nl/)
 
 Waar verander je het grafiektype? Vraag OpenSkydive de knop aan te wijzen en daarna de wijziging uit te voeren. We werken aan een assistent waarmee je je Mac via spraak of tekst bedient en tussendoor je instructies kunt aanpassen.
 
-**[Website](https://ullrai.github.io/OpenSkydive/nl/)** · [Probeer in je browser](https://ullrai.github.io/OpenSkydive/#workspace) · [Productvereisten](docs/PRD.md) · [Ontwerp van de Mac-app](docs/design.md) · [Architectuur](docs/architecture.md)
+**[Website](https://openskydive.run/nl/)** · [Probeer in je browser](https://openskydive.run/#workspace) · [Productvereisten](docs/PRD.md) · [Ontwerp van de Mac-app](docs/design.md) · [Architectuur](docs/architecture.md)
 
 Het Engelstalige prototype werkt met voorbeeldgegevens. Je hebt geen account of API-sleutel nodig. Het leest je scherm niet, gebruikt je microfoon niet en verstuurt geen e-mail.
 
@@ -18,9 +18,9 @@ Het Engelstalige prototype werkt met voorbeeldgegevens. Je hebt geen account of 
 
 ## Wat kan ik in de browser proberen?
 
-- **[Een grafiek bewerken](https://ullrai.github.io/OpenSkydive/?task=chart#workspace)** · Verander de lijngrafiek in een kolomgrafiek. Vraag zodra de kolommen verschijnen om de legenda rechts te zetten. De kolommen blijven staan.
-- **[De donkere modus vinden](https://ullrai.github.io/OpenSkydive/?task=theme#workspace)** · Laat de instelling aanwijzen. Klik er zelf op of vraag de assistent de donkere modus in te schakelen.
-- **[Een e-mail opstellen](https://ullrai.github.io/OpenSkydive/?task=mail#workspace)** · Maak van de aantekeningen voor een fotosessie een conceptbericht. Laat daarna alleen de afspraaktijd en de benodigde apparatuur staan.
+- **[Een grafiek bewerken](https://openskydive.run/?task=chart#workspace)** · Verander de lijngrafiek in een kolomgrafiek. Vraag zodra de kolommen verschijnen om de legenda rechts te zetten. De kolommen blijven staan.
+- **[De donkere modus vinden](https://openskydive.run/?task=theme#workspace)** · Laat de instelling aanwijzen. Klik er zelf op of vraag de assistent de donkere modus in te schakelen.
+- **[Een e-mail opstellen](https://openskydive.run/?task=mail#workspace)** · Maak van de aantekeningen voor een fotosessie een conceptbericht. Laat daarna alleen de afspraaktijd en de benodigde apparatuur staan.
 
 Beweeg de aanwijzer naar het werkvenster om de bediening over te nemen. Kies Resume om door te gaan of Stop om de taak te beëindigen.
 

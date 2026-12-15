@@ -3,11 +3,11 @@
 **English** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
 [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md)
 
-[![OpenSkydive — a skydiver above the clouds](docs/assets/openskydive.webp)](https://ullrai.github.io/OpenSkydive/)
+[![OpenSkydive — a skydiver above the clouds](docs/assets/openskydive.webp)](https://openskydive.run/)
 
 **Ask where to click. Then ask your Mac to do it.** OpenSkydive is an independent, open-source computer-use agent project for macOS. The goal is to let you speak or type while you watch a task unfold in the app you already have open.
 
-**[Try OpenSkydive](https://ullrai.github.io/OpenSkydive/)** · [Product requirements](docs/PRD.md) · [Mac interface](docs/design.md) · [Architecture](docs/architecture.md)
+**[Try OpenSkydive](https://openskydive.run/)** · [Product requirements](docs/PRD.md) · [Mac interface](docs/design.md) · [Architecture](docs/architecture.md)
 
 The browser prototype runs three built-in tasks. No account, API key, microphone or screen access is needed. The native Mac app is in design. There is no installer yet.
 

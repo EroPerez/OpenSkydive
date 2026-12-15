@@ -8,7 +8,7 @@
 
 Ask for help in the Mac app you are using. See the relevant control, ask the assistant to act and change direction while it works. The document stays in view. A small control always tells you when the microphone is live and how to stop the task.
 
-The [browser prototype](https://ullrai.github.io/OpenSkydive/) implements three fixed tasks with page-local data. SwiftUI studies show the native layout. The requirements below describe the future client. No Mac build, model connection, microphone or system automation ships here.
+The [browser prototype](https://openskydive.run/) implements three fixed tasks with page-local data. SwiftUI studies show the native layout. The requirements below describe the future client. No Mac build, model connection, microphone or system automation ships here.
 
 ## Who this serves
 

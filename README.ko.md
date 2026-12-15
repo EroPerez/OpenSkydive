@@ -3,11 +3,11 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · **한국어**<br>
 [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md)
 
-[![OpenSkydive · 구름 위를 활강하는 스카이다이버](docs/assets/openskydive.webp)](https://ullrai.github.io/OpenSkydive/ko/)
+[![OpenSkydive · 구름 위를 활강하는 스카이다이버](docs/assets/openskydive.webp)](https://openskydive.run/ko/)
 
 차트 종류를 어디서 바꾸는지 물어본 다음, 직접 바꿔 달라고 해 보세요. OpenSkydive는 Mac에서 작업 화면을 보면서 말이나 글로 지시하고, 작업 도중에도 방향을 바꿀 수 있는 AI 도우미를 목표로 합니다.
 
-**[홈페이지](https://ullrai.github.io/OpenSkydive/ko/)** · [브라우저에서 체험하기](https://ullrai.github.io/OpenSkydive/#workspace) · [제품 요구사항](docs/PRD.md) · [Mac 화면 설계](docs/design.md) · [시스템 구조](docs/architecture.md)
+**[홈페이지](https://openskydive.run/ko/)** · [브라우저에서 체험하기](https://openskydive.run/#workspace) · [제품 요구사항](docs/PRD.md) · [Mac 화면 설계](docs/design.md) · [시스템 구조](docs/architecture.md)
 
 영어로 된 체험 화면에서 예시 데이터만 사용합니다. 계정이나 API 키가 필요 없으며 화면을 읽거나 마이크를 켜거나 메일을 보내지 않습니다.
 
@@ -18,9 +18,9 @@
 
 ## 브라우저에서 무엇을 해 볼 수 있나요?
 
-- **[차트 수정](https://ullrai.github.io/OpenSkydive/?task=chart#workspace)** · 막대그래프로 바꾸고 막대가 나타나면 범례를 오른쪽으로 옮겨 달라고 해 보세요. 막대는 그대로 남습니다.
-- **[다크 모드 찾기](https://ullrai.github.io/OpenSkydive/?task=theme#workspace)** · 표시된 설정을 직접 누르거나 도우미에게 전환을 맡기세요.
-- **[메일 초안 작성](https://ullrai.github.io/OpenSkydive/?task=mail#workspace)** · 메모에 있는 촬영 계획을 메일로 옮긴 다음 만날 시간과 준비할 장비만 남기세요.
+- **[차트 수정](https://openskydive.run/?task=chart#workspace)** · 막대그래프로 바꾸고 막대가 나타나면 범례를 오른쪽으로 옮겨 달라고 해 보세요. 막대는 그대로 남습니다.
+- **[다크 모드 찾기](https://openskydive.run/?task=theme#workspace)** · 표시된 설정을 직접 누르거나 도우미에게 전환을 맡기세요.
+- **[메일 초안 작성](https://openskydive.run/?task=mail#workspace)** · 메모에 있는 촬영 계획을 메일로 옮긴 다음 만날 시간과 준비할 장비만 남기세요.
 
 작업 창으로 포인터를 옮기면 일시 정지합니다. Resume으로 다시 시작하고 Stop으로 끝낼 수 있습니다.
 

@@ -1,6 +1,6 @@
 # OpenSkydive for Mac · Interaction design
 
-[Product requirements](PRD.md) · [Skydive observations](skydive.md) · [Try the three tasks](https://ullrai.github.io/OpenSkydive/) · [SwiftUI source](screens/Render.swift)
+[Product requirements](PRD.md) · [Skydive observations](skydive.md) · [Try the three tasks](https://openskydive.run/) · [SwiftUI source](screens/Render.swift)
 
 ## Keep the app in front
 

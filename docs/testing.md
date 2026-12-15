@@ -23,7 +23,7 @@ Open [index.html](index.html) locally with networking disabled. Reload between i
 
 Start once with a light system preference and once with dark. Check the header, status icon, input and work window. While the chart changes, switch system appearance. The pending step should still complete. An explicit Light or Dark choice overrides system changes inside the desktop until System is selected again.
 
-On the hosted page, allow analytics and verify one pageview for the OpenSkydive site. Check that a query string and hash are omitted. Typing, changing tasks and reviewing the draft should add no content events. Local files, localhost and unrelated GitHub Pages paths must never load the tracker.
+On the hosted page, allow analytics and verify one pageview for the OpenSkydive site. Check that a query string and hash are omitted. Typing, changing tasks and reviewing the draft should add no content events. Only HTTPS pages on `openskydive.run` and `www.openskydive.run` may load the tracker. Verify that local files, localhost and preview hosts skip it.
 
 ## Native release gates
 

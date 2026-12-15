@@ -3,11 +3,11 @@
 [English](README.md) · **简体中文** · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
 [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md)
 
-[![OpenSkydive 主视觉，红衣跳伞者俯冲穿过云层](docs/assets/openskydive.webp)](https://ullrai.github.io/OpenSkydive/)
+[![OpenSkydive 主视觉，红衣跳伞者俯冲穿过云层](docs/assets/openskydive.webp)](https://openskydive.run/)
 
 **先问「在哪儿改」，再说「帮我改」。** OpenSkydive 是一款为 macOS 设计的开源桌面 AI 助手。我们希望你能一边看着手头的应用，一边用语音或文字指挥 Mac，做到一半也能改口。
 
-**[中文官网](https://ullrai.github.io/OpenSkydive/zh/)** · [在线体验](https://ullrai.github.io/OpenSkydive/#workspace) · [对标调研](docs/skydive.md) · [产品需求](docs/PRD.md) · [界面设计](docs/design.md) · [技术架构](docs/architecture.md)
+**[中文官网](https://openskydive.run/zh/)** · [在线体验](https://openskydive.run/#workspace) · [对标调研](docs/skydive.md) · [产品需求](docs/PRD.md) · [界面设计](docs/design.md) · [技术架构](docs/architecture.md)
 
 网页提供三个预设任务，无需账号、API 密钥、麦克风或屏幕权限。原生 Mac 客户端处于设计阶段，暂未发布安装包。
 

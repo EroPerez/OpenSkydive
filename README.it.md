@@ -3,11 +3,11 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
 [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · **Italiano** · [Nederlands](README.nl.md)
 
-[![OpenSkydive · Un paracadutista sopra le nuvole](docs/assets/openskydive.webp)](https://ullrai.github.io/OpenSkydive/it/)
+[![OpenSkydive · Un paracadutista sopra le nuvole](docs/assets/openskydive.webp)](https://openskydive.run/it/)
 
 Dove si cambia il tipo di grafico? Chiedi a OpenSkydive di mostrarti il comando e poi di usarlo. L’obiettivo è permetterti di controllare il Mac con la voce o la tastiera e di correggere le istruzioni mentre il lavoro procede.
 
-**[Sito del progetto](https://ullrai.github.io/OpenSkydive/it/)** · [Prova nel browser](https://ullrai.github.io/OpenSkydive/#workspace) · [Requisiti del prodotto](docs/PRD.md) · [Interfaccia dell’app per Mac](docs/design.md) · [Architettura](docs/architecture.md)
+**[Sito del progetto](https://openskydive.run/it/)** · [Prova nel browser](https://openskydive.run/#workspace) · [Requisiti del prodotto](docs/PRD.md) · [Interfaccia dell’app per Mac](docs/design.md) · [Architettura](docs/architecture.md)
 
 Il prototipo usa dati di esempio e ha un’interfaccia in inglese. Non richiede un account o una chiave API. Non accede allo schermo o al microfono e non invia email.
 
@@ -18,9 +18,9 @@ Il prototipo usa dati di esempio e ha un’interfaccia in inglese. Non richiede 
 
 ## Cosa posso provare nel browser?
 
-- **[Modificare un grafico](https://ullrai.github.io/OpenSkydive/?task=chart#workspace)** · Passa dalle linee alle colonne. Quando appaiono le colonne, chiedi di spostare la legenda a destra. Il tipo di grafico rimane invariato.
-- **[Trovare la modalità scura](https://ullrai.github.io/OpenSkydive/?task=theme#workspace)** · Fatti indicare l’impostazione, poi fai clic oppure chiedi all’assistente di attivarla.
-- **[Scrivere un’email](https://ullrai.github.io/OpenSkydive/?task=mail#workspace)** · Trasforma gli appunti di un servizio fotografico in una bozza. Chiedi poi di tenere solo l’orario e l’attrezzatura necessaria.
+- **[Modificare un grafico](https://openskydive.run/?task=chart#workspace)** · Passa dalle linee alle colonne. Quando appaiono le colonne, chiedi di spostare la legenda a destra. Il tipo di grafico rimane invariato.
+- **[Trovare la modalità scura](https://openskydive.run/?task=theme#workspace)** · Fatti indicare l’impostazione, poi fai clic oppure chiedi all’assistente di attivarla.
+- **[Scrivere un’email](https://openskydive.run/?task=mail#workspace)** · Trasforma gli appunti di un servizio fotografico in una bozza. Chiedi poi di tenere solo l’orario e l’attrezzatura necessaria.
 
 Sposta il puntatore nella finestra di lavoro per riprendere il controllo. Seleziona Resume per continuare o Stop per terminare.
 

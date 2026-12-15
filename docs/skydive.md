@@ -1,6 +1,6 @@
 # Skydive 的界面与交互调研
 
-2026 年 12 月 15 日 · [交互原型](https://ullrai.github.io/OpenSkydive/) · [设计稿](design.md) · [需求](PRD.md)
+2026 年 12 月 15 日 · [交互原型](https://openskydive.run/) · [设计稿](design.md) · [需求](PRD.md)
 
 **用户一直在看自己的工作。** [发布文章](https://openai.com/index/meet-skydive/)把语音、键盘、屏幕反馈和执行放在同一个循环里。把它画成「任务侧栏 + 内容 + 对话」有三个问题。用户要在两处核对同一份内容，聊天记录抢走操作空间，而且很难看出助手此刻究竟在听、在做，还是在等确认。
 

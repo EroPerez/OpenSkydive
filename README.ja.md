@@ -3,11 +3,11 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · **日本語** · [한국어](README.ko.md)<br>
 [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md)
 
-[![雲海を背に赤いスーツのスカイダイバーが降下する OpenSkydive のバナー](docs/assets/openskydive.webp)](https://ullrai.github.io/OpenSkydive/ja/)
+[![雲海を背に赤いスーツのスカイダイバーが降下する OpenSkydive のバナー](docs/assets/openskydive.webp)](https://openskydive.run/ja/)
 
 **「どこで変えるの？」と聞いてから、「じゃあ、お願い」と頼める。** OpenSkydive は、Mac で使っているアプリを見ながら、声や文字で操作を指示できるオープンソースの AI アシスタントを目指しています。作業の途中で指示を変えることもできます。
 
-[公式サイト](https://ullrai.github.io/OpenSkydive/ja/) · **[ブラウザで試す](https://ullrai.github.io/OpenSkydive/#workspace)** · [製品要件](docs/PRD.md) · [画面設計](docs/design.md) · [アーキテクチャ](docs/architecture.md)
+[公式サイト](https://openskydive.run/ja/) · **[ブラウザで試す](https://openskydive.run/#workspace)** · [製品要件](docs/PRD.md) · [画面設計](docs/design.md) · [アーキテクチャ](docs/architecture.md)
 
 ブラウザ版では、あらかじめ用意した 3 つの操作を試せます。アカウント、API キー、マイクや画面収録の許可は不要です。Mac 向けのネイティブアプリは設計段階で、インストーラはまだありません。
 

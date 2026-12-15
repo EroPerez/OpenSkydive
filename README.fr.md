@@ -3,11 +3,11 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
 [Deutsch](README.de.md) · **Français** · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md)
 
-[![OpenSkydive · Un parachutiste au-dessus des nuages](docs/assets/openskydive.webp)](https://ullrai.github.io/OpenSkydive/fr/)
+[![OpenSkydive · Un parachutiste au-dessus des nuages](docs/assets/openskydive.webp)](https://openskydive.run/fr/)
 
 Où changer le type de graphique ? Demandez à OpenSkydive de vous montrer la commande, puis de faire la modification. Ce projet vise à vous laisser piloter votre Mac à la voix ou au clavier, même si vous changez d’avis en cours de route.
 
-**[Site du projet](https://ullrai.github.io/OpenSkydive/fr/)** · [Essayer dans le navigateur](https://ullrai.github.io/OpenSkydive/#workspace) · [Cahier des charges](docs/PRD.md) · [Interface de l’app Mac](docs/design.md) · [Architecture](docs/architecture.md)
+**[Site du projet](https://openskydive.run/fr/)** · [Essayer dans le navigateur](https://openskydive.run/#workspace) · [Cahier des charges](docs/PRD.md) · [Interface de l’app Mac](docs/design.md) · [Architecture](docs/architecture.md)
 
 Le prototype en anglais utilise des exemples intégrés. Vous n’avez besoin ni de compte ni de clé API. Il n’accède pas à votre écran ou à votre micro et n’envoie aucun e-mail.
 
@@ -18,9 +18,9 @@ Le prototype en anglais utilise des exemples intégrés. Vous n’avez besoin ni
 
 ## Que peut-on essayer en ligne ?
 
-- **[Modifier un graphique](https://ullrai.github.io/OpenSkydive/?task=chart#workspace)** · Passez des courbes aux colonnes. Dès que les colonnes apparaissent, déplacez la légende à droite. Le graphique conserve ses colonnes.
-- **[Trouver le mode sombre](https://ullrai.github.io/OpenSkydive/?task=theme#workspace)** · Repérez le réglage indiqué, puis cliquez dessus ou demandez à l’assistant de l’activer.
-- **[Préparer un e-mail](https://ullrai.github.io/OpenSkydive/?task=mail#workspace)** · Transformez les notes d’une séance photo en brouillon, puis ne gardez que l’heure du rendez-vous et le matériel à emporter.
+- **[Modifier un graphique](https://openskydive.run/?task=chart#workspace)** · Passez des courbes aux colonnes. Dès que les colonnes apparaissent, déplacez la légende à droite. Le graphique conserve ses colonnes.
+- **[Trouver le mode sombre](https://openskydive.run/?task=theme#workspace)** · Repérez le réglage indiqué, puis cliquez dessus ou demandez à l’assistant de l’activer.
+- **[Préparer un e-mail](https://openskydive.run/?task=mail#workspace)** · Transformez les notes d’une séance photo en brouillon, puis ne gardez que l’heure du rendez-vous et le matériel à emporter.
 
 Déplacez le pointeur dans la fenêtre de travail pour reprendre la main. Choisissez Resume pour continuer ou Stop pour terminer.
 
