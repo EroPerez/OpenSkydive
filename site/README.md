@@ -8,6 +8,6 @@ The sky illustrations and task strip in `public/` were generated with OpenAI Ima
 
 ## Hosting
 
-Use the repository root as the Coolify Dockerfile build context on Coolify-US-1. Nginx listens on port 8080. Route both HTTPS hosts to the container and check `/healthz`. The canonical host is `openskydive.run`. The www host redirects to the same path and query on the apex domain.
+Use the repository root as the Coolify Dockerfile build context on Coolify-US-1. Nginx listens on port 8080. Use `http://127.0.0.1:8080/healthz` for the container health check. Route both HTTPS hosts through Cloudflare to the verified US-1 ingress. The canonical host is `openskydive.run`. The www host redirects to the same path and query on the apex domain.
 
-Keep GitHub Pages enabled on `main` at `/docs`. After the new origin passes checks and traffic has switched, clear the custom domain in Pages and remove `docs/CNAME` if it remains. Verify that https://ullrai.github.io/OpenSkydive/ and the localized footer links serve the original site without redirecting. Keep the old home pages’ canonical URLs on the main domain. Check HTTPS, www redirects, sitemap, 404 status and an old `/?task=theme#workspace` link after the switch.
+Keep GitHub Pages enabled on `main` at `/docs`. Leave the custom domain empty and keep `docs/CNAME` absent. Verify that https://ullrai.github.io/OpenSkydive/ and the localized footer links serve the original site without redirecting. Keep the old home pages’ canonical URLs on the main domain. Check HTTPS, www redirects, sitemap, 404 status and an old `/?task=theme#workspace` link after the switch.
