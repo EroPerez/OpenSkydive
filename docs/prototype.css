@@ -1,0 +1,146 @@
+* { box-sizing: border-box }
+body {
+  max-width: 1120px;
+  margin: auto;
+  padding: 0 32px;
+  font: 17px/1.5 system-ui, sans-serif;
+  color: #10172b;
+  background: #fcfbf8;
+}
+a { color: #1437b2; text-underline-offset: .2em }
+a:hover { color: #041352 }
+header, footer, nav, strong, .tools, .controls, .panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+header, footer { padding: 24px 0; font-size: 15px }
+header { border-bottom: 1px solid #ced2da }
+nav { gap: 22px }
+strong { font-size: 21px; letter-spacing: -.045em }
+img { border-radius: 24% }
+h1 {
+  font-size: clamp(32px, 5vw, 58px);
+  max-width: 850px;
+  letter-spacing: -.055em;
+  line-height: 1.05;
+  margin: 44px 0 18px;
+  text-wrap: balance;
+}
+h2 { font-size: 23px; letter-spacing: -.035em; line-height: 1.2; margin: 0 }
+p { margin: 12px 0; max-width: 770px; color: #465068 }
+.scene {
+  margin-top: 32px;
+  border-radius: 24px;
+  color: white;
+  background: radial-gradient(ellipse at bottom right, #f5cd98, transparent 44%),
+              linear-gradient(155deg, #0424ab 4%, #3462e8 44%, #afc7ff 84%);
+  overflow: hidden;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  align-items: center;
+  padding: 60px 7% 48px;
+}
+article, .panel { box-shadow: 0 22px 58px #0014494d, 0 3px 8px #00144924 }
+article {
+  color: #152344;
+  background: #fffdf6;
+  border-radius: 16px;
+  margin-right: -28px;
+}
+.bar {
+  position: relative;
+  border-bottom: 1px solid #e6e4dc;
+  text-align: center;
+  padding: 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.bar i {
+  position: absolute;
+  top: 17px;
+  left: 20px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff635b;
+  box-shadow: 20px 0 #ffbd43, 40px 0 #28c841;
+}
+.paper { padding: 36px 62px 28px 9% }
+.eyebrow, .tools span {
+  text-transform: uppercase;
+  font: 600 12px ui-monospace, monospace;
+  letter-spacing: .12em;
+}
+.eyebrow { color: #606781 }
+.paper h2 { font: bold 36px Georgia, serif; margin: 10px 0 18px }
+#note { font-size: 19px; line-height: 1.65 }
+#note span, #output span { display: block; width: fit-content }
+#note:not(.inactive) span { background: #d1e1ff; padding: 0 4px }
+.stamp { max-width: 330px; margin-top: 24px; color: #3052c2 }
+.stamp svg { display: block }
+.panel {
+  position: relative;
+  padding: 22px;
+  background: #0a1536;
+  border: 1px solid #ffffff4d;
+  border-radius: 24px;
+}
+.panel strong { font-size: 18px }
+.scope { color: #b7cbff; font-size: 14px; margin: 16px 0 10px }
+#request { outline: 0 }
+#output {
+  padding: 14px 16px;
+  margin: 16px 0;
+  background: #ffffff10;
+  border: 1px solid #ffffff20;
+  border-radius: 12px;
+  line-height: 1.65;
+}
+button {
+  font: 600 15px/1.2 system-ui, sans-serif;
+  border: 0;
+  border-radius: 11px;
+  background: #ffffff20;
+  color: inherit;
+  cursor: pointer;
+  padding: 12px;
+  min-height: 44px;
+}
+button:hover { background: #ffffff35 }
+button:focus-visible { outline: 3px solid #ffbe73; outline-offset: 3px }
+.controls button { flex: 1 }
+#stop { color: #ffc5af; background: transparent; padding: 6px }
+#stop:hover { background: #ffab8c22 }
+kbd { font: 13px ui-monospace, monospace; padding: 2px 5px; border: 1px solid #ffffff50; border-radius: 5px }
+#apply, #reset { background: #ff7046; color: #130e15 }
+#apply:hover, #reset:hover { background: #ff956f }
+.tools { min-height: 60px; background: #051554a8; padding: 8px 7%; font-size: 14px }
+.tools button { background: transparent; text-decoration: underline; text-underline-offset: .25em }
+.info { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin: 48px 0 }
+footer { flex-wrap: wrap; border-top: 1px solid #ced2da }
+@media (max-width: 840px) {
+  body { padding: 0 16px }
+  .workspace, .info { grid-template-columns: 1fr; gap: 20px }
+  .workspace { padding: 24px max(12px, (100% - 460px) / 2) }
+  article { margin: 0 }
+  .paper, .panel { padding: 16px }
+  .paper h2 { font-size: 28px; margin: 4px 0 8px }
+  .stamp { display: none }
+  .panel h2 { font-size: 20px }
+  #note, #output { font-size: 16px }
+  .tools { flex-wrap: wrap; justify-content: center; padding: 16px 8px 8px; gap: 4px }
+  .controls { flex-wrap: wrap }
+  .controls button { flex-basis: 115px }
+  nav { gap: 12px }
+}
+@media (max-width: 380px) {
+  header strong, .panel strong { font-size: 16px; gap: 6px }
+  header nav { font-size: 14px }
+  .panel-head { flex-wrap: wrap }
+}
+figure { margin: 0 0 36px; text-align: center; font-size: 15px }
+figure img { width: 100%; height: auto; border-radius: 2%; border: 1px solid #ced2da }

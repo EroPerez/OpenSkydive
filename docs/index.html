@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenSkydive – Open-source alternative to OpenAI Skydive for Mac</title>
+  <meta name="description" content="Try OpenSkydive’s interactive prototype for a macOS AI agent. Preview a text edit, change your instruction and see what happens when you switch windows.">
+  <link rel="canonical" href="https://ullrai.github.io/OpenSkydive/">
+  <link rel="icon" href="assets/icon.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ullrai.github.io/OpenSkydive/">
+  <meta property="og:title" content="OpenSkydive – An open-source alternative to OpenAI Skydive">
+  <meta property="og:description" content="Try a Mac desktop agent prototype with a sample note. Revise a request, review the edit or stop it before anything changes.">
+  <meta property="og:image" content="https://ullrai.github.io/OpenSkydive/assets/openskydive-social.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="OpenSkydive skydiver over a mountain range">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="prototype.css">
+  <script src="prototype.js" defer></script>
+</head>
+<body>
+  <header>
+    <strong><img src="assets/icon.webp" width="36" height="36" alt="">OpenSkydive</strong>
+    <nav aria-label="Project"><a href="https://github.com/UllrAI/OpenSkydive/tree/main/docs">Docs</a><a href="https://github.com/UllrAI/OpenSkydive">GitHub ↗</a></nav>
+  </header>
+  <main>
+    <h1>OpenSkydive, an open-source alternative to OpenAI Skydive</h1>
+    <p>OpenSkydive is a design for a macOS AI agent you can steer by voice or text. Try a correction in this scripted prototype. Only the sample note can change. No microphone, screen access or AI service is involved.</p>
+    <section class="scene" aria-label="OpenSkydive interactive prototype">
+      <div class="workspace">
+        <article>
+          <div class="bar"><i aria-hidden="true"></i>Notebook</div>
+          <div class="paper">
+            <div class="eyebrow">Field notes &nbsp; / &nbsp; 07</div>
+            <h2>Harbor shoot</h2>
+            <div id="note">
+              <span>Meet at Pier 7 at sunrise</span>
+              <span>Pack the light meter</span>
+              <span>Charge both cameras</span>
+            </div>
+            <div class="stamp" aria-hidden="true">
+              <svg viewBox="0 0 330 80" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="264" cy="32" r="21" fill="#ff673a" stroke="none"/>
+                <path d="M0 52h330M12 61h70m14 0h128m14 0h78M73 70h98m23 0h84M116 78h103M35 52l30-12 30 1 36-12 30 10 28-4 42 17M90 52l49-10 20 3 19-1 24 8M202 52l22-7 29 7M4 24q9-4 16 3 5-8 14-7m7-6q6-2 10 2 3-5 9-5"/>
+              </svg>
+            </div>
+          </div>
+        </article>
+        <div class="panel">
+          <div class="panel-head"><strong><img src="assets/icon.webp" width="32" height="32" alt="">OpenSkydive</strong>
+            <button id="stop">Stop <kbd>Esc</kbd></button>
+          </div>
+          <div class="scope">Notebook &nbsp;·&nbsp; Selected text only</div>
+          <div id="status" role="status" aria-atomic="true">
+            <h2 tabindex="-1" id="request">“Make this a checklist.”</h2>
+            <div id="output"></div>
+          </div>
+          <div class="controls">
+            <button id="revise">Only the last two</button>
+            <button id="apply">Apply edit</button>
+            <button id="reset" hidden>Try again</button>
+          </div>
+        </div>
+      </div>
+      <div class="tools"><span>Interactive prototype</span><button id="switch">Simulate window switch ↗</button></div>
+      <noscript>Enable JavaScript for the interactive example.</noscript>
+    </section>
+    <div class="info">
+      <section>
+        <h2>How would OpenSkydive work?</h2>
+        <p>Select a passage, then say or type an instruction. Check the proposed change alongside the original. If you change your mind, revise the request or press Esc. Switching to another window invalidates the preview.</p>
+        <a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/design.md">Explore the interaction design →</a>
+      </section>
+      <section>
+        <h2>Can I install it on macOS?</h2>
+        <p>The native app is still in design. Its starting point is <a href="https://github.com/UllrAI/SayKuku">SayKuku</a>, an open-source Mac voice app. We plan to start with selected text, on-device speech recognition and a choice of local or hosted models. The prototype above uses fixed responses and runs offline after download.</p>
+        <a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/PRD.md">Read the product requirements →</a>
+      </section>
+    </div>
+    <figure>
+      <img src="assets/home.png" loading="lazy" alt="OpenSkydive on macOS with Fn voice input and a practice area" width="2000" height="1360">
+      <figcaption>Mac app design preview · <a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/saykuku.md">How we plan to adapt SayKuku</a></figcaption>
+    </figure>
+  </main>
+  <footer>Independent project by <a href="https://github.com/UllrAI">UllrAI</a> · Apache-2.0 · No affiliation with OpenAI
+    <nav aria-label="Read in another language">
+      <a lang="zh-Hans" href="https://github.com/UllrAI/OpenSkydive/blob/main/README.zh-CN.md">简体中文</a>
+      <a lang="zh-Hant" href="https://github.com/UllrAI/OpenSkydive/blob/main/README.zh-TW.md">繁體中文</a>
+      <a lang="ja" href="https://github.com/UllrAI/OpenSkydive/blob/main/README.ja.md">日本語</a>
+    </nav>
+  </footer>
+</body>
+</html>
