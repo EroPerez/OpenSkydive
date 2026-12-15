@@ -4,59 +4,53 @@
 
 [![雲海を背に赤いスーツのスカイダイバーが降下する OpenSkydive のバナー](docs/assets/openskydive.webp)](https://ullrai.github.io/OpenSkydive/)
 
-**Mac に話しかけて操作する。途中で言い直しても大丈夫。** OpenSkydive は、音声やテキストで Mac のアプリを操作するオープンソースの AI アシスタントを目指しています。どのモデルに何を渡すかを自分で選び、書き込む前に変更内容を確認できる設計です。
+**「どこで変えるの？」と聞いてから、「じゃあ、お願い」と頼める。** OpenSkydive は、Mac で使っているアプリを見ながら、声や文字で操作を指示できるオープンソースの AI アシスタントを目指しています。作業の途中で指示を変えることもできます。
 
 **[ブラウザで試す](https://ullrai.github.io/OpenSkydive/)** · [製品要件](docs/PRD.md) · [画面設計](docs/design.md) · [アーキテクチャ](docs/architecture.md)
 
-> **現在は設計段階です。** ブラウザで決まった編集手順を試せます。インストールできる macOS アプリはまだありません。デモではサンプルの文章だけを使います。画面の読み取りもマイクの使用もなく、アカウントや API キーも不要です。
+ブラウザ版では、あらかじめ用意した 3 つの操作を試せます。アカウント、API キー、マイクや画面収録の許可は不要です。Mac 向けのネイティブアプリは設計段階で、インストーラはまだありません。
 
-## Mac アプリの画面デザイン
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/home-dark.webp">
+  <img src="docs/assets/home.webp" alt="メモとメールの上に OpenSkydive の音声入力状態が表示され、送信前に下書きを確認できる">
+</picture>
 
-最初のバージョンは UllrAI の音声入力アプリ [SayKuku](https://github.com/UllrAI/SayKuku) をベースに開発する予定です。**Fn** 長押しで指示を入力し、**Fn を 2 回**押すと選択した文章の編集を頼めます。練習欄で試して、書き込む前に結果を確認できる設計です。
+[ライト](docs/assets/home.webp) · [ダーク](docs/assets/home-dark.webp) · [音声と文字の入力切り替え](docs/assets/overlay.webp)
 
-[![OpenSkydive のホーム画面案。音声入力、音声アシスタント、練習用のメモ](docs/assets/home.png)](docs/design.md)
+## 途中で指示を変えてみる
 
-*SwiftUI で描画した設計プレビューです。* [プライバシー設定](docs/assets/privacy.png) · [SayKuku からの変更点](docs/saykuku.md) · [SwiftUI ソース](docs/screens/Render.swift)
+**Edit a chart** で、折れ線グラフを棒グラフに変えて凡例を下に置くように頼みます。棒が表示されたら、すぐに **Put the legend on the right** を選んでください。棒グラフはそのままで、凡例だけが右に移ります。
 
-## 「あ、最後の 2 行だけでいいよ」
+| 変更する場所を聞く | 凡例の位置を変える |
+| --- | --- |
+| ![グラフの種類を変更するボタンを示すポインタ](docs/assets/guide.webp) | ![凡例が右側に移動した棒グラフ](docs/assets/chart.webp) |
 
-明朝は港で日の出を撮影する予定です。メモを 3 行選んで「チェックリストにして」と頼んだところで、最初の行は集合時刻だからそのままでいい、と気づきました。
+- **Find dark mode** では、ダークモードの設定場所を表示します。自分でクリックすることも、切り替えを頼むこともできます。
+- **Draft an email** では、メモの撮影計画からメールの下書きを作ります。「時間と機材だけにして」と頼み、内容を確認します。実際にメールが送信されることはありません。
+- **自分で操作する** ときは、作業中のウインドウにポインタを移して一時停止します。Resume で再開し、停止ボタンでタスクを終了します。浮かんでいるアイコンをクリックすると、right や clear などの英語の指示も入力できます。
 
-[![OpenSkydive の試作画面。左に元のメモ、右に末尾の 2 行だけにチェックボックスを付けたプレビュー](docs/assets/revision.webp)](https://ullrai.github.io/OpenSkydive/)
+オフラインで試すにはリポジトリをダウンロードし、[docs/index.html](docs/index.html) をブラウザで開きます。ビルドは不要です。
 
-1. [デモ](https://ullrai.github.io/OpenSkydive/)で **Only the last two**（最後の 2 行だけ）を選びます。プレビューだけが更新され、メモは変わりません。
-2. **Apply edit**（変更を適用）でメモを書き換えるか、**Esc** で取り消します。
-3. **Try again**（もう一度）を選び、**Simulate window switch**（ウインドウの切り替えを再現）を押します。古いプレビューは無効になり、別のウインドウには適用できません。
+## OpenAI Skydive との関係
 
-リポジトリをダウンロードして [docs/index.html](docs/index.html) をブラウザで開けば、オフラインでも試せます。ビルドは不要です。
+[OpenAI Skydive](https://openai.com/index/meet-skydive/) では、音声や文字で Mac を操作し、途中で指示を変更できます。グラフとダークモードの例は [Mac 向けガイド](https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac) を参考にしました。[調査メモ](docs/skydive.md)に、観察した挙動と独自の設計判断をまとめています。
 
-```sh
-git clone https://github.com/UllrAI/OpenSkydive.git
-cd OpenSkydive
-open docs/index.html  # macOS
-```
-
-## OpenAI Skydive との違いは？
-
-[OpenAI の Skydive](https://openai.com/index/meet-skydive/) は Mac 版 ChatGPT から音声やテキストでアプリを操作でき、[作業中の指示変更や停止](https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac)にも対応しています。OpenSkydive は、この操作感をオープンソースで実現するために、まず選択範囲の編集に取り組みます。指示を変えたりウインドウを切り替えたりしても、確認した箇所だけを変更できるかが最初の課題です。
-
-| 項目 | Mac アプリの設計目標 | 現在のブラウザ版デモ |
+| 機能 | 現在のブラウザ版 | Mac アプリの計画 |
 | --- | --- | --- |
-| 読み取る内容 | 指示と、対応エディタで選択したテキスト | サンプルのメモ 3 行 |
-| 指示の変更 | 入力するか、ボタンを押しながら話す。古い提案は破棄 | 2 種類の指示を切り替え |
-| モデル | ローカルモデル、または自分の API キーで使うクラウドサービス | モデルは使用しない |
-| 書き込み | 1 回の置換を承認後、アプリが書き込み先を再確認 | 適用、停止、ウインドウ切り替えの再現 |
+| 画面上のガイド | サンプル画面のボタンを示す | 許可された画面内の操作対象を特定する |
+| 音声と文字 | 入力状態の切り替え、英語の選択肢とキーワード | 同じセッションで音声と文字の両方を使って指示を修正する |
+| アプリの操作 | ページ内でグラフ、外観、下書きを変更する | 対応アプリでクリック、スクロール、入力を行い、結果を確認する |
+| モデルとプライバシー | モデルの呼び出しや他のアプリへのアクセスはない | モデルを選び、共有範囲や送信内容を確認する |
 
-## 開発予定
+初版は [SayKuku](https://github.com/UllrAI/SayKuku) のフローティングパネル、音声入力、ショートカットを活用する予定です。[移植計画](docs/saykuku.md)、[権限の設計](docs/privacy.md)、[検証項目](docs/testing.md)をご覧ください。
 
-- **ネイティブ版のテキスト編集**。テスト用エディタで指示の入力、プレビュー、1 回の置換、結果の確認までを検証します。選択範囲が変わったら書き込みを中止します。
-- **音声とモデル選択**。端末上での文字起こし、途中での言い直し、任意のクラウド推論に対応する予定です。クラウドの利用料は提供元によって異なります。
-- **画面上の操作案内**。指定したウインドウで操作対象を示す機能を検討します。自動操作の範囲を広げる前に、権限とプライバシーを改めて検証します。
+## 開発に参加する
 
-## 開発に参加するには
+架空のデータを使って、どの段階で指示を変えたいか、何を残したいかを [Issue](https://github.com/UllrAI/OpenSkydive/issues/new) でお知らせください。[ドキュメント一覧](docs/README.md)。
 
-[ドキュメント一覧](docs/README.md)、[プライバシー設計](docs/privacy.md)、[受け入れテスト](docs/testing.md)をご覧ください。特に、編集を中止すべき場面の例を募集しています。架空のデータと期待する動作を添えて [Issue を作成](https://github.com/UllrAI/OpenSkydive/issues/new)してください。個人の画面、録音、API キーは含めないでください。
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/icon-dark.webp">
+  <img src="docs/assets/icon.webp" width="48" height="48" alt="OpenSkydive のアプリアイコン">
+</picture>
 
-<img src="docs/assets/icon.webp" width="48" height="48" alt="OpenSkydive アプリアイコン">
-
-[Apache License 2.0](LICENSE) · [ブランド素材](docs/assets/README.md) · [UllrAI](https://github.com/UllrAI) の独立したプロジェクトです。OpenAI との提携関係はありません。
+[Apache License 2.0](LICENSE) · [ブランド素材](docs/assets/README.md) · [UllrAI](https://github.com/UllrAI) による独立したプロジェクトです。OpenAI との提携関係はありません。

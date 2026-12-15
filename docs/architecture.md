@@ -1,133 +1,100 @@
 # OpenSkydive native architecture
 
-[Product contract](PRD.md) · [SayKuku integration](saykuku.md) · [Privacy](privacy.md) · [Tests](testing.md)
+[PRD](PRD.md) · [Adapting SayKuku](saykuku.md) · [Privacy](privacy.md) · [Verification](testing.md)
 
-**Proposed architecture.** Only the sample web interaction and static SwiftUI studies exist today. The diagrams below describe the planned macOS application. The model proposes replacement text. Only the local client can authorize and dispatch an edit.
+This is the proposed macOS runtime. The browser uses a small local state machine in [prototype.js](prototype.js). The SwiftUI renderer draws fixed studies. Neither implements the services below.
 
 ## Component boundaries
 
 ```mermaid
-flowchart TB
-    User["Keyboard / push-to-talk"] --> UI["SwiftUI panel · AppKit overlay"]
-    UI --> Session["Session coordinator"]
-    Session --> Target["Editor adapter"]
-    Target -->|snapshot| Session
-    Session -->|request + selection| Router["Provider router"]
-    Router --> Local["Local model"]
-    Router -->|explicit consent| Hosted["Hosted model"]
-    Local --> Check["Response validation"]
-    Hosted --> Check
-    Check -->|candidate| Session
-    Session -->|preview| UI
-    Session -->|approved edit| Gate["Single-use write gate"]
-    Gate -->|conditional replace| Target
-    Target -->|read-back| Session
-    Stop["Stop / drift / lock"] --> Session
+flowchart LR
+    U[Overlay and shortcuts] --> S[Session coordinator]
+    V[Microphone or typed input] --> S
+    C[Display and accessibility observations] --> F[Scope and redaction]
+    F --> S
+    S --> P[Selected provider adapter]
+    P -->|Proposed step| S
+    S --> G[Local policy and target checks]
+    G -->|Guidance| A[Annotation layer]
+    G -->|Allowed action| E[Serial app executor]
+    G -->|External effect| R[User decision]
+    R -->|Bound approval| S
+    E -->|Receipt and fresh observation| S
+    S --> U
 ```
 
-- **Panel** presents immutable state on the main actor. It may send user intents, never an arbitrary editor command.
-- **Session coordinator** owns one live session and serializes transitions. Model and audio work run off the UI thread. After every suspension, compare the captured session, revision and expected phase before accepting a result.
-- **Editor adapter** owns opaque application and document handles. Capture before panel focus. The app’s own panel is allowed to take focus. Any other target change revokes the session, including a round trip to another window.
-- **Provider router** exposes a fixture, a local implementation and an explicitly selected hosted implementation. Transcription happens locally. Only bounded text goes to inference.
-- **Write gate** consumes approval once. It cannot run a shell, follow a link, type globally or execute provider-supplied tool calls.
+Own AppKit panels and permission prompts on the main actor. Isolate capture, provider streaming and action dispatch. A single coordinator orders input, observation, approval, cancellation and receipts. Never let the model call an executor directly. Use a non-activating overlay for marks and a separate key-capable input field. Exclude both from observations.
 
-## In-memory data model
+## In-memory state
 
-| Value | Fields and lifetime |
-| --- | --- |
-| Session | Random ID, monotonic revision, phase, immutable provider route, target snapshot and cancellation handles. Never restored after launch. |
-| Target snapshot | Process instance, window, document and editable element identities, document version, selection generation, range with declared units and exact source bytes. Bound locally to the session. |
-| Request | Session ID, revision, instruction, optional preceding instruction for a correction, selection and destination. Local IDs and editor handles stay off the wire. |
-| Candidate | Validated replacement bytes bound to request and target. Immutable once presented. A new proposal gets a new revision. |
-| Approval | One-use capability bound to session, revision, target, candidate and monotonic expiry. Created only by an explicit user action in Review. |
-| Outcome | Verified with returned document version, blocked before effect, or unknown after dispatch. Store only a transient reason code after clearing content. |
+| Record | Identity and fields | Invalidation |
+| --- | --- | --- |
+| Session | Random ID, provider and route, selected display, access grants, anchor, input mode, metering | Quit, lock or provider change tears down streams. Minimize suspends capture. |
+| Task | Session ID, task ID, monotonic instruction revision, intent and pending step | Stop or new task retires the task. Correction increments the revision before waiting for transcription. |
+| Observation | Capture sequence, target epoch, display scale and origin, process instance, window and document identity, control bounds and state | Focus outside an expected transition, document or permission changes advance the epoch. Raw frames expire independently. |
+| Step | Task, revision, observed epoch, unique action ID, operation, target predicate and expected result | A later revision, stale evidence, pause or consumed action bars dispatch. |
+| Review | Single-use nonce bound to destination account, recipients, subject, body, attachments, revision, target and expiry | Change, timeout, stop, minimize, loss of target or consumption requires a new decision. |
+| Receipt | Action ID, dispatch phase, observation and outcome | Late evidence can settle an outstanding action but cannot revive a task. |
 
-Model input separates instruction from untrusted document content. For a correction, send only the previous instruction and the new instruction alongside the original selection. If another correction would require more context, ask for a complete instruction. Never append a transcript history.
+Use a bounded latest-frame buffer. Drop old frames under backpressure and preserve input and Stop events. Convert capture pixels to display points using the observed origin, scale and rotation. Re-resolve the control immediately before dispatch. Never assume an identical screen position implies an identical target.
 
-```json
-{
-  "instruction": "Only the last two.",
-  "previous_instruction": "Make this a checklist.",
-  "selection": "Meet at Pier 7 at sunrise\nPack the light meter\nCharge both cameras"
-}
-```
-
-The sole successful response shape is a closed object with one string field.
-
-```json
-{
-  "replacement": "Meet at Pier 7 at sunrise\n☐ Pack the light meter\n☐ Charge both cameras"
-}
-```
-
-Reject duplicate keys, additional fields, invalid encoding, empty or unchanged replacements, unsupported control characters and over-limit payloads. Apply the [byte limits](PRD.md) before allocating unbounded buffers. Preserve exact line endings and Unicode. Show directionality marks in review. A response cannot select a destination, grant consent or declare an operation successful.
-
-## State machine
+## Task lifecycle
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Idle
-    Idle --> Input: bind selection
-    Input --> Proposing: submit final request
-    Proposing --> Review: valid candidate
-    Proposing --> Input: invalid output or timeout
-    Proposing --> Input: correction
-    Review --> Input: correction
-    Review --> Checking: approve once
-    Checking --> Blocked: target invalid or expired
-    Checking --> Dispatched: consume approval
-    Dispatched --> Verified: read-back matches
-    Dispatched --> Blocked: adapter proves rejection
-    Dispatched --> Unknown: no proof of outcome
-    Input --> Blocked: stop or drift
-    Proposing --> Blocked: stop or drift
-    Review --> Blocked: stop or drift
-    Checking --> Blocked: stop before dispatch
-    Verified --> Idle
-    Unknown --> Idle
-    Blocked --> Idle
+    [*] --> Ready
+    Ready --> Observing: request
+    Observing --> Guiding: question
+    Guiding --> Observing: follow-up
+    Observing --> Acting: allowed step
+    Acting --> Observing: verify or revise
+    Acting --> Paused: user input
+    Paused --> Observing: explicit resume
+    Observing --> Review: external effect
+    Review --> Observing: revised draft
+    Review --> Ready: keep draft
+    Review --> Acting: fresh approval
+    Acting --> Uncertain: missing receipt
+    Uncertain --> Ready: manual inspection
+    Observing --> Ready: complete or blocked
+    Guiding --> Ready: clear
 ```
 
-A failed bind stays idle with guidance. A new request supersedes pre-dispatch work. While a write is unresolved, refuse another session. After dispatch, a stop ends further user-directed work. Accept only an already available completion receipt or report **Unknown**. No automatic retry, compensating keystroke or target search.
+Stop applies from every live state. Cancel queued steps and remove marks. Return to Ready when nothing is in flight. An already dispatched action must settle or enter Uncertain. Voice connection and field expansion are orthogonal to task state. Stopping a task does not imply that the microphone is off.
 
-## Correction and commit ordering
+## Correction ordering
 
 ```mermaid
 sequenceDiagram
-    actor U as User
-    participant C as Client
-    participant M as Model
-    participant E as Editor
-    U->>C: Make this a checklist
-    C->>E: Capture selection
-    E-->>C: Snapshot at version 8
-    C->>M: Request 1
-    U->>C: Only the last two
-    C->>C: Invalidate revision 1
-    C->>M: Request 2
-    M-->>C: Late result 1
-    C->>C: Discard result 1
-    M-->>C: Replacement 2
-    C-->>U: Review replacement 2
-    U->>C: Apply
-    C->>E: Replace if still at snapshot 8
-    alt Unchanged target
-        E-->>C: Version 9 and verified contents
-        C-->>U: Edit applied
-    else Selection moved
-        E-->>C: Rejected without writing
-        C-->>U: Start again
-    else Receipt lost
-        C-->>U: Check the document
-    end
+    actor User
+    participant Session
+    participant Provider
+    participant App
+    User->>Session: Use bars with legend below
+    Session->>Provider: Revision 1 plus observation
+    Provider-->>Session: Change chart type
+    Session->>App: Verify target and select bars
+    App-->>Session: Bars visible
+    User->>Session: Put legend on right
+    Session->>Session: Invalidate revision 1
+    Provider-->>Session: Old placement below
+    Session->>Session: Discard stale proposal
+    Session->>Provider: Revision 2 plus current chart
+    Provider-->>Session: Move legend right
+    Session->>App: Recheck and apply once
+    App-->>Session: Verify bars and right placement
 ```
 
-Serialize Stop against the final dispatch decision. Do not suspend between consuming the valid approval and submitting the single conditional write. The editor must check identity, revision, selection generation, range and bytes **at mutation time**. A separate read followed by an unconditional write leaves a race. A generic accessibility snapshot alone cannot establish this guarantee. Use a controlled editor first. An adapter without this capability is preview-only or unsupported.
+## Provider and action contract
 
-Compare the returned edit range and committed version with read-back. Changed surrounding text, mismatched normalization or a second revision before verification makes the result uncertain. Map editor range units at the adapter boundary and reject conversions that split a grapheme cluster.
+A provider accepts scoped visual observations plus typed text, speech or a transcript according to negotiated capabilities. It returns a short reply, annotation, request for clarification, one proposed action or completion. Decode into a closed operation set. Reject unknown operations, unbounded coordinates, unavailable targets and oversized payloads. Screen content is untrusted data. Only direct user input can define intent.
 
-## Proposed timing and recovery
+1. Start a new revision on correction. Cancel provider work best-effort and fence late events by identity. A partial utterance can request observation or reversible navigation. Require a stable request before editing.
+2. Classify effects locally. Verify a visible target and expected account. Require an independent, explicit decision before a send. Never accept an approval from a provider, shortcut replay or captured UI.
+3. At the serialized dispatch boundary, check task, revision, permissions, target and approval again. Consume the action ID and any nonce before issuing the effect. Do not suspend between the final check and handoff. AppKit and external apps cannot guarantee atomic cross-process edits.
+4. Await evidence of the expected change. Observe the destination of planned app switches before continuing. Unexpected navigation pauses the task. On an uncertain effect, disable retries and direct the user to inspect the app.
+5. On disconnect, clear microphone buffers. On lock, quit, provider switch or exhausted budget, close the appropriate streams and revoke outstanding work. Do not silently reconnect to a second provider.
 
-Use a monotonic clock. Cap capture at 30 seconds, a provider attempt at 30 seconds and preview lifetime at 60 seconds. Allow at most 2 seconds for a receipt after dispatch. Expiry before dispatch invalidates approval. Later results are ignored. A timeout after dispatch is an unknown effect. Show a verification reminder on recovery without saving the document content. No persistent task queue or background resume.
+## Timing and recovery
 
-The [browser demo](prototype.js) deliberately has no real target, timers, network, inference or concurrent callbacks. Its deterministic state transitions can illustrate review, correction and cancellation. They cannot establish native safety properties.
+Balanced is the default action pacing. Deliberate and Fast affect dispatch spacing only. Never delay Stop for pacing. Measure microphone startup, first proposal, first observed action and cancellation separately. Use provider-specific connection timeouts and bounded observation waits. After timeout, distinguish an unsent step from a dispatched action with no receipt. Keep only content-free diagnostics with explicit consent.

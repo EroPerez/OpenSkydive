@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OpenSkydive – Open-source alternative to OpenAI Skydive for Mac</title>
-  <meta name="description" content="Try OpenSkydive’s interactive prototype for a macOS AI agent. Preview a text edit, change your instruction and see what happens when you switch windows.">
+  <meta name="description" content="Explore OpenSkydive, an open-source Mac computer-use agent in development. Try screen guidance, live chart changes and a voice-directed email workflow.">
   <link rel="canonical" href="https://ullrai.github.io/OpenSkydive/">
-  <link rel="icon" href="assets/icon.webp">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ullrai.github.io/OpenSkydive/">
   <meta property="og:title" content="OpenSkydive – An open-source alternative to OpenAI Skydive">
-  <meta property="og:description" content="Try a Mac desktop agent prototype with a sample note. Revise a request, review the edit or stop it before anything changes.">
+  <meta property="og:description" content="See a Mac AI assistant point out controls, update a slide and turn notes into an email draft.">
   <meta property="og:image" content="https://ullrai.github.io/OpenSkydive/assets/openskydive-social.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
@@ -18,68 +18,154 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="prototype.css">
   <script src="prototype.js" defer></script>
+  <script>
+    const {hostname, pathname, protocol} = location
+    const pages = hostname === 'ullrai.github.io' && pathname.startsWith('/OpenSkydive/')
+    if (protocol === 'https:' && (pages || hostname === 'openskydive.run' || hostname === 'www.openskydive.run')) {
+      const tracker = document.createElement('script')
+      tracker.src = 'https://track.pixmiller.com/script.js'
+      tracker.dataset.websiteId = '950bbe32-2808-4d0f-9823-dc2d0ab6865b'
+      tracker.dataset.excludeSearch = 'true'
+      tracker.dataset.excludeHash = 'true'
+      tracker.dataset.doNotTrack = 'true'
+      document.head.append(tracker)
+    }
+  </script>
 </head>
 <body>
   <header>
-    <strong><img src="assets/icon.webp" width="36" height="36" alt="">OpenSkydive</strong>
+    <strong><img src="assets/icon.svg" width="36" height="36" alt="">OpenSkydive</strong>
     <nav aria-label="Project"><a href="https://github.com/UllrAI/OpenSkydive/tree/main/docs">Docs</a><a href="https://github.com/UllrAI/OpenSkydive">GitHub ↗</a></nav>
   </header>
   <main>
-    <h1>OpenSkydive, an open-source alternative to OpenAI Skydive</h1>
-    <p>OpenSkydive is a design for a macOS AI agent you can steer by voice or text. Try a correction in this scripted prototype. Only the sample note can change. No microphone, screen access or AI service is involved.</p>
-    <section class="scene" aria-label="OpenSkydive interactive prototype">
-      <div class="workspace">
-        <article>
-          <div class="bar"><i aria-hidden="true"></i>Notebook</div>
-          <div class="paper">
-            <div class="eyebrow">Field notes &nbsp; / &nbsp; 07</div>
-            <h2>Harbor shoot</h2>
-            <div id="note">
-              <span>Meet at Pier 7 at sunrise</span>
-              <span>Pack the light meter</span>
-              <span>Charge both cameras</span>
-            </div>
-            <div class="stamp" aria-hidden="true">
-              <svg viewBox="0 0 330 80" fill="none" stroke="currentColor" stroke-width="1.6">
-                <circle cx="264" cy="32" r="21" fill="#ff673a" stroke="none"/>
-                <path d="M0 52h330M12 61h70m14 0h128m14 0h78M73 70h98m23 0h84M116 78h103M35 52l30-12 30 1 36-12 30 10 28-4 42 17M90 52l49-10 20 3 19-1 24 8M202 52l22-7 29 7M4 24q9-4 16 3 5-8 14-7m7-6q6-2 10 2 3-5 9-5"/>
-              </svg>
-            </div>
-          </div>
-        </article>
-        <div class="panel">
-          <div class="panel-head"><strong><img src="assets/icon.webp" width="32" height="32" alt="">OpenSkydive</strong>
-            <button id="stop">Stop <kbd>Esc</kbd></button>
-          </div>
-          <div class="scope">Notebook &nbsp;·&nbsp; Selected text only</div>
-          <div id="status" role="status" aria-atomic="true">
-            <h2 tabindex="-1" id="request">“Make this a checklist.”</h2>
-            <div id="output"></div>
-          </div>
-          <div class="controls">
-            <button id="revise">Only the last two</button>
-            <button id="apply">Apply edit</button>
-            <button id="reset" hidden>Try again</button>
-          </div>
-        </div>
+    <h1>Talk your way through a task on Mac.</h1>
+    <p>OpenSkydive is an open-source alternative to OpenAI Skydive in development. Ask where a control is, let the assistant use it, then change your mind mid-task.</p>
+    <div class="toolbar">
+      <div class="tasks" role="group" aria-label="Choose a task">
+        <button data-task="chart">Edit a chart</button>
+        <button data-task="theme">Find dark mode</button>
+        <button data-task="mail">Draft an email</button>
       </div>
-      <div class="tools"><span>Interactive prototype</span><button id="switch">Simulate window switch ↗</button></div>
-      <noscript>Enable JavaScript for the interactive example.</noscript>
+      <label>Action speed
+        <select id="speed">
+          <option>Deliberate</option>
+          <option selected>Balanced</option>
+          <option>Fast</option>
+        </select>
+      </label>
+      <select id="theme" aria-label="Desktop appearance" title="Desktop appearance">
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+      <button id="restart" aria-label="Restart task" title="Restart task">↻</button>
+    </div>
+    <section class="scene" id="workspace" aria-label="OpenSkydive workspace">
+      <div id="session">
+        <button id="minimize" title="Minimize (Control + Space)" aria-label="Minimize">×</button>
+        <button id="orb" aria-label="Expand input" title="Click to type or drag to a corner">
+          <img id="session-icon" src="assets/icon.svg" alt="" width="48" height="48" draggable="false">
+        </button>
+        <form id="composer" class="glass">
+          <span id="status" role="status">Listening</span>
+          <input id="input" aria-label="Instruction" placeholder="Talk or type" autocomplete="off" hidden>
+          <button type="button" id="mode" title="Switch input (⌘D)" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path id="wave" d="M3 9v6m4-10v14m5-17v20m5-15v10m4-8v6"/>
+              <path id="mic" d="M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0ZM5 11v1a7 7 0 0 0 14 0v-1m-7 8v3"/>
+            </svg>
+          </button>
+          <button type="submit" id="submit" aria-label="Submit instruction" hidden>↑</button>
+          <button type="button" id="stop" title="Stop task (Esc twice)" aria-label="Stop task"></button>
+        </form>
+      </div>
+      <button class="glass" id="restore" hidden>OpenSkydive</button>
+      <article id="target" aria-label="Current app" class="glass">
+        <section id="chart" hidden>
+          <div class="pane-title"><i></i> Slides <button id="chart-type" class="point">Chart type ⌄</button></div>
+          <div class="sheet">
+            <small>Quarterly report</small>
+            <h2>Studio bookings</h2>
+            <div id="plot">
+              <svg viewBox="0 0 340 215" role="img" aria-label="Bookings per quarter for two studios">
+                <path d="M5 20H335M5 70H335M5 120H335M5 170H335" stroke="currentColor" opacity=".13"/>
+                <g id="curves" fill="none" stroke-width="4" stroke-linecap="round">
+                  <path d="M46 100 128 60 210 75 292 22" stroke="#4783f7"/>
+                  <path d="M46 134 128 115 210 89 292 106" stroke="#ff9052"/>
+                </g>
+                <g id="bars" fill="#4783f7">
+                  <path d="M27 100h18v70H27zM109 60h18v110h-18zM191 75h18v95h-18zM273 22h18v148h-18z"/>
+                  <path fill="#ff9052" d="M48 134h18v36H48zM130 115h18v55h-18zM212 89h18v81h-18zM294 106h18v64h-18z"/>
+                </g>
+                <g text-anchor="middle" font-size="12" fill="currentColor">
+                  <text x="46" y="193">Q1</text><text x="128" y="193">Q2</text>
+                  <text x="210" y="193">Q3</text><text x="292" y="193">Q4</text>
+                </g>
+              </svg>
+              <div id="legend"><span>North</span><span>West</span></div>
+            </div>
+          </div>
+        </section>
+        <section id="appearance" hidden>
+          <div class="pane-title"><i></i> System Settings</div>
+          <div class="sheet">
+            <h2>Appearance</h2>
+            <div class="appearances">
+              <button id="light">Light</button>
+              <button id="dark" class="point">Dark</button>
+            </div>
+          </div>
+        </section>
+        <section id="note" hidden>
+          <div class="pane-title"><i></i> Notes</div>
+          <div class="sheet">
+            <h2>Harbor shoot</h2>
+            <img src="assets/harbor.webp" alt="A wooden pier at sunrise">
+            <h3>Shot list</h3>
+            <p>Start with a wide shot of the pier. Move closer for the reflections when the sun clears the ridge.</p>
+            <h3>Before we leave</h3>
+            <mark>Meet at Pier 7 at sunrise<br>Pack the light meter<br>Charge both cameras</mark>
+          </div>
+        </section>
+      </article>
+      <section id="draft" class="glass" hidden>
+        <div class="pane-title"><i></i> New Message
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9 22 2 15 22 11 14 18 6 9 12Z"/></svg>
+        </div>
+        <div>To <span>Maya Chen</span></div>
+        <div>Subject &nbsp; Harbor shoot</div>
+        <p>Hi Maya,</p>
+        <p id="body"></p>
+        <p>Thanks,<br>Alex</p>
+      </section>
+      <div id="reply" class="glass">
+        <span id="answer" role="status" tabindex="-1"></span>
+        <div id="decision" hidden>
+          <button id="keep">Keep draft</button>
+          <button id="send">Send</button>
+        </div>
+        <button id="clear" aria-label="Clear pointer">×</button>
+      </div>
+      <noscript>Enable JavaScript to explore these tasks.</noscript>
     </section>
+    <div class="follow">
+      <q id="request"></q>
+      <div id="actions"></div>
+    </div>
     <div class="info">
       <section>
         <h2>How would OpenSkydive work?</h2>
-        <p>Select a passage, then say or type an instruction. Check the proposed change alongside the original. If you change your mind, revise the request or press Esc. Switching to another window invalidates the preview.</p>
+        <p>Try a suggestion below the desktop or click the floating icon to type. Drag it to a top corner. Switch input with ⌘D. Move over the app to take over. Press Stop or Esc twice within a second to end the task.</p>
         <a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/design.md">Explore the interaction design →</a>
       </section>
       <section>
         <h2>Can I install it on macOS?</h2>
-        <p>The native app is still in design. Its starting point is <a href="https://github.com/UllrAI/SayKuku">SayKuku</a>, an open-source Mac voice app. We plan to start with selected text, on-device speech recognition and a choice of local or hosted models. The prototype above uses fixed responses and runs offline after download.</p>
+        <p>The native app is still in design. Its starting point is <a href="https://github.com/UllrAI/SayKuku">SayKuku</a>, an open-source Mac voice app. The browser experience uses built-in examples and works offline after download. It never accesses your Mac, microphone or mail. The hosted page uses <a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/privacy.md">Umami pageview analytics</a>.</p>
         <a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/PRD.md">Read the product requirements →</a>
       </section>
     </div>
     <figure>
-      <img src="assets/home.png" loading="lazy" alt="OpenSkydive on macOS with Fn voice input and a practice area" width="2000" height="1360">
+      <img src="assets/home-dark.webp" loading="lazy" alt="OpenSkydive on macOS with the skydiver control above Notes and a Mail draft" width="2240" height="1384">
       <figcaption>Mac app design preview · <a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/saykuku.md">How we plan to adapt SayKuku</a></figcaption>
     </figure>
   </main>

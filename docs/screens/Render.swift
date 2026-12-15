@@ -1,184 +1,305 @@
-// Static SwiftUI studies for the SayKuku-based Mac client. Run from the repository root.
+// Editable Mac studies. Use --preview for the live material or pass a directory for PNG exports.
 import AppKit
 import SwiftUI
 
-private let ink = Color(red: 0.04, green: 0.08, blue: 0.21)
-private let blue = Color(red: 0.04, green: 0.18, blue: 0.70)
-private let orange = Color(red: 1, green: 0.44, blue: 0.27)
-private let canvas = Color(red: 0.96, green: 0.97, blue: 0.99)
-
-private extension View {
-    func card() -> some View {
-        padding(20)
-            .background(.white, in: RoundedRectangle(cornerRadius: 18))
-            .overlay(RoundedRectangle(cornerRadius: 18).stroke(ink.opacity(0.09)))
-    }
+private enum Screen: String, CaseIterable {
+    case home, privacy, overlay
 }
 
 private struct Study: View {
+    let screen: Screen
     let chinese: Bool
-    let privacy: Bool
+    let wallpaper: NSImage
+    let harbor: NSImage
     let icon: NSImage
-    let sky: NSImage
+    let darkIcon: NSImage
+    let live: Bool
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.accessibilityReduceTransparency) private var opaque
 
-    func copy(_ en: String, _ zh: String) -> String { chinese ? zh : en }
+    private var dark: Bool { scheme == .dark }
+    private var paper: Color { dark ? Color(white: 0.095) : .white }
+    private var ink: Color { dark ? Color(white: 0.96) : Color(white: 0.10) }
+    private var accent: Color { dark ? Color(red: 0.4, green: 0.68, blue: 1) : Color(red: 0, green: 0.38, blue: 0.92) }
+    private func t(_ english: String, _ zh: String) -> String { chinese ? zh : english }
 
-    var sidebar: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 8) {
-                ForEach([Color.red, .yellow, .green], id: \.self) { color in
-                    Circle().fill(color).frame(width: 12, height: 12)
+    // The backdrop is part of the study, so exports don't need screen access.
+    var desktop: some View {
+        Image(nsImage: wallpaper).resizable().scaledToFill()
+            .frame(width: 1120, height: 692).clipped()
+            .overlay(.black.opacity(dark ? 0.38 : 0))
+    }
+
+    // ImageRenderer omits live glass. Keep the same content and approximate the frost for export.
+    @ViewBuilder func glass(radius: CGFloat, @ViewBuilder content: () -> some View) -> some View {
+        let shape = RoundedRectangle(cornerRadius: radius)
+        if opaque {
+            content().background(paper, in: shape)
+        } else if #available(macOS 26, *), live {
+            content().glassEffect(.regular, in: shape)
+        } else {
+            content()
+                .background {
+                    shape.fill(paper.opacity(dark ? 0.64 : 0.57))
+                        .shadow(color: .black.opacity(0.065), radius: 5, y: 2)
                 }
-            }.padding(.leading, 10)
-            HStack(spacing: 10) {
-                Image(nsImage: icon).resizable().frame(width: 38, height: 38)
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
-                Text("OpenSkydive").font(.system(size: 18, weight: .bold))
-            }.padding(.vertical, 26).padding(.leading, 6)
-            item("house.fill", copy("Home", "首页"), selected: !privacy)
-            item("command", copy("Shortcuts", "快捷键"))
-            item("cpu", copy("Models", "模型"))
-            Spacer()
-            Divider()
-            item("gearshape", copy("Settings", "设置"), selected: privacy)
+                .overlay(shape.strokeBorder(
+                    LinearGradient(colors: [.white.opacity(0.8), .white.opacity(0.12), .white.opacity(0.45)],
+                                   startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1))
         }
-        .padding(.horizontal, 14).padding(.vertical, 20)
-        .frame(width: 210)
-        .background(blue.opacity(0.045))
     }
 
-    func item(_ symbol: String, _ name: String, selected: Bool = false) -> some View {
-        HStack(spacing: 10) {
-            Image(systemName: symbol).frame(width: 20)
-            Text(name).fontWeight(.medium)
-            Spacer()
+    var lights: some View {
+        HStack(spacing: 8) {
+            ForEach([Color.red, .yellow, .green], id: \.self) { color in
+                Circle().fill(color.gradient).frame(width: 12, height: 12)
+                    .overlay(Circle().stroke(.black.opacity(0.1), lineWidth: 0.6))
+            }
         }
-        .foregroundStyle(selected ? blue : ink.opacity(0.8))
-        .padding(12)
-        .background(blue.opacity(selected ? 0.1 : 0), in: RoundedRectangle(cornerRadius: 11))
     }
 
-    var hero: some View {
-        ZStack(alignment: .leading) {
-            blue
-            Image(nsImage: sky).resizable().scaledToFill().frame(width: 780, height: 152)
-                .frame(width: 338, height: 152, alignment: .trailing).clipped()
-                .mask(LinearGradient(colors: [.clear, .black, .black, .black, .black], startPoint: .leading, endPoint: .trailing))
-                .frame(maxWidth: .infinity, alignment: .trailing)
-            VStack(alignment: .leading, spacing: 9) {
-                Text(copy("Quick Start", "快速开始")).font(.system(size: 32, weight: .bold))
-                Text(copy("Select text. Ask for an edit. Review it here.", "选中文字，说出要求，确认后再修改。"))
-            }.padding(26).foregroundStyle(.white)
-        }.frame(height: 152).clipShape(RoundedRectangle(cornerRadius: 20))
+    var orb: some View {
+        ZStack {
+            Image(nsImage: dark ? darkIcon : icon).resizable().interpolation(.high).clipShape(Circle())
+            Circle().fill(
+                RadialGradient(colors: [.clear, .white.opacity(0.32)], center: .center, startRadius: 18, endRadius: 26))
+            Circle().strokeBorder(.white.opacity(0.65), lineWidth: 1)
+        }.frame(width: 48, height: 48)
     }
 
-    func gesture(_ key: String, _ symbol: String, _ name: String, _ detail: String) -> some View {
-        VStack(alignment: .leading, spacing: 9) {
-            HStack {
-                Image(systemName: symbol).font(.title2).foregroundStyle(blue)
-                    .frame(width: 38, height: 38).background(blue.opacity(0.08), in: RoundedRectangle(cornerRadius: 11))
+    var session: some View {
+        VStack(spacing: 4) {
+            orb
+            glass(radius: 18) {
+                HStack(spacing: 7) {
+                    Text(t("Listening", "聆听中")).font(.system(size: 13, weight: .medium))
+                    Image(systemName: "stop.circle.fill").font(.system(size: 18))
+                }.padding(.leading, 11).padding(.trailing, 6).frame(height: 30)
+            }
+        }
+    }
+
+    var controls: some View {
+        VStack(spacing: 52) {
+            session
+            glass(radius: 25) {
+                HStack {
+                    Text(t("Talk or type", "说话或输入")).opacity(0.74)
+                    Spacer()
+                    Image(systemName: "waveform").foregroundStyle(accent)
+                    Image(systemName: "stop.circle.fill").font(.system(size: 23))
+                }.padding(.horizontal, 16).frame(width: 334, height: 48)
+            }
+            glass(radius: 24) {
+                HStack {
+                    Text(t("Control computer", "操作你的 Mac")).opacity(0.74)
+                    Spacer()
+                    Image(systemName: "mic")
+                }.padding(.horizontal, 18).frame(width: 334, height: 48)
+            }
+        }.font(.system(size: 16, weight: .medium))
+    }
+
+    var lines: [String] {
+        [t("Meet at Pier 7 at sunrise", "日出时在 7 号码头集合"),
+         t("Pack the light meter", "带上测光表"),
+         t("Charge both cameras", "给两台相机充电")]
+    }
+
+    var note: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(spacing: 14) {
+                lights
+                Image(systemName: "sidebar.left")
+                Text(t("Notes", "备忘录")).fontWeight(.semibold)
                 Spacer()
-                Text(key).font(.system(size: 13, weight: .semibold)).padding(.horizontal, 10).padding(.vertical, 5)
-                    .background(canvas, in: RoundedRectangle(cornerRadius: 6))
-                    .overlay(RoundedRectangle(cornerRadius: 6).stroke(ink.opacity(0.15)))
-            }
-            Text(name).font(.system(size: 18, weight: .semibold))
-            Text(detail).foregroundStyle(ink.opacity(0.7)).font(.system(size: 14))
-        }.frame(maxWidth: .infinity, alignment: .leading).card()
+                Image(systemName: "arrow.counterclockwise")
+                Image(systemName: "ellipsis.circle")
+            }.padding(.horizontal, 18).frame(height: 50)
+            VStack(alignment: .leading, spacing: 16) {
+                Text(t("Harbor shoot", "码头日出拍摄")).font(.system(size: 27, weight: .bold))
+                Image(nsImage: harbor).resizable().scaledToFill()
+                    .frame(height: 150).clipShape(RoundedRectangle(cornerRadius: 11))
+                Text(t("Shot list", "拍摄计划")).font(.system(size: 17, weight: .semibold))
+                Text(t("Start with a wide shot of the pier. Move closer for the reflections when the sun clears the ridge.",
+                       "先拍一张码头全景。等太阳升过山脊，走近一点，拍水面上的倒影。"))
+                    .lineSpacing(4).fixedSize(horizontal: false, vertical: true)
+                Text(t("Before we leave", "出发前")).font(.system(size: 17, weight: .semibold)).padding(.top, 4)
+                VStack(alignment: .leading, spacing: 1) {
+                    ForEach(lines, id: \.self) { line in
+                        Text(line).padding(.horizontal, 3).frame(height: 23)
+                            .background(accent.opacity(dark ? 0.42 : 0.18))
+                    }
+                }
+            }.font(.system(size: 15)).padding(.horizontal, 26).padding(.top, 12)
+            Spacer()
+            Label(t("3 lines selected", "已选中 3 行"), systemImage: "selection.pin.in.out")
+                .font(.system(size: 12)).opacity(0.68).padding(20)
+        }
     }
 
-    var home: some View {
-        VStack(spacing: 18) {
-            hero
-            HStack(spacing: 16) {
-                gesture("Fn", "mic.fill", copy("Voice Input", "语音输入"),
-                        copy("Hold to dictate an instruction.", "按住说话，松开后核对指令。"))
-                gesture("Fn Fn", "waveform", copy("Voice Agent", "语音助手"),
-                        copy("Ask for changes to your selection.", "连按两次，说出要怎么改。"))
+    var mail: some View {
+        VStack(alignment: .leading, spacing: 15) {
+            HStack(spacing: 20) {
+                lights
+                Spacer()
+                Image(systemName: "paperplane.fill").foregroundStyle(accent)
+                Image(systemName: "paperclip")
+                Text("Aa").font(.system(size: 15, weight: .medium))
+                Image(systemName: "ellipsis.circle")
             }
-            VStack(alignment: .leading, spacing: 14) {
-                HStack {
-                    Text(copy("Try it here", "试写区")).font(.system(size: 18, weight: .semibold))
-                    Spacer()
-                    Label(copy("Sample note", "示例笔记"), systemImage: "doc.plaintext").foregroundStyle(blue)
-                }
-                Text(copy("Meet at Pier 7 at sunrise\nPack the light meter\nCharge both cameras",
-                          "日出时在 7 号码头集合\n带上测光表\n给两台相机充电"))
-                    .lineSpacing(5).padding(14).frame(maxWidth: .infinity, alignment: .leading)
-                    .background(canvas, in: RoundedRectangle(cornerRadius: 10))
-                HStack {
-                    Text(copy("Make the last two lines a checklist.", "把最后两行改成待办清单。"))
-                    Spacer()
-                    Text(copy("Preview edit", "预览修改")).fontWeight(.semibold)
-                        .padding(.horizontal, 20).frame(height: 44).background(orange, in: Capsule())
-                }
-            }.card()
-            Label(copy("Practice uses sample data on this Mac.", "练习仅使用本机示例数据。"), systemImage: "lock.fill")
-                .foregroundStyle(ink.opacity(0.7)).font(.system(size: 13))
+            .overlay(Text(t("New Message", "新邮件")).fontWeight(.semibold))
+            .padding(.bottom, 10)
+            HStack {
+                Text(t("To", "收件人")).opacity(0.65)
+                Text(t("Maya Chen", "小夏")).padding(.vertical, 3).padding(.horizontal, 9)
+                    .background(accent.opacity(0.16), in: Capsule())
+            }
+            Divider()
+            HStack {
+                Text(t("Subject", "主题")).opacity(0.65)
+                Text(t("Harbor shoot", "码头日出拍摄"))
+            }
+            Divider()
+            Text(t("Hi Maya,\n\nSee you at Pier 7 at sunrise. Please bring the light meter and both cameras, fully charged.\n\nThanks,\nAlex",
+                   "小夏，早！\n\n日出时在 7 号码头见。请带上测光表，记得把两台相机都充好电。\n\n明早见！\n阿哲"))
+                .font(.system(size: 16)).lineSpacing(5).fixedSize(horizontal: false, vertical: true)
+            Spacer()
+        }.padding(22)
+    }
+
+    var review: some View {
+        glass(radius: 23) {
+            HStack(spacing: 14) {
+                Text(t("Send to Maya?", "发送给小夏？")).fontWeight(.medium)
+                Text(t("Keep draft", "保留草稿"))
+                Text(t("Send", "发送")).foregroundStyle(.white)
+                    .padding(.horizontal, 15).frame(height: 30).background(Color.blue.gradient, in: Capsule())
+            }.padding(.leading, 18).padding(.trailing, 8).frame(height: 46)
+        }
+    }
+
+    var handoff: some View {
+        ZStack(alignment: .top) {
+            desktop
+            glass(radius: 19) {
+                note.frame(width: 486, height: 548)
+                    .background(paper.opacity(0.88), in: RoundedRectangle(cornerRadius: 19))
+            }.offset(x: -254, y: 111)
+            glass(radius: 19) {
+                mail.frame(width: 510, height: 392)
+                    .background(paper.opacity(0.93), in: RoundedRectangle(cornerRadius: 19))
+            }.offset(x: 220, y: 188)
+            review.offset(x: 308, y: 120)
+            Image(systemName: "cursorarrow").font(.system(size: 23, weight: .bold))
+                .foregroundStyle(.blue).offset(x: 336, y: 230)
+            session.padding(.top, 16)
         }
     }
 
     func row(_ symbol: String, _ title: String, _ detail: String, _ status: String) -> some View {
-        HStack(spacing: 16) {
-            Image(systemName: symbol).font(.title2).frame(width: 28).foregroundStyle(blue)
+        HStack(spacing: 14) {
+            Image(systemName: symbol).font(.system(size: 17)).frame(width: 24).foregroundStyle(accent)
             VStack(alignment: .leading, spacing: 5) {
-                Text(title).fontWeight(.semibold)
-                Text(detail).font(.system(size: 14)).foregroundStyle(ink.opacity(0.7))
+                Text(title).fontWeight(.medium)
+                Text(detail).font(.system(size: 13)).opacity(0.7)
             }
             Spacer()
-            Text(status).foregroundStyle(blue).fontWeight(.medium)
-        }.padding(.vertical, 12)
+            Text(status).opacity(0.75)
+        }.padding(.horizontal, 16).frame(height: 72)
     }
 
     var settings: some View {
-        VStack(alignment: .leading, spacing: 22) {
-            Text(copy("Settings", "设置")).font(.system(size: 28, weight: .bold))
-            HStack {
-                ForEach([copy("General", "通用"), copy("Voice", "语音"), copy("Models", "模型"), copy("Privacy", "隐私")], id: \.self) { label in
-                    Text(label).frame(maxWidth: .infinity).padding(8)
-                        .background(label == copy("Privacy", "隐私") ? Color.white : .clear, in: RoundedRectangle(cornerRadius: 8))
-                }
-            }.padding(4).background(ink.opacity(0.07), in: RoundedRectangle(cornerRadius: 11))
-            Text(copy("What the model receives", "模型可以看到什么")).font(.system(size: 19, weight: .semibold))
+        VStack(alignment: .leading, spacing: 14) {
+            Image(systemName: "hand.raised.fill").font(.system(size: 34)).foregroundStyle(accent)
+            Text(t("Privacy", "隐私")).font(.system(size: 26, weight: .bold))
+            Text(t("Session permissions", "会话权限")).fontWeight(.semibold).padding(.top, 14)
             VStack(spacing: 0) {
-                row("text.cursor", copy("Selected text", "选中文字"), copy("Only the passage you highlight.", "仅限你在编辑器中选中的段落。"), copy("Included", "包含"))
+                row("rectangle.on.rectangle", t("Screen recording", "屏幕录制"), t("See what’s visible while a session is active.", "仅在会话期间查看屏幕上的可见内容。"), t("Allowed", "已允许"))
                 Divider()
-                row("mic", copy("Instruction", "操作指令"), copy("Typed text or a transcript. Audio stays on this Mac.", "键入的文字或语音转写结果，音频保留在本机。"), copy("Included", "包含"))
+                row("cursorarrow", t("Accessibility", "辅助功能"), t("Click, type and navigate between apps.", "点击、键入和切换应用。"), t("Allowed", "已允许"))
                 Divider()
-                row("macwindow", copy("Screen and clipboard", "屏幕和剪贴板"), copy("Window titles and URLs are also excluded.", "窗口标题和网址也不会发送给模型。"), copy("Excluded", "排除"))
-            }.card()
-            Text(copy("Where it goes", "处理位置")).font(.system(size: 19, weight: .semibold))
-            row("desktopcomputer", copy("Local model", "本地模型"), copy("Hosted processing requires separate consent.", "切换到云端处理前需单独确认。"), copy("On this Mac", "本机处理")).card()
-        }
+                row("mic", t("Microphone", "麦克风"), t("Listen in Voice mode. Mute to stop audio.", "在语音模式下聆听，静音后停止采集。"), t("Muted", "已静音"))
+            }.background(ink.opacity(0.04), in: RoundedRectangle(cornerRadius: 13))
+            Text(t("Session data", "会话数据")).fontWeight(.semibold).padding(.top, 12)
+            row("lock", t("Audio and screen history", "音频与屏幕历史"), t("OpenSkydive does not archive recordings.", "OpenSkydive 不保存录音或录屏。"), t("Off", "关闭"))
+                .background(ink.opacity(0.04), in: RoundedRectangle(cornerRadius: 13))
+        }.frame(width: 634).frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     var body: some View {
-        HStack(spacing: 0) {
-            sidebar
-            Divider()
-            Group { if privacy { settings } else { home } }
-                .padding(32).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        Group {
+            switch screen {
+            case .home:
+                handoff
+            case .privacy:
+                ZStack {
+                    desktop
+                    glass(radius: 22) {
+                        settings.frame(width: 740, height: 576)
+                            .background(paper.opacity(0.86), in: RoundedRectangle(cornerRadius: 22))
+                            .overlay(alignment: .topLeading) { lights.padding(18) }
+                    }
+                }
+            case .overlay:
+                ZStack {
+                    desktop
+                    controls
+                }.frame(width: 500, height: 410).clipped()
+            }
         }
-        .font(.system(size: 15)).foregroundStyle(ink)
-        .frame(width: 1000, height: 680)
-        .background(canvas).clipShape(RoundedRectangle(cornerRadius: 20))
+        .font(.system(size: 14)).foregroundStyle(ink)
     }
 }
 
 @main
-struct Render {
+final class Render: NSObject, NSApplicationDelegate {
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+
     @MainActor static func main() throws {
         let directory = URL(fileURLWithPath: "docs/assets", isDirectory: true)
+        let wallpaper = try NSImage(data: Data(contentsOf: directory.appendingPathComponent("ridge.webp")))!
+        let harbor = try NSImage(data: Data(contentsOf: directory.appendingPathComponent("harbor.webp")))!
         let icon = try NSImage(data: Data(contentsOf: directory.appendingPathComponent("icon.webp")))!
-        let sky = try NSImage(data: Data(contentsOf: directory.appendingPathComponent("openskydive.webp")))!
+        let darkIcon = try NSImage(data: Data(contentsOf: directory.appendingPathComponent("icon-dark.webp")))!
+        let options = CommandLine.arguments
+        let live = options.contains("--preview")
+
+        func study(_ screen: Screen, chinese: Bool) -> some View {
+            Study(screen: screen, chinese: chinese, wallpaper: wallpaper, harbor: harbor, icon: icon, darkIcon: darkIcon, live: live)
+        }
+
+        if live {
+            let app = NSApplication.shared
+            let screen = Screen.allCases.first { options.contains("--" + $0.rawValue) } ?? .home
+            let view = study(screen, chinese: options.contains("--zh"))
+            let window = NSWindow(contentViewController: NSHostingController(rootView: view))
+            if options.contains("--dark") { window.appearance = NSAppearance(named: .darkAqua) }
+            if options.contains("--light") { window.appearance = NSAppearance(named: .aqua) }
+            let delegate = Render()
+            app.delegate = delegate
+            window.title = "OpenSkydive · Design preview"
+            window.center()
+            window.makeKeyAndOrderFront(nil)
+            withExtendedLifetime(delegate) { app.run() }
+            return
+        }
+
+        guard options.count == 2 else {
+            print("Usage: render <output-directory> or render --preview [--privacy|--overlay] [--zh] [--light|--dark]")
+            return
+        }
         for chinese in [false, true] {
-            for privacy in [false, true] {
-                let view = Study(chinese: chinese, privacy: privacy, icon: icon, sky: sky)
-                let renderer = ImageRenderer(content: view.environment(\.colorScheme, .light))
-                renderer.scale = 2
-                let bitmap = NSBitmapImageRep(cgImage: renderer.cgImage!)
-                let name = (privacy ? "privacy" : "home") + (chinese ? "-zh" : "") + ".png"
-                try bitmap.representation(using: .png, properties: [:])!.write(to: directory.appendingPathComponent(name))
+            for screen in Screen.allCases {
+                for dark in [false, true] {
+                    let view = study(screen, chinese: chinese)
+                        .environment(\.colorScheme, dark ? .dark : .light)
+                    let renderer = ImageRenderer(content: view)
+                    renderer.scale = 2
+                    let bitmap = NSBitmapImageRep(cgImage: renderer.cgImage!)
+                    let name = screen.rawValue + (chinese ? "-zh" : "") + (dark ? "-dark" : "") + ".png"
+                    try bitmap.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: options[1], isDirectory: true).appendingPathComponent(name))
+                }
             }
         }
     }

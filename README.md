@@ -4,59 +4,53 @@
 
 [![OpenSkydive — a skydiver above the clouds](docs/assets/openskydive.webp)](https://ullrai.github.io/OpenSkydive/)
 
-**Tell your Mac what to do. Change your mind halfway through.** OpenSkydive is an independent, open-source desktop AI agent project. The goal is to control Mac apps by voice or text, choose which model sees your request and review exactly what will change.
+**Ask where to click. Then ask your Mac to do it.** OpenSkydive is an independent, open-source computer-use agent project for macOS. The goal is to let you speak or type while you watch a task unfold in the app you already have open.
 
-**[Try the interactive prototype](https://ullrai.github.io/OpenSkydive/)** · [Product requirements](docs/PRD.md) · [UI designs](docs/design.md) · [Architecture](docs/architecture.md)
+**[Try OpenSkydive](https://ullrai.github.io/OpenSkydive/)** · [Product requirements](docs/PRD.md) · [Mac interface](docs/design.md) · [Architecture](docs/architecture.md)
 
-> **Design stage.** You can try a scripted edit in your browser today. There’s no macOS app to install yet. The demo uses sample text, never opens your microphone or reads your screen, and needs no account or API key.
+The browser prototype runs three built-in tasks. No account, API key, microphone or screen access is needed. The native Mac app is in design. There is no installer yet.
 
-## A first look at the Mac app
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/home-dark.webp">
+  <img src="docs/assets/home.webp" alt="OpenSkydive above Notes and Mail on Mac, with a short draft ready for review">
+</picture>
 
-We plan to build the first native version on [SayKuku](https://github.com/UllrAI/SayKuku), UllrAI’s open-source Mac voice app. The design keeps its **Fn** and **Fn Fn** shortcuts and practice area. In OpenSkydive, speech becomes an instruction you can check, and edits wait for your approval.
+[Light appearance](docs/assets/home.webp) · [Dark appearance](docs/assets/home-dark.webp) · [Voice and typing controls](docs/assets/overlay.webp)
 
-[![OpenSkydive Quick Start for macOS with Voice Input, Voice Agent and a practice note](docs/assets/home.png)](docs/design.md)
+## Try changing your mind halfway through
 
-*SwiftUI design preview for the proposed client.* [Privacy settings](docs/assets/privacy.png) · [SayKuku adaptation plan](docs/saykuku.md) · [Editable SwiftUI source](docs/screens/Render.swift)
+Choose **Edit a chart** and ask for bars with the legend below. While the chart changes, choose **Put the legend on the right**. The bars stay put and the new instruction replaces just the pending step.
 
-## “Actually, only the last two.”
+| Find the control | Redirect the edit |
+| --- | --- |
+| ![A pointer shows where to change the chart type](docs/assets/guide.webp) | ![A bar chart with its legend moved to the right](docs/assets/chart.webp) |
 
-You’re getting ready for a sunrise shoot. You select three lines in a note and ask for a checklist. Then you notice the first line is a meeting time. You want to leave it alone.
+- **Find dark mode** points to the setting. Ask to turn it on or click it yourself.
+- **Draft an email** takes a shoot plan from Notes into Mail. Ask for just the time and gear, then review the result. Nothing leaves the page.
+- **Take over** by moving into the work window. Resume when ready. Stop ends the task. Click the floating icon to type a follow-up such as “right” or “clear”.
 
-[![OpenSkydive prototype showing the original note and a revised preview with checkboxes on only the last two lines](docs/assets/revision.webp)](https://ullrai.github.io/OpenSkydive/)
+To run offline, download the repository and open [docs/index.html](docs/index.html) in a browser. No build step is required.
 
-1. In the [demo](https://ullrai.github.io/OpenSkydive/), choose **Only the last two**. The preview changes. The note stays put.
-2. Choose **Apply edit** to change the sample note, or press **Esc** to leave it untouched.
-3. Choose **Try again**, then **Simulate window switch**. The old preview expires. You can’t apply it to another window.
+## How does it compare with OpenAI Skydive?
 
-To run the same demo offline, clone the repository and open [docs/index.html](docs/index.html) in a browser. No build step.
+[OpenAI Skydive](https://openai.com/index/meet-skydive/) lets people guide a Mac by voice or text and redirect actions in progress. We used its [Mac guide](https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac) to design the chart and appearance tasks. [Our research](docs/skydive.md) separates observed behavior from OpenSkydive design choices.
 
-```sh
-git clone https://github.com/UllrAI/OpenSkydive.git
-cd OpenSkydive
-open docs/index.html  # macOS
-```
-
-## How does OpenSkydive compare with OpenAI Skydive?
-
-[Skydive in ChatGPT](https://openai.com/index/meet-skydive/) lets you speak or type while it works across Mac apps. [OpenAI’s Mac guide](https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac) describes how to guide a task or stop it. OpenSkydive takes that interaction as a starting point. Our first design focuses on a smaller, testable question. Can a model edit just what you selected, even if you interrupt it?
-
-| Decision | OpenSkydive’s proposed Mac app | Browser prototype today |
+| Capability | Browser today | Planned Mac client |
 | --- | --- | --- |
-| What can it see? | Your instruction and the selected text in a supported editor | Three fixed lines in a sample note |
-| How do you steer it? | Type or use push-to-talk. A correction replaces the pending edit. | Choose between two preset instructions |
-| Which model runs? | Choose a local model or a hosted provider with your own key | No model or inference calls |
-| Who can make a change? | The Mac client checks the target again after you approve one replacement | Apply, stop or simulate a window change |
+| Screen guidance | Pointers over sample windows | Identify controls on a permitted display |
+| Voice and text | Input states, English presets and typed keywords | Streaming speech and typed corrections in one session |
+| App control | Local changes to a chart, appearance and a draft | Observe, click, scroll, type and verify across supported apps |
+| Model and privacy | No inference or access to other apps | Choose a provider, review its data scope and confirm external actions |
 
-## What comes next?
-
-- **First native milestone** — type a request, compare the proposed text and approve one replacement in a test editor. Verify the result and stop safely if the selection moves.
-- **Voice and model choice** — add on-device transcription, mid-task corrections and opt-in hosted inference. Provider fees may apply.
-- **Screen guidance** — explore pointing out a control in a chosen window before considering broader desktop automation. This needs a separate permission and privacy review.
+The first native version will adapt [SayKuku](https://github.com/UllrAI/SayKuku) for its floating panel, audio capture and shortcuts. See the [port plan](docs/saykuku.md), [permission design](docs/privacy.md) and [release checks](docs/testing.md).
 
 ## Contribute
 
-Start with the [documentation map](docs/README.md), [privacy boundaries](docs/privacy.md) or [acceptance tests](docs/testing.md). We’d particularly like examples where an edit should be blocked. [Open an issue](https://github.com/UllrAI/OpenSkydive/issues/new) with a synthetic example and the outcome you expect. Please leave private screenshots, recordings and keys out of reports.
+[Open an issue](https://github.com/UllrAI/OpenSkydive/issues/new) with an example of a task you would interrupt, the exact correction and what should stay unchanged. Use fictional data. [Browse all documentation](docs/README.md).
 
-<img src="docs/assets/icon.webp" width="48" height="48" alt="OpenSkydive app icon">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/icon-dark.webp">
+  <img src="docs/assets/icon.webp" width="48" height="48" alt="OpenSkydive app icon">
+</picture>
 
-[Apache License 2.0](LICENSE) · [Brand assets](docs/assets/README.md) · An independent project by [UllrAI](https://github.com/UllrAI). OpenSkydive is unaffiliated with OpenAI.
+[Apache License 2.0](LICENSE) · [Brand assets](docs/assets/README.md) · Independent project by [UllrAI](https://github.com/UllrAI). OpenSkydive is unaffiliated with OpenAI.

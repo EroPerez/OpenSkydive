@@ -4,59 +4,53 @@
 
 [![OpenSkydive 主视觉，红衣跳伞者俯冲穿过云层](docs/assets/openskydive.webp)](https://ullrai.github.io/OpenSkydive/)
 
-**跟 Mac 说一声，做到一半也能改口。** OpenSkydive 是一个开源桌面 AI 助手项目。我们希望你能用语音或文字操作 Mac 上的应用，自己决定把哪些内容交给哪个模型，并在写入前看清具体改动。
+**先问「在哪儿改」，再说「帮我改」。** OpenSkydive 是一款为 macOS 设计的开源桌面 AI 助手。我们希望你能一边看着手头的应用，一边用语音或文字指挥 Mac，做到一半也能改口。
 
-**[在线体验原型](https://ullrai.github.io/OpenSkydive/)** · [产品需求](docs/PRD.md) · [界面设计](docs/design.md) · [技术架构](docs/architecture.md)
+**[在线体验](https://ullrai.github.io/OpenSkydive/)** · [对标调研](docs/skydive.md) · [产品需求](docs/PRD.md) · [界面设计](docs/design.md) · [技术架构](docs/architecture.md)
 
-> **目前处于设计阶段。** 浏览器里可以试用预设的编辑流程，暂时没有可安装的 macOS 客户端。演示只使用示例文本，不读取屏幕、不打开麦克风，也不需要账号或 API 密钥。
+网页提供三个预设任务，无需账号、API 密钥、麦克风或屏幕权限。原生 Mac 客户端处于设计阶段，暂未发布安装包。
 
-## Mac 客户端界面预览
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/home-zh-dark.webp">
+  <img src="docs/assets/home-zh.webp" alt="OpenSkydive 在备忘录和邮件窗口上方显示聆听状态，发送前可核对草稿">
+</picture>
 
-首版会基于 UllrAI 的开源语音应用 [SayKuku](https://github.com/UllrAI/SayKuku) 改造，保留 **Fn**、**Fn Fn** 和试写区。按住 Fn 说出指令，连按两次 Fn 让助手修改选中的文字。两种方式都能在写入前检查结果。
+[浅色界面](docs/assets/home-zh.webp) · [深色界面](docs/assets/home-zh-dark.webp) · [语音和输入状态](docs/assets/overlay-zh.webp)
 
-[![OpenSkydive 中文首页设计，包含语音输入、语音助手和试写区](docs/assets/home-zh.png)](docs/design.md)
+## 试试在执行途中改口
 
-*图为 SwiftUI 渲染的客户端设计预览。* [隐私设置](docs/assets/privacy-zh.png) · [SayKuku 改造方案](docs/saykuku.md) · [可编辑的 SwiftUI 源码](docs/screens/Render.swift)
+打开 **Edit a chart**，让助手把折线图改成柱形图，图例放在下方。看到柱形出现，马上选 **Put the legend on the right**。图例会移到右侧，已改好的柱形保留下来。
 
-## “等一下，只改最后两行。”
+| 先问图表类型在哪儿改 | 再把图例移到右侧 |
+| --- | --- |
+| ![助手直接标出图表类型按钮](docs/assets/guide.webp) | ![保留柱形，图例改到右侧](docs/assets/chart.webp) |
 
-明早要去码头拍日出。你选中笔记里的三行字，让助手把它们改成待办清单。预览出现后你才发现，第一行写的是集合时间，应该保留原样。
+- **Find dark mode** 会先圈出深色模式。可以自己点，也可以让助手打开。
+- **Draft an email** 把备忘录里的拍摄计划写进邮件。再补一句「只保留时间和器材」，核对草稿。网页不会发信。
+- **随时接管**。把鼠标移进工作窗口即可暂停，点 Resume 继续。点停止键结束任务。点悬浮图标可以输入英文短指令，例如 right 或 clear。
 
-[![OpenSkydive 交互原型，左边是选中的三行笔记，右边的预览只给后两行加了复选框](docs/assets/revision.webp)](https://ullrai.github.io/OpenSkydive/)
+下载仓库后，直接用浏览器打开 [docs/index.html](docs/index.html) 即可离线体验，无需构建。
 
-1. 打开[在线演示](https://ullrai.github.io/OpenSkydive/)，点 **Only the last two**（只改最后两行）。右侧预览会更新，左侧原文保持不变。
-2. 点 **Apply edit**（应用修改）更新示例笔记，或按 **Esc** 放弃修改。
-3. 点 **Try again**（再试一次），再点 **Simulate window switch**（模拟切换窗口）。旧预览随即失效，不能带到另一个窗口执行。
+## 和 OpenAI Skydive 有什么联系？
 
-也可以把仓库下载到本地，用浏览器直接打开 [docs/index.html](docs/index.html)，离线体验，无需编译。
+[OpenAI Skydive](https://openai.com/index/meet-skydive/) 支持通过语音或文字操作 Mac，并在执行过程中改变方向。图表和深色模式两个场景取自 [Mac 使用指南](https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac)。[调研笔记](docs/skydive.md)记录了官方交互、实机报道与我们的设计取舍。
 
-```sh
-git clone https://github.com/UllrAI/OpenSkydive.git
-cd OpenSkydive
-open docs/index.html  # macOS
-```
-
-## OpenSkydive 和 OpenAI Skydive 有什么区别？
-
-[OpenAI 发布的 Skydive](https://openai.com/index/meet-skydive/) 让你在 Mac 版 ChatGPT 里用语音或文字操作应用，也可以[中途调整指令或停止任务](https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac)。OpenSkydive 想把这种交互方式带到开源社区。第一步先解决一个具体问题。即使你中途改口、换了窗口，助手还能保证只改你刚刚确认的那段文字吗？
-
-| 你关心的事 | Mac 客户端设计目标 | 当前浏览器原型 |
+| 能力 | 当前网页 | 原生客户端计划 |
 | --- | --- | --- |
-| 它能看到什么？ | 你的指令，以及受支持编辑器里的选中文本 | 示例笔记里的三行字 |
-| 怎么改口？ | 打字或按住说话，新指令会让旧预览失效 | 在两条预设指令之间切换 |
-| 用哪个模型？ | 可选本地模型，或用自己的密钥接入云端服务 | 不调用模型 |
-| 谁决定是否写入？ | 你确认一次替换，客户端写入前再次核对目标 | 应用、停止或模拟切换窗口 |
+| 屏幕引导 | 在示例窗口里标出控件 | 识别已授权屏幕上的控件 |
+| 语音和文字 | 输入状态切换、英文预设和关键词 | 同一会话中持续接收语音和文字纠正 |
+| 应用操作 | 在网页里修改图表、外观和草稿 | 在支持的应用间点击、滚动、键入并核验结果 |
+| 模型和隐私 | 不调用模型，不访问其他应用 | 自选模型服务，明确数据范围，对外发送前确认 |
 
-## 接下来做什么？
+首版计划基于 [SayKuku](https://github.com/UllrAI/SayKuku) 改造悬浮窗、音频采集和快捷键。详见[改造方案](docs/saykuku.md)、[权限设计](docs/privacy.md)和[验收用例](docs/testing.md)。
 
-- **原生文本编辑**。先在测试编辑器里跑通文字指令、预览、单次替换和结果核对。选区变化时停止写入。
-- **语音与模型选择**。增加本机语音转写、中途改口和可选的云端推理。云服务商可能按用量收费。
-- **屏幕引导**。探索在指定窗口里标出控件的位置。扩大桌面操作范围之前，单独评审权限和隐私。
+## 参与贡献
 
-## 一起参与
+欢迎用虚构数据[提交一个场景](https://github.com/UllrAI/OpenSkydive/issues/new)，写清你会在哪一步打断助手、怎样改口、哪些结果应该保留。[浏览全部文档](docs/README.md)。
 
-从[文档导航](docs/README.md)、[隐私边界](docs/privacy.md)或[验收用例](docs/testing.md)开始。我们尤其想知道哪些情况下助手应该停下来。欢迎用虚构数据写出场景和期望结果，[提交 Issue](https://github.com/UllrAI/OpenSkydive/issues/new)。请勿附带真实屏幕截图、录音或密钥。
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/icon-dark.webp">
+  <img src="docs/assets/icon.webp" width="48" height="48" alt="OpenSkydive 应用图标">
+</picture>
 
-<img src="docs/assets/icon.webp" width="48" height="48" alt="OpenSkydive 应用图标">
-
-[Apache 2.0 许可证](LICENSE) · [品牌素材](docs/assets/README.md) · [UllrAI](https://github.com/UllrAI) 独立开源项目，与 OpenAI 无隶属或合作关系。
+[Apache 2.0 许可证](LICENSE) · [品牌素材](docs/assets/README.md) · 由 [UllrAI](https://github.com/UllrAI) 独立开发，与 OpenAI 无隶属关系。

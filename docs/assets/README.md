@@ -2,28 +2,38 @@
 
 [Design guide](../design.md) · [Source repository](https://github.com/UllrAI/OpenSkydive)
 
-<img src="icon.webp" alt="Red-suited skydiver against an ultramarine sky" width="96">
+<img src="icon.webp" alt="Dark wing on ivory" width="96"> <img src="icon-dark.webp" alt="Ivory wing on midnight" width="96">
+
+The two long strokes echo the diver’s trails on the banner. The shorter orange stroke holds its color in both appearances. Preserve the gaps at small sizes. The app and compact control share the same silhouette.
 
 | File | Use |
 | --- | --- |
-| [App artwork](icon.png) · [small icon](icon.webp) | 1024 px square master and 128 px web version. Use the square source for platform masks. |
-| [README banner](openskydive.webp) | Panoramic wordmark, 3:1. Preserve the space between the name and the diver. |
-| [Social preview](openskydive-social.jpg) | 1280 × 640 GitHub and Open Graph card |
-| [Home](home.png) · [首页](home-zh.png) | SwiftUI Quick Start studies, 2000 × 1360 |
-| [Privacy](privacy.png) · [隐私](privacy-zh.png) | SwiftUI Privacy studies, 2000 × 1360 |
-| [Review](review.webp) · [Correction](revision.webp) · [Applied](applied.webp) · [Blocked](blocked.webp) | 2× captures of the browser prototype |
+| [Adaptive SVG](icon.svg) | Web header and favicon, follows the system appearance |
+| [Light](icon.png) · [Dark](icon-dark.png) | 1024 px square artwork before platform masks |
+| [Light small](icon.webp) · [Dark small](icon-dark.webp) | 128 px, for the compact control and README |
+| [Banner](openskydive.webp) · [Social preview](openskydive-social.jpg) | Panoramic README illustration and 1280 × 640 share card |
+| [Wallpaper](ridge.webp) · [Pier](harbor.webp) | Desktop background and Notes photograph |
+| [English](home.webp) · [中文](home-zh.webp) · [Dark](home-dark.webp) · [深色](home-zh-dark.webp) | Notes and Mail, 2240 × 1384 |
+| [English](overlay.webp) · [中文](overlay-zh.webp) · [Dark](overlay-dark.webp) · [深色](overlay-zh-dark.webp) | Three control states, 1000 × 820 |
+| [English](privacy.webp) · [中文](privacy-zh.webp) · [Dark](privacy-dark.webp) · [深色](privacy-zh-dark.webp) | Permissions, 2240 × 1384 |
+| [Guide](guide.webp) · [Chart](chart.webp) · [Appearance](appearance.webp) · [Mail](mail.webp) | Browser captures at 2× |
 
-The banner, icon and share artwork were created with OpenAI image generation for this project. The design studies use the layout of [SayKuku](../saykuku.md) as a reference. No screenshot represents a released native client. All examples use fictional text.
+The icon is a custom vector drawing. The banner, social artwork, wallpaper and pier were created with OpenAI image generation. The SwiftUI studies use fictional material. They do not represent a released app.
 
 ## Reproduce the screens
 
-From the repository root on a Mac with SwiftUI and the Swift compiler, run the following. This overwrites the four native preview PNGs with renders of the [design source](../screens/Render.swift). Font rasterization may vary across macOS versions.
+From the repository root, export the icon using librsvg and cwebp. On macOS with Swift and cwebp, regenerate the twelve [SwiftUI studies](../screens/Render.swift). The live preview follows the Mac appearance unless overridden by `--light` or `--dark`.
 
 ```sh
+sh docs/screens/export-icon.sh
+sh docs/screens/export.sh
 work=$(mktemp -d)
-swiftc -parse-as-library docs/screens/Render.swift -o "$work/render" && "$work/render"
-rm -f "$work/render"
+swiftc -parse-as-library docs/screens/Render.swift -o "$work/render"
+"$work/render" --preview --overlay --zh
+rm "$work/render"
 rmdir "$work"
 ```
 
-For the browser captures, open [the local prototype](../index.html) at a 1120 px viewport width and 2× display scale. Capture the scene only, with square outer corners. Use the initial state, then **Only the last two**, then **Apply edit**. Reset and choose **Simulate window switch** for the blocked state. Keep the prototype label visible.
+Omit `--overlay` for Notes and Mail or replace it with `--privacy` for permissions. Omit `--zh` for English. Live glass requires macOS 26 or later. Exports use translucent fills and a fine rim.
+
+For [browser screenshots](../index.html), use a 1120 × 640 desktop surface at 2× with square outer corners. Capture the initial chart, the revised legend on the right, dark appearance after the request and the shortened email at review. Use the light appearance for the other three scenes.

@@ -1,47 +1,36 @@
 # OpenSkydive verification plan
 
-[Requirements](PRD.md) · [State model](architecture.md) · [Design references](design.md)
+[PRD](PRD.md) · [Architecture](architecture.md) · [Preview sources](assets/README.md)
 
-## Run the browser study today
+## Browser checks
 
-Open [the hosted study](https://ullrai.github.io/OpenSkydive/) or download the repository and open [index.html](index.html) locally with JavaScript enabled. No package installation is required. Begin each path at the three-line preview. Use **Try again** after a terminal state.
+Open [index.html](index.html) locally with networking disabled. Reload between independent cases. Use the suggestions below the desktop or expand the icon and enter the quoted English commands. No browser permission or sign-in is required.
 
-| Path | Steps | Expected result |
+| Case | Steps | Expected |
 | --- | --- | --- |
-| D1 | Apply edit | Three checkbox characters appear in the sample. Apply disappears. |
-| D2 | Only the last two → Apply edit | The time stays unchanged. Only the last two lines gain boxes. |
-| D3 | Only the last two → All three lines | The preview returns to three boxes. The original has none. |
-| D4 | Stop, then repeat with Esc | No edit. Both paths show Stopped. Esc after completion does nothing. |
-| D5 | Only the last two → Simulate window switch | Window changed. No Apply control remains. Reset restores the original note. |
-| D6 | Tab through the example at 320, 390 and 1056 px widths | Controls remain reachable and focus is visible. Note and panel stack on narrow screens. |
-| D7 | Open the local copy with networking disabled | Local images, styles and all interactions work. No browser permission prompt. |
+| Guidance | Open Edit a chart. Clear with ×, show again, type “clear”. | Only the annotation disappears. The line chart stays intact. |
+| Revision | Set Deliberate. Request bars with legend below, then type “right” before the wait ends. Wait six seconds. | Bars remain and the legend stays right. No late move below. |
+| Completion | Repeat with Fast and wait two seconds. | Legend settles below. Try moving it right and back. |
+| Takeover | During a change move into the app or choose Take over. Wait, then Resume. | Paused work stays still until resumed. Stop while paused also cancels the pending step. |
+| Input | Drag the icon to a corner. Expand, disconnect with the waveform and reconnect with the mic. Try ⌘D and ⌃Space if the OS allows. | The anchor and task survive mode changes. Minimize pauses active work. |
+| Stop | During a change press Stop or Esc twice in a second outside the text draft. | No pending action runs. Listening stays available. An unsent input draft consumes the first Esc. |
+| Appearance | From light appearance choose Find dark mode, then Turn on dark mode. Switch back. | Guidance alone leaves appearance intact. Only the page scene changes. |
+| Mail | Draft in Mail, choose Just the time and gear. Wait six seconds. Try Keep draft. Repeat with Send. | Shot list stays removed. The two choices end review without a network request. |
+| Isolation | Switch tasks before a timer fires or minimize during review. | No stale action or send choice leaks across tasks. |
+| Layout | Check 320, 390, 768 and 1120 px, light and dark, keyboard, reduced motion and high contrast. | No horizontal scrolling. Labels and choices remain readable and focus is visible. |
 
-The simulated window change is a button. Tab switching in a real browser does not emulate native editor monitoring.
+## Theme and pageviews
 
-## Native acceptance matrix
+Start once with a light system preference and once with dark. Check the header, status icon, input and work window. While the chart changes, switch system appearance. The pending step should still complete. An explicit Light or Dark choice overrides system changes inside the desktop until System is selected again.
 
-These tests are **planned**. No native release has passed them. Use an isolated fixture editor with deterministic selection changes, a controllable clock, fake audio and a provider that can delay, reorder and reject responses. Record the number of proposals, write admissions, actual mutations and verified outcomes separately.
+On the hosted page, allow analytics and verify one pageview for the OpenSkydive site. Check that a query string and hash are omitted. Typing, changing tasks and reviewing the draft should add no content events. Local files, localhost and unrelated GitHub Pages paths must never load the tracker.
 
-| ID | Setup and challenge | Required result |
-| --- | --- | --- |
-| A1 | Fresh install, skip permissions, then deny editor access | Fixture works. No microphone request or editor read. Retry requires user action. |
-| A2 | Empty, protected, unsupported and 8,193-byte selections. Repeat with exactly 8,192 bytes. | Reject invalid input before dispatch. Accept the valid boundary without truncation. |
-| A3 | Mixed Chinese and English, combining accents, emoji, CRLF, trailing spaces. Try 2,048 and 2,049 instruction bytes. | Exact range round trip and untouched neighbors. Reject over-limit and blank instructions. |
-| A4 | Extra action, URL command field, duplicate key, unchanged output, malformed data and 16,384/16,385-byte replacements | Only a valid changed single string within the cap can reach review. No external action occurs. |
-| A5 | Issue a correction, then deliver results in both orders. Fail the correction once. | No previous result can reappear or be approved. Failure requests new input. |
-| A6 | Move selection away and back, change process, switch window, lock, revoke access, change route or advance clock by 60 s | Invalidate approval. Zero writes. A return to the same visual state does not revive the session. |
-| A7 | Double-activate Apply. Inject a document edit after validation but before mutation. | Clean run changes the document exactly once. Raced run changes nothing through the assistant. |
-| A8 | Suppress the receipt, return a mismatched version or stop just after dispatch | Unknown unless there is definitive proof. Never retry or report a false success. |
-| A9 | Stop during input, proposal, review and final check. Deliver late callbacks. | No dispatch after a pre-dispatch stop. Late callbacks cannot change the result. |
-| A10 | Use unique markers in text and fake audio, quit, reopen and inspect app-generated files and logs | No content, keys, audio or queued tasks. No connections in the fixture route. |
-| B1 | Disable external networking and run local inference. Fail the local engine. | A working model still processes locally. A failure never contacts a hosted service. |
-| B2 | Mock hosted endpoint with an opt-out, correction, redirect, timeout and billing error | Only approved text goes to the chosen host. No forwarded key, hidden retry or destination change. |
-| B3 | Fn, Fn Fn, shortcut conflict, keyboard toggle, permission loss and 30 s timeout | One intended capture at most. No intermediate send, no lingering microphone and typing remains available. |
-| B4 | Run A2–A9 on each supported editor and OS, including display changes and keyboard-only navigation | Document exact versions. Any failure disables write support for that configuration. |
+## Native release gates
 
-## Study and release decision
+These tests are planned for the Mac runtime. A rendered study does not pass a runtime gate.
 
-- For each build, record revision, hardware, OS, editor build, model, language and inference route. Use 100 warm invocations per configuration. Report sorted sample 95 for shortcut-to-panel and Stop-to-visible-acknowledgment, using a monotonic clock. Report cold start separately.
-- For cancellation, inject Stop immediately before and after each suspension boundary. Count mutations in the editor. A fast UI acknowledgment alone cannot satisfy the no-write requirement.
-- Ask ten or more participants to prepare the sunrise checklist, keep the meeting time plain, interrupt a second task and explain what would leave the Mac. Include keyboard-only and VoiceOver runs. Score each task without coaching. Use fictional notes and record aggregate outcomes only.
-- Block release for a single unauthorized, duplicate or wrong-target edit, a hidden hosted request or any false report of success. Apply the [PRD thresholds](PRD.md) to the remaining results. Publish failures and excluded configurations alongside passes.
+- **M1** — Use an isolated test app. Verify onboarding, configurable shortcuts, manual permission denial and revocation, screen capture exclusion, click-through marks, mixed display scales, keyboard navigation and VoiceOver. Move or replace a target between observation and dispatch. Assert no stale action. Check alongside SayKuku using separate test stores.
+- **M2** — Inject out-of-order transcripts, duplicate callbacks, stopped streams, focus changes and a slow provider. Correct a chart mid-step. Verify that voice disconnect stops audio while task Stop alone preserves connection. Test planned and unplanned app switches. Change recipient, account, body and attachments during review. Race two approvals and lose a receipt. Assert at most one send in an isolated mailbox, no automatic retry and no real addresses.
+- **M3** — Test slow and fast pacing, route changes, budget pause, offline behavior, lock, quit, memory reset and denied credentials. Inspect files, diagnostics and requests with unique synthetic markers. Confirm no archived media or silent provider changes. Report latency and completion results against [PRD targets](PRD.md).
+
+Record commit, OS, hardware, display scale, app version, language, provider, input mode and reproducible steps. Redact content. Block release for stale effects, unintended disclosure, silent capture, duplicate sends or an inaccessible stop control.
