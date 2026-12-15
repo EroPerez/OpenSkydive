@@ -35,7 +35,6 @@ for (const {path} of locales) {
 
 rmSync('dist', {recursive: true, force: true})
 cpSync('public', 'dist', {recursive: true})
-writeFileSync('dist/404.html', versionAssets(read('dist/404.html'), 'dist'))
 mkdirSync('dist/assets')
 for (const asset of ['icon.svg', 'icon.webp', 'icon-dark.webp', 'harbor.webp', 'openskydive-social.jpg']) {
   copyFileSync('../docs/assets/' + asset, 'dist/assets/' + asset)
@@ -45,7 +44,10 @@ for (const subset of ['latin', 'latin-ext', 'vietnamese', 'cyrillic']) {
   copyFileSync(`${font}/files/inter-${subset}-wght-normal.woff2`, `dist/inter-${subset}.woff2`)
 }
 copyFileSync(font + '/LICENSE', 'dist/inter-license.txt')
-copyFileSync('../docs/analytics.js', 'dist/analytics.js')
+for (const file of ['analytics.js', 'flight.js', 'flight.css', 'sky.webp', 'sky-portrait.webp', 'flight']) {
+  cpSync('../docs/' + file, 'dist/' + file, {recursive: true})
+}
+writeFileSync('dist/404.html', versionAssets(read('dist/404.html'), 'dist'))
 
 // Keep one implementation of the simulator for the offline file, Pages and the new site.
 writeFileSync('dist/prototype.css', read('../docs/prototype.css').replaceAll('assets/ridge.webp', '/sky.webp'))
@@ -115,7 +117,8 @@ function renderPage(locale, page) {
   let description = doc.querySelector('meta[name=description]').content
   let body
   if (page === 'home') {
-    body = `<div class="sky">${nav}
+    body = `<div class="sky">
+      ${nav}
       <div class="hero">
         ${doc.querySelector('.native-label').outerHTML}
         <div class="wordmark" dir="ltr">OpenSkydive</div>
@@ -215,7 +218,9 @@ function renderPage(locale, page) {
   <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
   ${page === 'demo' ? '<link rel="stylesheet" href="/prototype.css"><script defer src="/prototype.js"></script>' : ''}
   <link rel="stylesheet" href="/site.css">
+  ${page === 'home' ? '<link rel="stylesheet" href="/flight.css">' : ''}
   <script defer src="/site.js"></script>
+  ${page === 'home' ? '<script defer src="/flight.js"></script>' : ''}
   <script defer src="/analytics.js"></script>
 </head>
 <body class="${page}">

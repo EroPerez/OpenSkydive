@@ -1,0 +1,141 @@
+.sky {
+  position: relative;
+  color: white;
+  background: #0621a0 url(sky.webp) center / 100% 100% no-repeat;
+  min-height: clamp(620px, 49vw, 1040px);
+  text-align: center;
+}
+.sky.launching { background-image: url(flight/sky.webp) }
+/* Only the illustration is clipped. Menus and the hero stay in their own plane. */
+.airscape {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  --pan: 0;
+  --tilt: 0;
+  --fall: 0;
+}
+.airscape > * {
+  position: absolute;
+  transition: translate .42s cubic-bezier(.22,.7,.25,1);
+}
+.horizon {
+  top: -12%;
+  left: -2%;
+  width: 104%;
+  height: 114%;
+  translate: calc(var(--pan) * -0.55%) calc(var(--tilt) * -0.7% + var(--fall) * 9%);
+}
+.wisp {
+  width: 13%;
+  left: 6%;
+  top: 17%;
+  opacity: .63;
+  scale: -1 .85;
+  translate: calc(var(--pan) * -6%) calc(var(--tilt) * -9% + var(--fall) * 45%);
+  animation: crosswind 21s -4s ease-in-out infinite alternate;
+}
+.bank {
+  bottom: -8%;
+  left: -5%;
+  width: 38%;
+  height: 94%;
+  translate: calc(var(--pan) * -4.5% - var(--fall) * 17%) calc(var(--tilt) * -2.5% + var(--fall) * 2%);
+  scale: calc(1 + var(--fall) * .16);
+  transition-property: translate, scale;
+  animation: billow 17s ease-in-out infinite alternate;
+}
+.foreground {
+  bottom: -17%;
+  right: -9%;
+  width: 52%;
+  height: 77%;
+  translate: calc(var(--pan) * -8% + var(--fall) * 11%) calc(var(--tilt) * -5% - var(--fall) * 13%);
+  scale: calc(1 + var(--fall) * .31);
+  transition-property: translate, scale;
+  animation: billow 11s -4s ease-in-out infinite alternate-reverse;
+}
+.passing {
+  right: 0;
+  top: 66%;
+  width: 26%;
+  opacity: .86;
+  translate: calc(var(--pan) * -13% + var(--fall) * 92%) calc(var(--tilt) * -14% - var(--fall) * 130%);
+  animation: crosswind 13s -5s ease-in-out infinite alternate-reverse;
+}
+.wake { inset: 0; width: 100%; height: 100% }
+.diver { top: 0; left: 0; transform-origin: center; will-change: transform }
+.airscape.paused * { animation-play-state: paused }
+@keyframes crosswind {
+  from { transform: translate(-12%, 4%) }
+  to { transform: translate(15%, -5%) }
+}
+@keyframes billow {
+  from { transform: translate(-2%, 1%) }
+  to { transform: translate(3%, -2%) }
+}
+@media (max-width: 740px) {
+  .horizon { object-fit: cover }
+  .wisp { width: 33%; left: -5%; top: auto; bottom: 23% }
+  .bank { width: 64%; left: -9%; height: 43% }
+  .foreground { width: 86%; right: -12%; height: 44% }
+  .passing { top: auto; bottom: 4%; right: 6%; width: 45% }
+}
+
+.hero { position: relative; padding: clamp(84px, 7vw, 164px) 0 clamp(175px, 14.3vw, 350px) }
+.hero .native-label {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 5px 14px;
+  border: 1px solid #ffffff80;
+  border-radius: 100px;
+  background: #102d791f;
+  font-size: 13px;
+  font-weight: 620;
+  letter-spacing: .05em;
+}
+.requirements { font-size: 14px; margin-top: 14px; text-shadow: 0 1px 5px #123680 }
+.hero .wordmark {
+  font-size: min(8.65vw, 174px);
+  letter-spacing: -.045em;
+  line-height: 1.1;
+  margin: 0;
+  font-weight: 800;
+  padding-right: .055em;
+}
+.positioning {
+  margin: clamp(20px, 1.6vw, 36px) auto clamp(28px, 2.3vw, 48px);
+  font-size: clamp(18px, 1.54vw, 32px);
+  letter-spacing: -.022em;
+  line-height: 1.5;
+  font-weight: 440;
+  max-width: 51%;
+  text-wrap: balance;
+}
+.positioning h1, .positioning p { margin: 0; color: inherit; max-width: none; font: inherit; letter-spacing: inherit }
+.positioning h1 { font-weight: 560 }
+.hero .buttons { justify-content: center }
+.hero .cta { background: white; color: #0c2996 }
+.hero .cta:hover { background: #eaf1ff }
+.hero .cta + .cta { background: #10389c42; color: white; border-color: #ffffff86 }
+.hero .cta + .cta:hover { background: #10389c75 }
+@media (max-width: 1000px) {
+  .positioning { max-width: 60% }
+  .sky { background-size: 114% 100%; background-position: 32% center; min-height: 0 }
+  .hero { padding: 90px 0 165px }
+  .hero .wordmark { font-size: 10vw }
+}
+@media (max-width: 740px) {
+  .hero { padding: 58px 0 clamp(250px, 59vw, 340px) }
+  .hero .wordmark { font-size: 13.3vw }
+  .positioning { max-width: min(88%, 430px); font-size: 17px; letter-spacing: -.015em; margin: 18px auto 26px }
+  .hero .buttons { gap: 10px; width: 92%; margin: auto }
+  .sky { background: #051ba2 url(sky-portrait.webp) center bottom / 100% 100% no-repeat }
+  .positioning:lang(zh) { font-size: clamp(14px, 4.1vw, 18px) }
+}
+@media (max-width: 370px) {
+  .hero .cta { padding: 0 12px; font-size: 13px }
+  .hero .cta svg { width: 15px }
+}

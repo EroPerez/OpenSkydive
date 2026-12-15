@@ -22,6 +22,13 @@ const descriptions = new Set()
 const releases = new Set()
 
 function checkAssets(doc, dir) {
+  if (doc.querySelector('.sky')) {
+    assert(doc.querySelector('link[href*="flight.css?v="]'), dir)
+    if (!doc.body.classList.contains('missing')) {
+      assert(doc.querySelector('.sky .hero .mac-preview'), dir)
+      assert(doc.querySelector('script[src*="flight.js?v="]'), dir)
+    }
+  }
   const assets = doc.querySelectorAll('link[rel=stylesheet], script[src]')
   assert(doc.querySelector('link[rel=stylesheet]'), dir)
   for (const asset of assets) {
@@ -33,9 +40,13 @@ function checkAssets(doc, dir) {
 }
 
 checkAssets(parseHTML(read('/404.html')).document, 'dist')
+for (const [, file] of read('/flight.js').matchAll(/data-file="([^"]+)"/g)) {
+  assert(existsSync('dist/flight/' + file), file)
+}
 for (const locale of locales) {
   const dir = join('../docs', locale === 'en' ? '' : locale)
   const { document } = parseHTML(readFileSync(join(dir, 'index.html'), 'utf8'))
+  assert(document.querySelector('.sky'), dir)
   checkAssets(document, dir)
 }
 for (const [url, doc] of pages) {

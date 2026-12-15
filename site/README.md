@@ -6,6 +6,10 @@ The build outputs static home, demo and comparison pages for each language in th
 
 The sky illustrations and task strip in `public/` were generated with OpenAI ImageGen using the [project banner](../docs/assets/openskydive.webp) as visual reference. The site serves Inter locally and ships its license.
 
+Both sites share the homepage animation in `../docs/flight.js` and `../docs/flight.css`. ImageGen created the layers in `../docs/flight/` from `../docs/sky.webp`. The build copies these files and the two static WebP backgrounds into the site root. Keep image URLs relative to the script or stylesheet so Pages and offline copies work in any directory.
+
+Move the pointer over the sky or scroll to see the diver bank and the vapor trails follow. The animation pauses offscreen. Reduced motion, data saver and failed layer downloads keep the static illustration.
+
 The build adds `?v=<hash>` to local CSS and JavaScript URLs using the first 12 hex digits of each file’s SHA-256. Run `npm run build` after changing these assets and commit updated Pages HTML alongside them. The production demo uses its own hashes because the build rewrites asset paths.
 
 ## Hosting

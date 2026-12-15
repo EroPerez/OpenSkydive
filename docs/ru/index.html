@@ -34,7 +34,9 @@
   <meta property="og:image:height" content="640">
   <meta property="og:image:alt" content="OpenSkydive · Парашютист над облаками">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="../prototype.css?v=08fcdae5e504">
+  <link rel="stylesheet" href="../prototype.css?v=16b4b0256dc8">
+  <link rel="stylesheet" href="../flight.css?v=31032e660adb">
+  <script src="../flight.js?v=51afe830cdcf" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -64,48 +66,55 @@
   <script src="../analytics.js?v=d8aecd643911" defer></script>
 </head>
 <body>
-  <header>
-    <strong><img src="../assets/icon.svg" width="36" height="36" alt="">OpenSkydive</strong>
-    <nav aria-label="OpenSkydive">
-      <details class="languages">
-        <summary aria-label="Язык · Русский">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M8 2v3M2 5h13M12 5c-1 5-4 9-10 12M5 9c1.5 2.8 3.5 4.8 6 6.2M12 22l5-12 5 12M14 18h6"/>
-          </svg>
-          Русский
-        </summary>
-        <div>
-          <a href="../" lang="en" hreflang="en">English</a>
-          <a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
-          <a href="../zh-tw/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
-          <a href="../ja/" lang="ja" hreflang="ja">日本語</a>
-          <a href="../ko/" lang="ko" hreflang="ko">한국어</a>
-          <a href="../de/" lang="de" hreflang="de">Deutsch</a>
-          <a href="../fr/" lang="fr" hreflang="fr">Français</a>
-          <a href="../es/" lang="es" hreflang="es">Español</a>
-          <a href="../pt-br/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
-          <a href="../it/" lang="it" hreflang="it">Italiano</a>
-          <a href="../nl/" lang="nl" hreflang="nl">Nederlands</a>
-          <a href="../id/" lang="id" hreflang="id">Bahasa Indonesia</a>
-          <a href="../vi/" lang="vi" hreflang="vi">Tiếng Việt</a>
-          <a href="../tr/" lang="tr" hreflang="tr">Türkçe</a>
-          <a href="../ru/" lang="ru" hreflang="ru" aria-current="page">Русский</a>
-          <a href="../ar/" lang="ar" hreflang="ar">العربية</a>
-        </div>
-      </details>
-      <a href="https://github.com/UllrAI/OpenSkydive/blob/main/readme/README.ru.md">Документация</a>
-      <a href="https://github.com/UllrAI/OpenSkydive">GitHub ↗</a>
-    </nav>
-  </header>
-  <main>
-    <div class="native-label" dir="ltr">NATIVE macOS · SwiftUI</div>
-    <h1>Альтернатива OpenAI Skydive с открытым кодом</h1>
-    <p class="native-intro">Нативный помощник для macOS с голосовым и текстовым управлением.</p>
-    <div class="intro-links">
-      <a class="mac-preview" href="https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1">Версия для Mac ↓</a>
-      <a href="../#workspace">Открыть демо →</a>
-      <a href="https://github.com/UllrAI/OpenSkydive">Код на GitHub</a>
+  <div class="sky">
+    <header>
+      <strong><img src="../assets/icon.svg" width="36" height="36" alt="">OpenSkydive</strong>
+      <nav aria-label="OpenSkydive">
+        <details class="languages">
+          <summary aria-label="Язык · Русский">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 2v3M2 5h13M12 5c-1 5-4 9-10 12M5 9c1.5 2.8 3.5 4.8 6 6.2M12 22l5-12 5 12M14 18h6"/>
+            </svg>
+            Русский
+          </summary>
+          <div>
+            <a href="../" lang="en" hreflang="en">English</a>
+            <a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+            <a href="../zh-tw/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+            <a href="../ja/" lang="ja" hreflang="ja">日本語</a>
+            <a href="../ko/" lang="ko" hreflang="ko">한국어</a>
+            <a href="../de/" lang="de" hreflang="de">Deutsch</a>
+            <a href="../fr/" lang="fr" hreflang="fr">Français</a>
+            <a href="../es/" lang="es" hreflang="es">Español</a>
+            <a href="../pt-br/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+            <a href="../it/" lang="it" hreflang="it">Italiano</a>
+            <a href="../nl/" lang="nl" hreflang="nl">Nederlands</a>
+            <a href="../id/" lang="id" hreflang="id">Bahasa Indonesia</a>
+            <a href="../vi/" lang="vi" hreflang="vi">Tiếng Việt</a>
+            <a href="../tr/" lang="tr" hreflang="tr">Türkçe</a>
+            <a href="../ru/" lang="ru" hreflang="ru" aria-current="page">Русский</a>
+            <a href="../ar/" lang="ar" hreflang="ar">العربية</a>
+          </div>
+        </details>
+        <a href="https://github.com/UllrAI/OpenSkydive/blob/main/readme/README.ru.md">Документация</a>
+        <a href="https://github.com/UllrAI/OpenSkydive">GitHub ↗</a>
+      </nav>
+    </header>
+    <div class="hero">
+      <div class="native-label" dir="ltr">NATIVE macOS · SwiftUI</div>
+      <div class="wordmark" dir="ltr">OpenSkydive</div>
+      <div class="positioning">
+        <h1>Альтернатива OpenAI Skydive с открытым кодом</h1>
+        <p class="native-intro">Нативный помощник для macOS с голосовым и текстовым управлением.</p>
+      </div>
+      <div class="buttons intro-links">
+        <a class="cta mac-preview" href="https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1">Версия для Mac ↓</a>
+        <a class="cta" href="../#workspace">Открыть демо →</a>
+      </div>
+      <div class="requirements" dir="ltr">Apple silicon · macOS 14+</div>
     </div>
+  </div>
+  <main>
     <figure>
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../assets/home-dark.webp">
@@ -145,6 +154,7 @@
   <footer>
     <span>Независимый проект <a href="https://github.com/UllrAI">UllrAI</a>, не связанный с OpenAI. · <a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/privacy.md">Конфиденциальность и аналитика</a></span>
     <a href="https://github.com/UllrAI/OpenSkydive/blob/main/LICENSE">Apache 2.0</a>
+    <a href="https://github.com/UllrAI/OpenSkydive">Код на GitHub</a>
   </footer>
 </body>
 </html>

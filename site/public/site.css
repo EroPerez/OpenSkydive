@@ -83,48 +83,9 @@ summary::-webkit-details-marker { display: none }
 .popover a { padding: 10px; border-radius: 9px; font-size: 14px }
 .popover a:hover, .popover [aria-current] { background: #eef4ff; color: var(--blue) }
 .mobile { display: none }
-.sky {
-  color: white;
-  background: #0621a0 url(/sky.webp) center / 100% 100% no-repeat;
-  min-height: clamp(620px, 49vw, 1040px);
-  text-align: center;
-}
-.hero { padding: clamp(84px, 7vw, 164px) 0 clamp(175px, 14.3vw, 350px) }
-.hero .native-label {
-  display: inline-block;
-  margin-bottom: 16px;
-  padding: 5px 14px;
-  border: 1px solid #ffffff80;
-  border-radius: 100px;
-  background: #102d791f;
-  font-size: 13px;
-  font-weight: 620;
-  letter-spacing: .05em;
-}
-.requirements { font-size: 14px; margin-top: 14px; text-shadow: 0 1px 5px #123680 }
-.hero .wordmark {
-  font-size: min(8.65vw, 174px);
-  letter-spacing: -.045em;
-  line-height: 1.1;
-  margin: 0;
-  font-weight: 800;
-  padding-right: .055em;
-}
-.positioning {
-  margin: clamp(20px, 1.6vw, 36px) auto clamp(28px, 2.3vw, 48px);
-  font-size: clamp(18px, 1.54vw, 32px);
-  letter-spacing: -.022em;
-  line-height: 1.5;
-  font-weight: 440;
-  max-width: 51%;
-  text-wrap: balance;
-}
-.positioning h1, .positioning p { margin: 0; font: inherit; letter-spacing: inherit }
-.positioning h1 { font-weight: 560 }
 :lang(ar) { letter-spacing: normal }
 [dir=rtl] .positioning, [dir=rtl] .wrap h2, [dir=rtl] .wrap h3, [dir=rtl] .faq summary { letter-spacing: normal }
 .buttons { gap: 14px; flex-wrap: wrap }
-.hero .buttons { justify-content: center }
 .cta {
   gap: 10px;
   padding: 0 25px;
@@ -141,10 +102,7 @@ summary::-webkit-details-marker { display: none }
   transition: background .15s;
 }
 .cta:hover { background: #062a91 }
-.hero .cta { background: white; color: #0c2996 }
-.hero .cta:hover { background: #eaf1ff }
-.hero .cta + .cta { background: #10389c42; color: white; border-color: #ffffff86 }
-.hero .cta + .cta:hover { background: #10389c75 }
+
 .native { padding: 44px 0; border-bottom: 1px solid var(--line) }
 .native h2 { display: flex; gap: 14px; align-items: center; font-size: 26px; margin: 0 }
 .native img { border-radius: 22% }
@@ -181,7 +139,7 @@ summary::-webkit-details-marker { display: none }
 .foot nav { gap: 0 24px; flex-wrap: wrap }
 .legal { width: 100%; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 430; color: var(--muted) }
 .interior { padding: 32px 0 64px }
-.interior h1 { font-size: clamp(36px, 4vw, 58px); letter-spacing: -.055em; line-height: 1.14; margin: 0; text-wrap: balance }
+.interior h1 { font-size: clamp(36px, 4vw, 58px); letter-spacing: -.055em; line-height: 1.14; margin: 0; text-wrap: balance; overflow-wrap: anywhere }
 .interior > p { text-wrap: pretty }
 .article h2, .instructions h2 { font-size: 26px; margin: 40px 0 16px }
 .article { max-width: 960px; font-size: 17px }
@@ -202,10 +160,6 @@ td { width: 28% }
   .mast .desktop { display: none }
   .mobile { display: block }
   .mobile nav { display: grid; gap: 0; min-width: 200px }
-  .positioning { max-width: 60% }
-  .sky { background-size: 114% 100%; background-position: 32% center; min-height: 0 }
-  .hero { padding: 90px 0 165px }
-  .hero .wordmark { font-size: 10vw }
   .scenarios { gap: 3% }
   .faq { grid-template-columns: 1fr; gap: 30px }
 }
@@ -216,13 +170,7 @@ td { width: 28% }
   .tools { gap: 16px }
   .tools summary { min-width: 34px; justify-content: center }
   .picker summary span, .tools .repo { display: none }
-  .hero { padding: 58px 0 clamp(250px, 59vw, 340px) }
-  .hero .wordmark { font-size: 13.3vw }
-  .positioning { max-width: min(88%, 430px); font-size: 17px; letter-spacing: -.015em; margin: 18px auto 26px }
-  .hero .buttons { gap: 10px; width: 92%; margin: auto }
   .cta { min-height: 46px; padding: 0 16px; gap: 7px; font-size: 14px }
-  .sky { background: #051ba2 url(/sky-portrait.webp) center bottom / 100% 100% no-repeat }
-  .positioning:lang(zh) { font-size: clamp(14px, 4.1vw, 18px) }
   .showcase > p:lang(zh) { text-wrap: pretty }
   .showcase { padding: 40px 0 }
   .showcase > p { font-size: 16px; text-wrap: balance }
@@ -244,8 +192,4 @@ td { width: 28% }
   td { display: grid; grid-template-columns: 38% 1fr; gap: 12px; width: auto; padding: 12px 6px; font-size: 14px; hyphens: auto }
   td::before { content: attr(data-label); font-weight: 600 }
   .simulator #workspace { scroll-margin-top: 110px }
-}
-@media (max-width: 370px) {
-  .hero .cta { padding: 0 12px; font-size: 13px }
-  .hero .cta svg { width: 15px }
 }
