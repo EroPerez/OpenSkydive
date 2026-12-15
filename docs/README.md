@@ -1,6 +1,9 @@
 # OpenSkydive documentation
 
-[English](../README.md) · [简体中文](../README.zh-CN.md) · [繁體中文](../README.zh-TW.md) · [日本語](../README.ja.md) · [Interactive demo](https://ullrai.github.io/OpenSkydive/)
+[English](../README.md) · [简体中文](../README.zh-CN.md) · [繁體中文](../README.zh-TW.md) · [日本語](../README.ja.md) · [한국어](../README.ko.md)<br>
+[Deutsch](../README.de.md) · [Français](../README.fr.md) · [Español](../README.es.md) · [Português (Brasil)](../README.pt-BR.md) · [Italiano](../README.it.md) · [Nederlands](../README.nl.md)
+
+[Interactive demo](https://ullrai.github.io/OpenSkydive/)
 
 OpenSkydive is an open-source alternative to OpenAI Skydive in the design phase. Its first macOS client will adapt [SayKuku](https://github.com/UllrAI/SayKuku). The browser prototype covers chart editing, appearance and a Notes to Mail workflow. The native screens are SwiftUI renders.
 
@@ -23,4 +26,4 @@ OpenSkydive is an open-source alternative to OpenAI Skydive in the design phase.
 
 ## Contributing
 
-Use [Issues](https://github.com/UllrAI/OpenSkydive/issues) for design feedback. Name the use case, affected screen or requirement, expected outcome and minimal synthetic example. For a pull request, keep the four README versions aligned, update related tests and regenerate affected screenshots. Run the demo locally and check relative links and diagrams on GitHub. Keep proposals labeled until a working build and verification evidence exist.
+Use [Issues](https://github.com/UllrAI/OpenSkydive/issues) for design feedback. Name the use case, affected screen or requirement, expected outcome and minimal synthetic example. For a pull request, keep all README versions aligned, update related tests and regenerate affected screenshots. Run the demo locally and check relative links and diagrams on GitHub. Keep proposals labeled until a working build and verification evidence exist.

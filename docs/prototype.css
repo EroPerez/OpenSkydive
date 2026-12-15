@@ -18,7 +18,42 @@ header, footer, nav, header strong, .toolbar, .tasks, .follow, #actions, #reply,
 }
 header, footer, .toolbar, .follow { justify-content: space-between }
 header, footer { padding: 24px 0; font-size: 15px }
-nav { gap: 20px }
+nav { gap: 20px; flex-wrap: wrap }
+header { position: relative; z-index: 5 }
+.languages summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  list-style: none;
+}
+.languages summary::-webkit-details-marker { display: none }
+.languages summary::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  margin: -3px 2px 0;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.languages[open] summary::after { transform: rotate(225deg); margin-top: 3px }
+.languages div {
+  position: absolute;
+  right: 0;
+  margin-top: 12px;
+  width: min(340px, 100%);
+  padding: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+  border: 1px solid #84848b38;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px #15151b0d;
+}
+.languages a { padding: 8px 12px; border-radius: 9px; color: inherit; text-decoration: none }
+.languages a:hover, .languages a:focus-visible { background: #88889420 }
+.languages a[aria-current] { background: #579afa22; font-weight: 600 }
 header strong { font-size: 20px; letter-spacing: -.035em }
 header img { border-radius: 23%; box-shadow: 0 0 0 1px #85858026 }
 h1 {
@@ -28,13 +63,14 @@ h1 {
   letter-spacing: -.05em;
   line-height: 1.08;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .intro-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 22px 0 32px; font-size: 15px }
 .intro-links a:first-child { background: #0965e3; color: white; padding: 10px 18px; border-radius: 24px; text-decoration: none }
 .intro-links a:first-child:hover { background: #0555c4 }
-:lang(zh-Hans) h1 { letter-spacing: -.035em; line-height: 1.25 }
-:lang(zh-Hans) h2 { line-height: 1.4 }
-:lang(zh-Hans) p { line-height: 1.75 }
+:lang(zh, ja, ko) h1 { letter-spacing: -.035em; line-height: 1.25 }
+:lang(zh, ja, ko) h2 { line-height: 1.4 }
+:lang(zh, ja, ko) p { line-height: 1.75 }
 h2 { font-size: 23px; letter-spacing: -.03em; line-height: 1.2; margin: 0 }
 p { margin: 12px 0; max-width: 760px; color: #505059 }
 
@@ -208,6 +244,9 @@ mark { background: #338aff35; color: inherit }
 #actions button:hover { background: #e2e4ec }
 
 .info { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin: 48px 0 }
+.info section { min-width: 0; overflow-wrap: anywhere }
+.info ul { padding-left: 1.25em }
+.info li + li { margin-top: 10px }
 footer { flex-wrap: wrap; border-top: 1px solid #ced2da }
 figure { margin: 0 0 36px; text-align: center; font-size: 15px }
 figure img { width: 100%; height: auto; border-radius: 2% }
@@ -223,6 +262,9 @@ figure img { width: 100%; height: auto; border-radius: 2% }
   nav { gap: 10px }
   header strong { font-size: 16px; gap: 6px }
   header { flex-wrap: wrap }
+  .languages div { font-size: 14px }
+  .languages a { padding: 8px }
+  header nav { gap: 12px }
   header img { width: 28px; height: 28px }
   header, footer { font-size: 14px }
   .info { grid-template-columns: 1fr; gap: 24px; margin: 32px 0 }
@@ -256,7 +298,12 @@ figure img { width: 100%; height: auto; border-radius: 2% }
   #draft p { font-size: 14px; margin-top: 12px }
   .appearances { gap: 12px }
 }
+@media (max-width: 520px) {
+  header nav { width: 100%; justify-content: space-between }
+  header { padding-bottom: 12px; gap: 16px }
+}
 @media (prefers-color-scheme: dark) {
+  .languages div { background: #232427 }
   body { color-scheme: dark; color: #f6f5f3; background: #121315 }
   a { color: #92bfff }
   p, .toolbar label { color: #bfc1c6 }

@@ -1,6 +1,7 @@
 # OpenSkydive · An open-source alternative to OpenAI Skydive for macOS
 
-**English** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
+**English** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
+[Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md)
 
 [![OpenSkydive — a skydiver above the clouds](docs/assets/openskydive.webp)](https://ullrai.github.io/OpenSkydive/)
 
