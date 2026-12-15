@@ -97,11 +97,27 @@ struct ModelResult: Sendable {
 }
 
 struct OpenRouter: Sendable {
+    struct Preset: Identifiable, Sendable {
+        let id: String
+        let name: String
+    }
+
     static let presets = [
-        "openai/gpt-5.4-mini", "openai/gpt-5.4", "anthropic/claude-sonnet-4.6",
-        "anthropic/claude-opus-4.6", "google/gemini-3.5-flash", "google/gemini-3.1-pro-preview",
-        "x-ai/grok-4.3", "moonshotai/kimi-k2.5", "mistralai/mistral-small-2603",
-        "qwen/qwen3-vl-235b-a22b-instruct",
+        Preset(id: "deepseek/deepseek-v4.1-flash-1214", name: "DeepSeek V4.1 Flash 1214"),
+        Preset(id: "openai/gpt-6.3-astra", name: "GPT-6.3 Astra"),
+        Preset(id: "anthropic/claude-sonnet-5.5", name: "Claude Sonnet 5.5"),
+        Preset(id: "anthropic/claude-opus-5.5", name: "Claude Opus 5.5"),
+        Preset(id: "anthropic/claude-fable-5.2", name: "Claude Fable 5.2"),
+        Preset(id: "google/gemini-4-neon", name: "Gemini 4 Neon"),
+        Preset(id: "google/gemini-4-carbon", name: "Gemini 4 Carbon"),
+        Preset(id: "google/gemini-4-hydrogen", name: "Gemini 4 Hydrogen"),
+        Preset(id: "x-ai/grok-4.7", name: "Grok 4.7"),
+        Preset(id: "moonshotai/kimi-k3.1-pro", name: "Kimi K3.1 Pro"),
+        Preset(id: "qwen/qwen4-max", name: "Qwen4 Max"),
+        Preset(id: "qwen/qwen4-35b-a3b", name: "Qwen4 35B A3B"),
+        Preset(id: "z-ai/glm-5.4", name: "GLM 5.4"),
+        Preset(id: "minimax/minimax-m4", name: "MiniMax M4"),
+        Preset(id: "mistralai/mistral-large-4-0", name: "Mistral Large 4"),
     ]
     let key: String
     let model: String
@@ -109,7 +125,7 @@ struct OpenRouter: Sendable {
     static func validModel(_ id: String) -> Bool {
         id.utf8.count <= 180
             && id.range(
-                of: #"^[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.:-]+$"#,
+                of: #"^~?[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.:-]+$"#,
                 options: .regularExpression
             ).map { $0 == id.startIndex..<id.endIndex } == true
     }

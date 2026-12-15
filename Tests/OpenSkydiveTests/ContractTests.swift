@@ -16,7 +16,15 @@ struct ContractTests {
         let content = try #require(messages.last?["content"] as? [[String: Any]])
         #expect((content.last?["image_url"] as? [String: String])?["url"] == "data:image/jpeg;base64,AQID")
         #expect(!String(decoding: data, as: UTF8.self).contains(router.key))
-        #expect(OpenRouter.presets.allSatisfy(OpenRouter.validModel))
+    }
+
+    @Test func visionModelIDs() {
+        let ids = OpenRouter.presets.map(\.id)
+        #expect(!ids.isEmpty)
+        #expect(Set(ids).count == ids.count)
+        #expect(ids.allSatisfy(OpenRouter.validModel))
+        #expect(OpenRouter.validModel("~openai/gpt-astra-latest"))
+        #expect(!OpenRouter.validModel("~~openai/gpt-astra-latest"))
         for bad in ["", "/model", "https://example.com", "a/b\nc", "a/b\n"] { #expect(!OpenRouter.validModel(bad)) }
     }
 

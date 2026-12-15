@@ -66,9 +66,10 @@ struct Settings: View {
                     )
                     .textFieldStyle(.roundedBorder)
                     Picker(t("Vision model", "视觉模型"), selection: $model) {
-                        ForEach(OpenRouter.presets, id: \.self) { Text($0).tag($0) }
+                        ForEach(OpenRouter.presets) { Text($0.name).tag($0.id) }
                         Text(t("Custom…", "自定义…")).tag("")
                     }
+                    .help(selected)
                     if model.isEmpty {
                         TextField(t("Model ID", "模型 ID"), text: $custom, prompt: Text("provider/model"))
                             .textFieldStyle(.roundedBorder)
@@ -163,7 +164,7 @@ struct Settings: View {
         }
         .frame(width: 570, height: 680)
         .onAppear {
-            model = OpenRouter.presets.contains(session.model) ? session.model : ""
+            model = OpenRouter.presets.contains(where: { $0.id == session.model }) ? session.model : ""
             custom = model.isEmpty ? session.model : ""
         }
         .onChange(of: selected) { cancelTest() }

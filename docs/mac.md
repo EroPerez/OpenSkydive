@@ -17,7 +17,7 @@ This builds a local, ad hoc signed app. There is no notarized installer or autom
 ## First session
 
 1. **Try offline** opens an editable sample chart. Choose **Bars, legend below**, then **Put it on the right** before the delay finishes. Type “where” to highlight the picker. The chart uses local commands. Voice is optional. No key, screen capture or model is involved.
-2. In Settings enter your own [OpenRouter key](https://openrouter.ai/keys). Pick a vision model or choose **Custom** and enter a [model ID](https://openrouter.ai/models) such as `openai/gpt-5.4-mini`. Models need image input and text output. **Test model** submits the app icon and a short prompt. This can cost credits. Save to store the key in Keychain.
+2. In Settings enter your own [OpenRouter key](https://openrouter.ai/keys). New installs default to DeepSeek V4.1 Flash 1214. Pick a preset or use **Custom** for an OpenRouter [model ID](https://openrouter.ai/models) such as `openai/gpt-6.3-astra`. To follow a model family as it updates, enter a rolling alias such as `~openai/gpt-astra-latest`. The model and price behind an alias can change. Models need image input and text output. Saved IDs that leave the preset list remain available under **Custom**. **Test model** submits the app icon and a short prompt. This can cost credits. Save to store the key in Keychain.
 3. Return to the work app. Close sensitive content. Click the wing to type and press Return. Allow Screen Recording for visual help. To enable actions allow Accessibility in System Settings → Privacy & Security. Add the packaged app if missing, then reopen it if prompted. Voice needs Microphone, Speech Recognition and an installed on-device dictation language. English (US) and Mandarin are selectable. Typing works without voice.
 4. Try “Where do I switch to Dark in Appearance?” with the Appearance pane open. Ask “Turn it on for me” to request a change. For a multi-step task try “Open Calculator and calculate 12 + 3.” For text, put a caret in an empty TextEdit document, request an insertion and check the preview. In Notes, show the source lines, request a draft, revise it, enter one address, then open the compose window. Check the account, recipient and content there. Only you can send.
 
@@ -50,7 +50,7 @@ This source preview does not implement unrestricted desktop automation or a cont
 
 在 macOS 14 及以上系统使用 Xcode 26 或更新版本，按页首命令构建并打开应用。当前为本地签名的源码预览版，尚无公证安装包。首次打开可点「离线体验」，用图表练习提问、改口和暂停。离线图表用本地指令处理，不调用模型。
 
-真实任务需要自己的 [OpenRouter 密钥](https://openrouter.ai/keys)。在「设置」中选择视觉模型，或选「自定义」输入完整模型 ID。「测试模型」会用应用图标发起一次可能计费的请求。保存后切回工作窗口。屏幕引导需要录屏权限，实际操作还要允许辅助功能。语音需要麦克风、语音识别权限和可用的本机听写语言。
+真实任务需要自己的 [OpenRouter 密钥](https://openrouter.ai/keys)。首次使用默认选择 DeepSeek V4.1 Flash 1214。在「设置」中可切换视觉模型，或选「自定义」输入支持图片输入和文字输出的模型 ID，如 `openai/gpt-6.3-astra`。想跟随系列更新，可填 `~openai/gpt-astra-latest` 这样的别名，实际模型和价格可能随之变化。已保存的旧型号会保留在「自定义」中。「测试模型」会用应用图标发起一次可能计费的请求。保存后切回工作窗口。屏幕引导需要录屏权限，实际操作还要允许辅助功能。语音需要麦克风、语音识别权限和可用的本机听写语言。
 
 - 在「系统设置 → 外观」里问「深色模式在哪儿」，再说「帮我打开」。可以要求标注、清除标注，或点击标注旁的 ×。
 - 在「文本编辑」空白文档中放好光标，请助手写一段文字。核对内容后插入。切到备忘录，显示拍摄计划，要求起草邮件，再补充「只保留时间和器材」。核对收件人、主题和正文后打开邮件草稿，最后在邮件应用里自行发送。

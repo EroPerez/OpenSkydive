@@ -28,7 +28,7 @@ final class Session {
     var voice = Voice()
     var shortcut = Shortcut.controlSpace
     var conflict = false
-    var model = OpenRouter.presets[0]
+    var model = OpenRouter.presets[0].id
     var locale = t("en-US", "zh-CN")
     var pace = Pace.balanced
     var checkpoint = 10
