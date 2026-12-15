@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenAI Skydive 的开源替代方案 | OpenSkydive for Mac</title>
+  <meta name="description" content="OpenSkydive 是 OpenAI Skydive 的开源替代方案，面向 macOS。在线体验屏幕引导、修改图表和跨应用起草邮件，了解与 Skydive 的区别，查看 GitHub 源码和原生 Mac 客户端计划。">
+  <link rel="canonical" href="https://ullrai.github.io/OpenSkydive/zh/">
+  <link rel="alternate" hreflang="en" href="https://ullrai.github.io/OpenSkydive/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://ullrai.github.io/OpenSkydive/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://ullrai.github.io/OpenSkydive/">
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenSkydive">
+  <meta property="og:url" content="https://ullrai.github.io/OpenSkydive/zh/">
+  <meta property="og:title" content="OpenAI Skydive 的开源替代方案 | OpenSkydive for Mac">
+  <meta property="og:description" content="OpenSkydive 是 OpenAI Skydive 的开源替代方案，面向 macOS。在线体验屏幕引导、修改图表和跨应用起草邮件，了解与 Skydive 的区别，查看 GitHub 源码和原生 Mac 客户端计划。">
+  <meta property="og:image" content="https://ullrai.github.io/OpenSkydive/assets/openskydive-social.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="OpenSkydive 横幅，跳伞者飞越云海">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../prototype.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://ullrai.github.io/OpenSkydive/zh/",
+    "name": "OpenAI Skydive 的开源替代方案 | OpenSkydive for Mac",
+    "inLanguage": "zh-Hans",
+    "description": "OpenSkydive 是 OpenAI Skydive 的开源替代方案，面向 macOS。在线体验屏幕引导、修改图表和跨应用起草邮件，了解与 Skydive 的区别，查看 GitHub 源码和原生 Mac 客户端计划。",
+    "mainEntity": {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://github.com/UllrAI/OpenSkydive#source",
+      "name": "OpenSkydive",
+      "codeRepository": "https://github.com/UllrAI/OpenSkydive",
+      "license": "https://github.com/UllrAI/OpenSkydive/blob/main/LICENSE",
+      "programmingLanguage": [
+        "JavaScript",
+        "Swift"
+      ],
+      "author": {
+        "@type": "Organization",
+        "name": "UllrAI",
+        "url": "https://github.com/UllrAI"
+      }
+    }
+  }
+  </script>
+  <script src="../analytics.js" defer></script>
+</head>
+<body>
+  <header>
+    <strong><img src="../assets/icon.svg" width="36" height="36" alt="">OpenSkydive</strong>
+    <nav aria-label="项目导航">
+      <a href="../" lang="en" hreflang="en">English</a>
+      <a href="https://github.com/UllrAI/OpenSkydive/blob/main/README.zh-CN.md">文档</a>
+      <a href="https://github.com/UllrAI/OpenSkydive">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <h1>OpenAI Skydive 的开源替代方案</h1>
+    <p>OpenSkydive 是为 macOS 设计的开源桌面 AI 助手。我们希望你能用语音或文字指挥 Mac，在当前应用里找到控件、修改图表，或把备忘录里的拍摄计划写成一封邮件。</p>
+    <div class="intro-links">
+      <a href="../#workspace">在线体验三个任务 →</a>
+      <a href="https://github.com/UllrAI/OpenSkydive">查看 GitHub 源码</a>
+    </div>
+    <figure>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="../assets/home-zh-dark.webp">
+        <img src="../assets/home-zh.webp" width="2240" height="1384" alt="OpenSkydive 的 Mac 界面设计，备忘录和邮件窗口上方有悬浮语音控件，发送前可核对草稿">
+      </picture>
+      <figcaption>Mac 客户端设计稿 · <a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/design.md">查看明暗界面与操作流程</a></figcaption>
+    </figure>
+    <div class="info">
+      <section>
+        <h2>OpenSkydive 和 OpenAI Skydive 有什么区别？</h2>
+        <p><a href="https://openai.com/index/meet-skydive/">OpenAI Skydive</a> 集成在 Mac 版 ChatGPT 里，获得授权后可以查看屏幕并操作应用。OpenSkydive 由 UllrAI 独立开发，目前开放了浏览器原型、SwiftUI 界面源码和技术方案。原型只在网页内操作示例内容。</p>
+        <a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/skydive.md">阅读 Skydive 功能对比 →</a>
+      </section>
+      <section>
+        <h2>现在能在 Mac 上安装吗？</h2>
+        <p>原生客户端还在设计中，暂无安装包。首版计划基于 <a href="https://github.com/UllrAI/SayKuku">SayKuku</a> 改造悬浮窗、音频采集和快捷键，让用户在同一项任务里切换语音和文字，随时接手或停止。</p>
+        <a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/PRD.md">查看 macOS 版开发计划 →</a>
+      </section>
+      <section>
+        <h2>网页版可以试哪些操作？</h2>
+        <p>试试<a href="../?task=chart#workspace">修改图表</a>。先把折线图换成柱形图，等柱形出现后，点选把图例移到右侧的指令。已完成的修改会保留。你还可以让助手<a href="../?task=theme#workspace">指出深色模式在哪</a>，或<a href="../?task=mail#workspace">从备忘录起草邮件</a>，再删掉不需要的拍摄细节。</p>
+        <p>交互界面使用英文，无需账号、API 密钥或麦克风权限。网页不会读取你的屏幕或发送邮件。</p>
+      </section>
+      <section>
+        <h2>如何获取源码并离线运行？</h2>
+        <p>从 <a href="https://github.com/UllrAI/OpenSkydive">OpenSkydive 的 GitHub 仓库</a>下载代码，解压后用浏览器打开 <code>docs/index.html</code> 即可体验，无需编译。项目采用 <a href="https://github.com/UllrAI/OpenSkydive/blob/main/LICENSE">Apache 2.0 许可证</a>。想了解助手如何处理中途改口，可以从任务状态和动作执行顺序看起。</p>
+        <a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/architecture.md">查看架构与时序图 →</a>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <span>由 <a href="https://github.com/UllrAI">UllrAI</a> 独立开发，与 OpenAI 无隶属关系 · <a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/privacy.md">隐私与访问统计</a></span>
+    <nav aria-label="其他语言">
+      <a href="../" lang="en" hreflang="en">English</a>
+      <a lang="zh-Hant" href="https://github.com/UllrAI/OpenSkydive/blob/main/README.zh-TW.md">繁體中文</a>
+      <a lang="ja" href="https://github.com/UllrAI/OpenSkydive/blob/main/README.ja.md">日本語</a>
+    </nav>
+  </footer>
+</body>
+</html>

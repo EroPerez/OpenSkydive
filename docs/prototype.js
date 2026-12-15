@@ -248,4 +248,5 @@ document.addEventListener('keydown', event => {
 })
 syncTheme()
 setVoice(true)
-select('chart')
+const initialTask = new URLSearchParams(location.search).get('task')
+select(Object.hasOwn(tasks, initialTask) ? initialTask : 'chart')
