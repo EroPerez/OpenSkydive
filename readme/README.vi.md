@@ -11,7 +11,7 @@ Bản này được ký ad hoc và chưa được Apple công chứng.
 
 Nút đổi kiểu biểu đồ nằm ở đâu? Hãy nhờ trợ lý chỉ chỗ, đổi kiểu rồi sửa lệnh khi tác vụ đang chạy. OpenSkydive hướng tới việc điều khiển máy Mac bằng giọng nói hoặc văn bản.
 
-**[Dùng thử ngay](https://openskydive.run/vi/demo/)** · [So sánh](https://openskydive.run/vi/openai-skydive/) · [Yêu cầu sản phẩm](../docs/PRD.md) · [Thiết kế ứng dụng Mac](../docs/design.md) · [Kiến trúc](../docs/architecture.md)
+**[Dùng thử ngay](https://openskydive.run/vi/demo/)** · [So sánh](https://openskydive.run/vi/openai-skydive/) · [Mã nguồn](https://openskydive.run/vi/openai-skydive/#source) · [Yêu cầu sản phẩm](../docs/PRD.md) · [Thiết kế ứng dụng Mac](../docs/design.md) · [Kiến trúc](../docs/architecture.md)
 
 Bản thử bằng tiếng Anh sử dụng dữ liệu mẫu, không cần tài khoản hay khóa API. Trang không đọc màn hình, dùng micrô, gọi mô hình AI hay gửi thư.
 

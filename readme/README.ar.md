@@ -13,7 +13,7 @@
 
 أين أغيّر نوع الرسم البياني؟ اطلب من المساعد أن يريك الزر ثم اطلب منه إجراء التعديل. يهدف OpenSkydive إلى تمكينك من توجيه جهاز Mac بالصوت أو الكتابة وتغيير التعليمات أثناء التنفيذ.
 
-**[جرّب الآن](https://openskydive.run/ar/demo/)** · [المقارنة](https://openskydive.run/ar/openai-skydive/) · [متطلبات المنتج](../docs/PRD.md) · [تصميم تطبيق Mac](../docs/design.md) · [بنية التطبيق](../docs/architecture.md)
+**[جرّب الآن](https://openskydive.run/ar/demo/)** · [المقارنة](https://openskydive.run/ar/openai-skydive/) · [الشفرة المصدرية](https://openskydive.run/ar/openai-skydive/#source) · [متطلبات المنتج](../docs/PRD.md) · [تصميم تطبيق Mac](../docs/design.md) · [بنية التطبيق](../docs/architecture.md)
 
 تستخدم التجربة واجهة إنجليزية وبيانات تجريبية دون حساب أو مفتاح API. لا تصل إلى الشاشة أو الميكروفون ولا تتصل بنموذج ذكاء اصطناعي أو ترسل بريدًا.
 

@@ -11,7 +11,7 @@ Die Vorschau ist ad hoc signiert und wurde von Apple nicht notarisiert.
 
 Wo lässt sich der Diagrammtyp ändern? Lass dir die Stelle zeigen und gib dann die Änderung in Auftrag. Mit OpenSkydive sollst du deinen Mac per Sprache oder Text steuern und auch während der Ausführung eingreifen können.
 
-**[Website](https://openskydive.run/de/)** · [Im Browser ausprobieren](https://openskydive.run/de/demo/) · [Produktanforderungen](../docs/PRD.md) · [Vergleich](https://openskydive.run/de/openai-skydive/) · [Oberfläche der Mac-App](../docs/design.md) · [Architektur](../docs/architecture.md)
+**[Website](https://openskydive.run/de/)** · [Im Browser ausprobieren](https://openskydive.run/de/demo/) · [Produktanforderungen](../docs/PRD.md) · [Vergleich](https://openskydive.run/de/openai-skydive/) · [Quellcode](https://openskydive.run/de/openai-skydive/#source) · [Oberfläche der Mac-App](../docs/design.md) · [Architektur](../docs/architecture.md)
 
 Der englischsprachige Prototyp verwendet Beispieldaten. Du brauchst weder ein Konto noch einen API-Schlüssel. Er greift nicht auf deinen Bildschirm oder dein Mikrofon zu und versendet keine E-Mails.
 

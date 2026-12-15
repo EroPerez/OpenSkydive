@@ -11,7 +11,7 @@
 
 **先问「在哪儿改」，再说「帮我改」。** OpenSkydive 是面向 macOS 的 OpenAI Skydive 开源替代方案。原生 SwiftUI 客户端让你留在当前窗口，用语音或文字指挥 Mac，做到一半也能改口。
 
-**[中文官网](https://openskydive.run/zh/)** · [在线体验](https://openskydive.run/zh/demo/) · [对标调研](../docs/skydive.md) · [产品需求](../docs/PRD.md) · [功能对比](https://openskydive.run/zh/openai-skydive/) · [界面设计](../docs/design.md) · [技术架构](../docs/architecture.md)
+**[中文官网](https://openskydive.run/zh/)** · [在线体验](https://openskydive.run/zh/demo/) · [对标调研](../docs/skydive.md) · [产品需求](../docs/PRD.md) · [功能对比](https://openskydive.run/zh/openai-skydive/) · [查看源码](https://openskydive.run/zh/openai-skydive/#source) · [界面设计](../docs/design.md) · [技术架构](../docs/architecture.md)
 
 网页提供三个预设任务，无需账号、API 密钥、麦克风或屏幕权限。
 

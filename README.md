@@ -13,7 +13,7 @@ The preview is ad hoc signed and has not been notarized by Apple.
 
 OpenSkydive is an independent, open-source alternative to OpenAI Skydive for macOS. The native SwiftUI app lets you ask for help by voice or text without leaving the window you’re working in.
 
-**[Try the browser demo](https://openskydive.run/demo/)** · [Product requirements](docs/PRD.md) · [Comparison](https://openskydive.run/openai-skydive/) · [Mac interface](docs/design.md) · [Architecture](docs/architecture.md)
+**[Try the browser demo](https://openskydive.run/demo/)** · [Product requirements](docs/PRD.md) · [Comparison](https://openskydive.run/openai-skydive/) · [Source code](https://openskydive.run/openai-skydive/#source) · [Mac interface](docs/design.md) · [Architecture](docs/architecture.md)
 
 Build the [Mac preview](docs/mac.md) from source on macOS 14+. Try the offline chart, then add your OpenRouter key for voice, screen guidance and interruptible actions.
 

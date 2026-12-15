@@ -36,7 +36,7 @@ for (const {path} of locales) {
 rmSync('dist', {recursive: true, force: true})
 cpSync('public', 'dist', {recursive: true})
 mkdirSync('dist/assets')
-for (const asset of ['icon.svg', 'icon.webp', 'icon-dark.webp', 'harbor.webp', 'openskydive-social.jpg']) {
+for (const asset of ['icon.svg', 'icon.webp', 'icon-dark.webp', 'harbor.webp', 'openskydive-social.jpg', 'guide.webp']) {
   copyFileSync('../docs/assets/' + asset, 'dist/assets/' + asset)
 }
 const font = 'node_modules/@fontsource-variable/inter'
@@ -66,10 +66,10 @@ const star = '<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"
 const translateIcon = english.querySelector('.languages svg').outerHTML
 const menu = '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M2 5h18M2 11h18M2 17h18"/></svg>'
 
-function header(locale, page, ui, docs) {
+function header(locale, page, ui, docs, event) {
   const {path, name} = locale
   const links = `
-    <a href="${path}demo/" ${page === 'demo' ? 'aria-current="page"' : ''}>${ui.demo}</a>
+    <a href="${path}demo/" ${page === 'demo' ? 'aria-current="page"' : event('demo-open')}>${ui.demo}</a>
     <a href="${path}openai-skydive/" ${page === 'compare' ? 'aria-current="page"' : ''}>${ui.compare}</a>
     <a href="${path}#faq">${ui.faq}</a>
     <a href="${docs.href}">${docs.textContent} ↗</a>`
@@ -81,7 +81,7 @@ function header(locale, page, ui, docs) {
         <summary aria-label="${name}">${translateIcon}<span>${name}</span></summary>
         <div class="popover">${locales.map(l => `<a dir="auto" lang="${l.lang}" hreflang="${l.lang}" href="${l.path}${paths[page]}" ${l === locale ? 'aria-current="page"' : ''}>${l.name}</a>`).join('')}</div>
       </details>
-      <a class="repo" href="${github}" aria-label="GitHub">${githubIcon}</a>
+      <a class="repo" href="${github}" aria-label="GitHub" ${event('source-open')}>${githubIcon}</a>
       <details class="mobile"><summary aria-label="${ui.demo} · ${ui.compare} · ${ui.faq}">${menu}</summary><nav class="popover">${links}</nav></details>
     </div>
   </header>`
@@ -98,35 +98,45 @@ function renderPage(locale, page) {
   const comparison = questions.shift()
   const demo = path + paths.demo
   const compare = path + paths.compare
-  const demoButton = `<a class="cta" href="${demo}">${play}${ui.tryDemo}</a>`
+  const event = name => `data-umami-event="${name}" data-umami-event-page="${page}" data-umami-event-language="${lang}"`
+  const demoButton = `<a class="cta" href="${demo}" ${event('demo-open')}>${play}${ui.tryDemo}</a>`
   const preview = doc.querySelector('.mac-preview')
-  const macButton = `<a class="cta mac-preview" href="${preview.href}">${preview.textContent}</a>`
-  const nav = header(locale, page, ui, docs)
+  const macButton = `<a class="cta mac-preview" href="${preview.href}" ${event('release-open')}>${preview.textContent}</a>`
+  const nav = header(locale, page, ui, docs, event)
   const compareTitle = comparison.querySelector('h2').textContent
+  const source = doc.querySelector('.source-summary')
+  const sourceTitle = source.parentElement.querySelector('h2').textContent
+  const guideLinks = `<div class="guide-links">
+    <a href="${compare}">${ui.compareLink}</a>
+    <a href="${compare}#source">${ui.code}</a>
+  </div>`
   const faq = questions.map(original => {
     const section = original.cloneNode(true)
     const title = section.querySelector('h2')
     title.remove()
+    if (section.querySelector('.source-summary')) {
+      section.insertAdjacentHTML('beforeend', `<p><a href="${compare}#source">${ui.build}</a></p>`)
+    }
     for (const link of section.querySelectorAll('a[href^="../?task="]')) {
       link.href = demo + link.getAttribute('href').slice(3)
     }
     return `<details><summary>${title.textContent}</summary><div>${section.innerHTML}</div></details>`
   }).join('')
-  let title = lang === 'en' ? 'OpenSkydive | An open-source alternative to OpenAI Skydive for Mac' : doc.title
-  let description = doc.querySelector('meta[name=description]').content
+  let title = `OpenSkydive | ${ui.pitch}${lang === 'en' ? ' for Mac' : ''}`
+  let description = `OpenSkydive · ${ui.pitch} — ${doc.querySelector('.native-intro').textContent} ${ui.rows[0][3]}`
   let body
   if (page === 'home') {
     body = `<div class="sky">
       ${nav}
       <div class="hero">
         ${doc.querySelector('.native-label').outerHTML}
-        <div class="wordmark" dir="ltr">OpenSkydive</div>
-        <div class="positioning"><h1>${ui.pitch}</h1>${doc.querySelector('.native-intro').outerHTML}</div>
+        <h1><span class="wordmark" dir="ltr">OpenSkydive</span> <span class="positioning">${ui.pitch}</span></h1>
+        ${doc.querySelector('.native-intro').outerHTML}
         <div class="buttons">
-          <a class="cta" href="${github}">${star}${ui.star}</a>
+          <a class="cta" href="${github}" ${event('github-star-click')}>${star}${ui.star}</a>
           ${demoButton}
         </div>
-        <div class="requirements">${preview.outerHTML} <span dir="ltr">Apple silicon · macOS 14+</span></div>
+        <div class="requirements"><a class="mac-preview" href="${preview.href}" ${event('release-open')}>${preview.textContent}</a> <span dir="ltr">Apple silicon · macOS 14+</span></div>
       </div>
     </div>
     <main>
@@ -134,12 +144,13 @@ function renderPage(locale, page) {
         <h2><img src="/assets/icon.webp" alt="" width="52" height="52"> ${ui.columns[2]}</h2>
         <dl>${ui.rows.map(([name, , , detail]) =>
           `<div><dt>${name}</dt><dd>${detail}</dd></div>`).join('')}</dl>
+        ${guideLinks}
       </section>
       <section class="showcase wrap">
         <h2>${ui.heading}</h2>
         <p>${ui.intro}</p>
         <div class="scenarios">${ui.tasks.map(([name, detail], i) => `
-          <a href="${demo}?task=${tasks[i]}#workspace">
+          <a href="${demo}?task=${tasks[i]}#workspace" ${event('demo-open')}>
             <div class="spot ${tasks[i]}"></div>
             <h3>${name} <span aria-hidden="true">${lang === 'ar' ? '←' : '→'}</span></h3>
             <p>${detail}</p>
@@ -161,26 +172,70 @@ function renderPage(locale, page) {
       <div class="simulator" lang="en" dir="ltr">${simulator}</div>
       <section class="instructions"><h2>${ui.demo} · OpenSkydive</h2>
         ${ui.tasks.map(([name, detail], i) => `<p><a href="?task=${tasks[i]}#workspace">${name}</a> · ${detail}</p>`).join('')}
+        ${guideLinks}
         ${macButton}
       </section>
     </main>`
   } else {
-    title = `OpenSkydive vs. OpenAI Skydive | ${ui.compare} · macOS`
-    description = comparison.querySelector('p').textContent
+    title = `${ui.comparisonTitle} | OpenSkydive`
+    description = ui.comparisonIntro
     const install = questions.find(q => q.querySelector('[href$="/PRD.md"]'))
     const [featureLabel, browser, native] = ui.columns
     const labels = ['OpenAI Skydive', 'OpenSkydive · ' + browser, 'OpenSkydive · ' + native]
+    const rows = [
+      [ui.platform, 'macOS', ui.browser, 'Apple silicon · macOS 14+'],
+      [ui.setup, ui.chatGPT, `<a href="${demo}" ${event('demo-open')}>${ui.webStart}</a>`, ui.macStart],
+      ...ui.rows,
+      [ui.service, 'ChatGPT', ui.noModel, 'OpenRouter API'],
+      [ui.license, '—', 'Apache 2.0', 'Apache 2.0']
+    ]
+    const version = preview.href.split('/').pop()
     body = `${nav}<main class="wrap interior article">
+      <div class="byline"><a href="${path}">OpenSkydive</a> · UllrAI · <bdi>${version}</bdi> · <time datetime="2026-12-16">2026-12-16</time></div>
       <h1>${compareTitle}</h1>
-      ${comparison.querySelector('p').outerHTML}
-      <h2>${ui.compare}</h2>
-      <table>
+      <p class="choice">${ui.choice}</p>
+      <nav class="guide-links"><a href="#features">${ui.compare}</a><a href="#chart">${ui.tasks[0][0]}</a><a href="#source">${ui.code}</a><a href="#build">${ui.build}</a></nav>
+      <h2 id="features">${ui.compare}</h2>
+      <table aria-labelledby="features">
         <thead><tr>${[featureLabel, ...labels].map(label => `<th scope="col">${label}</th>`).join('')}</tr></thead>
-        <tbody>${ui.rows.map(([feature, ...values]) => `
+        <tbody>${rows.map(([feature, ...values]) => `
           <tr><th scope="row">${feature}</th>${values.map((value, i) => `<td data-label="${labels[i]}">${value}</td>`).join('')}</tr>`).join('')}</tbody>
       </table>
-      ${comparison.querySelector(':scope > a').outerHTML}
-      ${install.innerHTML}
+      <div class="references">
+        <a href="https://openai.com/index/meet-skydive/">OpenAI Skydive ↗</a>
+        <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac">${ui.official} ↗</a>
+        ${comparison.querySelector(':scope > a').outerHTML}
+      </div>
+      <h2 id="chart">${ui.chartTitle}</h2>
+      <div class="examples">
+        <figure>
+          <video src="/chart.mp4" poster="/assets/guide.webp" width="1120" height="640" muted playsinline controls preload="none" aria-label="${ui.tasks[0][0]}" aria-describedby="chart-detail"></video>
+          <figcaption id="chart-detail"><a href="${demo}?task=chart#workspace" ${event('demo-open')}>${browser} →</a> ${ui.tasks[0][1]}</figcaption>
+        </figure>
+        <figure>
+          <img src="/native${lang === 'zh-Hans' ? '-zh' : ''}.webp" width="1280" height="880" loading="lazy" alt="${native} · ${ui.tasks[0][0]}">
+          <figcaption><strong>${native}</strong> ${ui.practice}</figcaption>
+        </figure>
+      </div>
+      <section id="source">
+        <h2>${sourceTitle}</h2>
+        ${source.outerHTML}
+        <div class="guide-links">
+          <a href="${github}/tree/main/Sources/OpenSkydive" ${event('source-open')}>SwiftUI ↗</a>
+          <a href="${github}/blob/main/docs/prototype.js" ${event('source-open')}>JavaScript ↗</a>
+          <a href="${preview.href}" ${event('release-open')}>${ui.releases} ↗</a>
+        </div>
+      </section>
+      <h2 id="build">${ui.build}</h2>
+      ${install.querySelector('p').outerHTML}
+      <p>${ui.steps}</p>
+      <pre dir="ltr"><code>git clone ${github}.git
+cd OpenSkydive
+swift test
+Scripts/package-app.sh
+open Build/OpenSkydive.app</code></pre>
+      <p>${ui.permissions}</p>
+      <a href="${install.querySelector('[href*="/docs/mac.md"]').href}">${ui.buildGuide} ↗</a>
       <div class="buttons">${macButton}${demoButton}</div>
     </main>`
   }
@@ -232,7 +287,7 @@ function renderPage(locale, page) {
     <nav>
       <a href="${compare}">${ui.compare}</a>
       <a href="${docs.href}">${docs.textContent}</a>
-      <a href="${github}">${ui.source} ↗</a>
+      <a href="${github}" ${event('source-open')}>${ui.source} ↗</a>
       <a href="${pages}${path}">GitHub Pages ↗</a>
     </nav>
     <div class="legal">${doc.querySelector('footer span').innerHTML} · <a href="${github}/blob/main/LICENSE">Apache 2.0</a></div>

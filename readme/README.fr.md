@@ -11,7 +11,7 @@ Cette version a une signature ad hoc et n’a pas été notariée par Apple.
 
 Où changer le type de graphique ? Demandez à OpenSkydive de vous montrer la commande, puis de faire la modification. Ce projet vise à vous laisser piloter votre Mac à la voix ou au clavier, même si vous changez d’avis en cours de route.
 
-**[Site du projet](https://openskydive.run/fr/)** · [Essayer dans le navigateur](https://openskydive.run/fr/demo/) · [Cahier des charges](../docs/PRD.md) · [Comparatif](https://openskydive.run/fr/openai-skydive/) · [Interface de l’app Mac](../docs/design.md) · [Architecture](../docs/architecture.md)
+**[Site du projet](https://openskydive.run/fr/)** · [Essayer dans le navigateur](https://openskydive.run/fr/demo/) · [Cahier des charges](../docs/PRD.md) · [Comparatif](https://openskydive.run/fr/openai-skydive/) · [Code source](https://openskydive.run/fr/openai-skydive/#source) · [Interface de l’app Mac](../docs/design.md) · [Architecture](../docs/architecture.md)
 
 Le prototype en anglais utilise des exemples intégrés. Vous n’avez besoin ni de compte ni de clé API. Il n’accède pas à votre écran ou à votre micro et n’envoie aucun e-mail.
 

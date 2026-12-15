@@ -11,7 +11,7 @@ Deze preview is ad hoc ondertekend en niet door Apple genotariseerd.
 
 Waar verander je het grafiektype? Vraag OpenSkydive de knop aan te wijzen en daarna de wijziging uit te voeren. We werken aan een assistent waarmee je je Mac via spraak of tekst bedient en tussendoor je instructies kunt aanpassen.
 
-**[Website](https://openskydive.run/nl/)** · [Probeer in je browser](https://openskydive.run/nl/demo/) · [Productvereisten](../docs/PRD.md) · [Vergelijking](https://openskydive.run/nl/openai-skydive/) · [Ontwerp van de Mac-app](../docs/design.md) · [Architectuur](../docs/architecture.md)
+**[Website](https://openskydive.run/nl/)** · [Probeer in je browser](https://openskydive.run/nl/demo/) · [Productvereisten](../docs/PRD.md) · [Vergelijking](https://openskydive.run/nl/openai-skydive/) · [Broncode](https://openskydive.run/nl/openai-skydive/#source) · [Ontwerp van de Mac-app](../docs/design.md) · [Architectuur](../docs/architecture.md)
 
 Het Engelstalige prototype werkt met voorbeeldgegevens. Je hebt geen account of API-sleutel nodig. Het leest je scherm niet, gebruikt je microfoon niet en verstuurt geen e-mail.
 

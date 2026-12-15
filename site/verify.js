@@ -57,6 +57,7 @@ for (const [url, doc] of pages) {
   const lang = doc.documentElement.lang
   const description = doc.querySelector('meta[name=description]').content
   const schema = JSON.parse(doc.querySelector('[type="application/ld+json"]').textContent)
+  const type = doc.body.className
   assert(url.startsWith(origin + '/') && url.endsWith('/'), url)
   assert(doc.title && description && lang && !doc.querySelector('meta[name=robots]'), url)
   assert.equal(doc.querySelectorAll('h1').length, 1, url)
@@ -64,7 +65,13 @@ for (const [url, doc] of pages) {
   const preview = doc.querySelector('a.mac-preview')
   assert(preview?.href.startsWith('https://github.com/UllrAI/OpenSkydive/releases/tag/v'), url)
   releases.add(preview.href)
-  if (doc.body.classList.contains('home')) {
+  assert.equal(preview.dataset.umamiEvent, 'release-open', url)
+  for (const link of doc.querySelectorAll('[data-umami-event]')) {
+    assert.equal(link.dataset.umamiEventLanguage, lang, url)
+    assert.equal(link.dataset.umamiEventPage, type, url)
+  }
+  if (type === 'home') {
+    assert(doc.title.startsWith('OpenSkydive | '), url)
     assert(doc.querySelector('.sky'), url)
     assert(doc.querySelector('.hero .native-label').textContent.includes('NATIVE macOS'), url)
     assert(doc.querySelector('.native dl').textContent.includes('OpenRouter'), url)
@@ -74,10 +81,29 @@ for (const [url, doc] of pages) {
     assert.equal(new URL(demo.href, url).href, url + 'demo/', url)
     assert.equal(doc.querySelector('.hero .requirements a'), preview, url)
     assert(doc.querySelector('h1').textContent.includes('OpenAI Skydive'), url)
-    if (lang === 'en') assert.equal(doc.querySelector('h1').textContent, 'An open-source alternative to OpenAI Skydive')
+    assert.equal(star.dataset.umamiEvent, 'github-star-click', url)
+    assert.equal(demo.dataset.umamiEvent, 'demo-open', url)
+    assert(doc.querySelector('h1').textContent.startsWith('OpenSkydive '), url)
+    if (lang === 'en') assert.equal(doc.querySelector('h1 .positioning').textContent, 'An open-source alternative to OpenAI Skydive')
+  }
+  if (type === 'compare') {
+    assert(doc.querySelector('h1').textContent.includes('OpenSkydive'), url)
+    assert(doc.querySelector('h1').textContent.includes('OpenAI Skydive'), url)
+    assert.equal(doc.querySelectorAll('tbody tr').length, 8, url)
+    assert(doc.querySelector('#source .source-summary').textContent.includes('Apache 2.0'), url)
+    assert(doc.querySelector('#source [data-umami-event="source-open"]').href.endsWith('/Sources/OpenSkydive'), url)
+    assert(doc.querySelector('pre code').textContent.includes('Scripts/package-app.sh'), url)
+    assert(existsSync('dist' + doc.querySelector('video').getAttribute('poster')), url)
+  } else {
+    const compare = new URL(type === 'home' ? 'openai-skydive/' : '../openai-skydive/', url)
+    assert(doc.querySelector(`main a[href="${compare.pathname}#source"]`), url)
+    assert(doc.querySelector(`main a[href="${compare.pathname}"]`), url)
   }
   assert.equal(doc.querySelector('[rel=canonical]').href, url)
   assert.equal(doc.querySelector('[property="og:url"]').content, url)
+  assert.equal(doc.querySelector('[property="og:title"]').content, doc.title)
+  assert.equal(doc.querySelector('[property="og:description"]').content, description)
+  assert.equal(schema.name, doc.title)
   assert.equal(schema.url, url)
   assert.equal(schema.inLanguage, lang)
   assert.equal(schema.description, description)
@@ -92,6 +118,7 @@ for (const [url, doc] of pages) {
   for (const link of alternatives) {
     const target = pages.get(link.href)
     assert(target, link.href)
+    assert.equal(target.body.className, type, link.href)
     assert.equal(target.documentElement.lang, link.hreflang === 'x-default' ? 'en' : link.hreflang)
     assert.equal(target.querySelector(`link[hreflang="${lang}"]`).href, url)
   }

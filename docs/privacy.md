@@ -4,7 +4,7 @@
 
 The [web experience](index.html) runs static examples. It does not request screen, microphone, accessibility, account or mail access. There are no model calls. The hosting service receives ordinary page and asset requests.
 
-The HTTPS site at `openskydive.run` uses Umami at `track.ullrai.com` for pageviews. It sends page and referrer information, screen dimensions and browser language. Query strings and fragments are excluded and the tracker respects Do Not Track. We do not instrument typed instructions, capture draft content or send task events. GitHub Pages and local copies skip the tracker entirely.
+The HTTPS site at `openskydive.run` uses Umami at `track.ullrai.com` for pageviews and clicks on the GitHub star, source, demo and release links. A click records the page type and language. A visit to GitHub does not confirm a star or download. Umami receives page and referrer information, screen dimensions and browser language. Query strings and fragments are excluded and the tracker respects Do Not Track. We do not instrument typed instructions, capture draft content or send task events. GitHub Pages and local copies skip the tracker entirely.
 
 ## Mac preview 0.1
 

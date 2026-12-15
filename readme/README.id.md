@@ -11,7 +11,7 @@ Versi ini menggunakan tanda tangan ad hoc dan belum dinotarisasi oleh Apple.
 
 Di mana tombol untuk mengubah jenis grafik? Minta asisten menunjukkannya, lalu ubah grafik dan koreksi langkah berikutnya. OpenSkydive dirancang agar Anda dapat mengarahkan Mac dengan suara atau teks.
 
-**[Coba demo](https://openskydive.run/id/demo/)** · [Perbandingan](https://openskydive.run/id/openai-skydive/) · [Persyaratan produk](../docs/PRD.md) · [Desain aplikasi Mac](../docs/design.md) · [Arsitektur](../docs/architecture.md)
+**[Coba demo](https://openskydive.run/id/demo/)** · [Perbandingan](https://openskydive.run/id/openai-skydive/) · [Kode sumber](https://openskydive.run/id/openai-skydive/#source) · [Persyaratan produk](../docs/PRD.md) · [Desain aplikasi Mac](../docs/design.md) · [Arsitektur](../docs/architecture.md)
 
 Demo berbahasa Inggris ini memakai data contoh tanpa akun atau kunci API. Demo tidak mengakses layar, mikrofon, atau model AI dan tidak mengirim email.
 

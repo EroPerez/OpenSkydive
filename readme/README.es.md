@@ -11,7 +11,7 @@ La versión tiene una firma ad hoc y no está notarizada por Apple.
 
 ¿Dónde se cambia el tipo de gráfico? Pide a OpenSkydive que te señale el botón y luego que haga el cambio. Queremos que puedas controlar tu Mac por voz o por escrito y corregir las instrucciones sobre la marcha.
 
-**[Sitio web](https://openskydive.run/es/)** · [Probar en el navegador](https://openskydive.run/es/demo/) · [Requisitos del producto](../docs/PRD.md) · [Comparativa](https://openskydive.run/es/openai-skydive/) · [Diseño de la app para Mac](../docs/design.md) · [Arquitectura](../docs/architecture.md)
+**[Sitio web](https://openskydive.run/es/)** · [Probar en el navegador](https://openskydive.run/es/demo/) · [Requisitos del producto](../docs/PRD.md) · [Comparativa](https://openskydive.run/es/openai-skydive/) · [Código fuente](https://openskydive.run/es/openai-skydive/#source) · [Diseño de la app para Mac](../docs/design.md) · [Arquitectura](../docs/architecture.md)
 
 La interfaz está en inglés y utiliza datos de ejemplo. No necesitas una cuenta ni una clave de API. El prototipo no accede a tu pantalla ni al micrófono y no envía correos.
 

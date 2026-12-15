@@ -11,7 +11,7 @@
 
 Где поменять тип диаграммы? Попросите помощника показать кнопку, а затем изменить график. Цель OpenSkydive — дать вам возможность управлять Mac голосом или с клавиатуры и менять задачу на ходу.
 
-**[Открыть демо](https://openskydive.run/ru/demo/)** · [Сравнение](https://openskydive.run/ru/openai-skydive/) · [Требования к продукту](../docs/PRD.md) · [Интерфейс для Mac](../docs/design.md) · [Архитектура](../docs/architecture.md)
+**[Открыть демо](https://openskydive.run/ru/demo/)** · [Сравнение](https://openskydive.run/ru/openai-skydive/) · [Исходный код](https://openskydive.run/ru/openai-skydive/#source) · [Требования к продукту](../docs/PRD.md) · [Интерфейс для Mac](../docs/design.md) · [Архитектура](../docs/architecture.md)
 
 В демо английский интерфейс и учебные данные. Аккаунт и ключ API не нужны. Страница не обращается к моделям ИИ, не видит ваш экран, не включает микрофон и не отправляет письма.
 

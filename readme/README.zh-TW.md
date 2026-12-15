@@ -11,7 +11,7 @@
 
 **先問「在哪裡改」，再說「幫我改」。** OpenSkydive 是一款為 macOS 設計的開源桌面 AI 助理。我們希望你能一邊看著手上的 App，一邊用語音或文字操作 Mac，做到一半也能改口。
 
-[官方網站](https://openskydive.run/zh-tw/) · **[線上體驗](https://openskydive.run/zh-tw/demo/)** · [互動研究](../docs/skydive.md) · [產品需求](../docs/PRD.md) · [功能比較](https://openskydive.run/zh-tw/openai-skydive/) · [介面設計](../docs/design.md) · [技術架構](../docs/architecture.md)
+[官方網站](https://openskydive.run/zh-tw/) · **[線上體驗](https://openskydive.run/zh-tw/demo/)** · [互動研究](../docs/skydive.md) · [產品需求](../docs/PRD.md) · [功能比較](https://openskydive.run/zh-tw/openai-skydive/) · [檢視原始碼](https://openskydive.run/zh-tw/openai-skydive/#source) · [介面設計](../docs/design.md) · [技術架構](../docs/architecture.md)
 
 網頁提供三個預設任務，不需要帳號、API 金鑰、麥克風或螢幕錄製權限。
 

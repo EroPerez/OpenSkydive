@@ -17,3 +17,11 @@ The build adds `?v=<hash>` to local CSS and JavaScript URLs using the first 12 h
 Use the repository root as the Coolify Dockerfile build context on Coolify-US-1. Nginx listens on port 8080. Use `http://127.0.0.1:8080/healthz` for the container health check. Route both HTTPS hosts through Cloudflare to the verified US-1 ingress. The canonical host is `openskydive.run`. The www host redirects to the same path and query on the apex domain.
 
 Keep GitHub Pages enabled on `main` at `/docs`. Leave the custom domain empty and keep `docs/CNAME` absent. Verify that https://ullrai.github.io/OpenSkydive/ and the localized footer links serve the original site without redirecting. Keep the old home pages’ canonical URLs on the main domain. Check HTTPS, www redirects, sitemap, 404 status and an old `/?task=theme#workspace` link after the switch.
+
+## Comparison and source guide
+
+The comparison page at each locale’s `openai-skydive/` URL includes the `#source` and `#build` sections linked from the site and READMEs. When updating a release, check the comparison date in `build.js`, the official OpenAI references and the provider and permission text in `content.js`. The platform and signing notice, source summary and release URL come from each Pages FAQ and intro.
+
+The silent `public/chart.mp4` records the 1120 × 640 browser demo at 10 fps. Choose bars with the legend below, then move the legend right before the second step completes. The native images show the actual SwiftUI Practice view rendered at 2× with the chart type highlighted, using English and Simplified Chinese. They show the offline sample with no real user data.
+
+Umami measures clicks to the star button, source files, browser demo and release pages. Event properties are limited to page type and language. GitHub confirms stars and downloads separately.

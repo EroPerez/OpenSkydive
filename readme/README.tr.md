@@ -11,7 +11,7 @@ Bu önizleme ad hoc imzalıdır ve Apple tarafından noter onayı almamıştır.
 
 Grafik türünü nereden değiştireceğinizi sorun. Asistan düğmeyi göstersin, ardından grafiği değiştirmesini isteyin. OpenSkydive ile Mac’inizi sesle veya yazıyla yönlendirip işlem sırasında fikrinizi değiştirebilmeniz amaçlanıyor.
 
-**[Demoyu dene](https://openskydive.run/tr/demo/)** · [Karşılaştırma](https://openskydive.run/tr/openai-skydive/) · [Ürün gereksinimleri](../docs/PRD.md) · [Mac arayüzü](../docs/design.md) · [Mimari](../docs/architecture.md)
+**[Demoyu dene](https://openskydive.run/tr/demo/)** · [Karşılaştırma](https://openskydive.run/tr/openai-skydive/) · [Kaynak kod](https://openskydive.run/tr/openai-skydive/#source) · [Ürün gereksinimleri](../docs/PRD.md) · [Mac arayüzü](../docs/design.md) · [Mimari](../docs/architecture.md)
 
 İngilizce demo örnek verilerle çalışır. Hesap veya API anahtarı gerekmez. Demo ekrana ve mikrofona erişmez, yapay zekâ modeli çağırmaz ve e-posta göndermez.
 

@@ -11,7 +11,7 @@ Esta prévia tem assinatura ad hoc e não foi autenticada pela Apple.
 
 Onde fica a opção de trocar o tipo de gráfico? Peça ao OpenSkydive para mostrar o botão e depois fazer a alteração. A proposta é controlar o Mac por voz ou texto e ajustar as instruções enquanto a tarefa está em andamento.
 
-**[Site do projeto](https://openskydive.run/pt-br/)** · [Testar no navegador](https://openskydive.run/pt-br/demo/) · [Requisitos do produto](../docs/PRD.md) · [Comparação](https://openskydive.run/pt-br/openai-skydive/) · [Design do app para Mac](../docs/design.md) · [Arquitetura](../docs/architecture.md)
+**[Site do projeto](https://openskydive.run/pt-br/)** · [Testar no navegador](https://openskydive.run/pt-br/demo/) · [Requisitos do produto](../docs/PRD.md) · [Comparação](https://openskydive.run/pt-br/openai-skydive/) · [Código-fonte](https://openskydive.run/pt-br/openai-skydive/#source) · [Design do app para Mac](../docs/design.md) · [Arquitetura](../docs/architecture.md)
 
 A interface está em inglês e usa dados de exemplo. Você não precisa de conta nem de chave de API. O protótipo não acessa sua tela ou seu microfone e não envia e-mails.
 

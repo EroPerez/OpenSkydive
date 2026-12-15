@@ -106,7 +106,9 @@
   text-shadow: 0 1px 5px #123680;
 }
 .requirements a { color: inherit; font-weight: 600 }
+.home .hero h1 { margin: 0 }
 .hero .wordmark {
+  display: block;
   font-size: min(8.65vw, 174px);
   letter-spacing: -.045em;
   line-height: 1.1;
@@ -114,8 +116,9 @@
   font-weight: 800;
   padding-right: .055em;
 }
-.positioning {
-  margin: clamp(20px, 1.6vw, 36px) auto clamp(28px, 2.3vw, 48px);
+.positioning, .hero .native-intro {
+  display: block;
+  margin: 0 auto;
   font-size: clamp(18px, 1.54vw, 32px);
   letter-spacing: -.022em;
   line-height: 1.5;
@@ -123,15 +126,15 @@
   max-width: 51%;
   text-wrap: balance;
 }
-.positioning h1, .positioning p { margin: 0; color: inherit; max-width: none; font: inherit; letter-spacing: inherit }
-.positioning h1 { font-weight: 560 }
+.hero .positioning { margin-top: clamp(20px, 1.6vw, 36px); font-weight: 560 }
+.hero .native-intro, .missing .positioning { margin-bottom: clamp(28px, 2.3vw, 48px) }
 .hero .buttons { justify-content: center }
 .hero .cta { background: white; color: #0c2996 }
 .hero .cta:hover { background: #eaf1ff }
 .hero .cta + .cta { background: #10389c42; color: white; border-color: #ffffff86 }
 .hero .cta + .cta:hover { background: #10389c75 }
 @media (max-width: 1000px) {
-  .positioning { max-width: 60% }
+  .positioning, .hero .native-intro { max-width: 60% }
   .sky { background-size: 114% 100%; background-position: 32% center; min-height: 0 }
   .hero { padding: 90px 0 165px }
   .hero .wordmark { font-size: 10vw }
@@ -139,10 +142,12 @@
 @media (max-width: 740px) {
   .hero { padding: 58px 0 clamp(250px, 59vw, 340px) }
   .hero .wordmark { font-size: 13.3vw }
-  .positioning { max-width: min(88%, 430px); font-size: 17px; letter-spacing: -.015em; margin: 18px auto 26px }
+  .positioning, .hero .native-intro { max-width: min(88%, 430px); font-size: 17px; letter-spacing: -.015em }
+  .hero .positioning { margin-top: 18px }
+  .hero .native-intro, .missing .positioning { margin-bottom: 26px }
   .hero .buttons { gap: 10px; width: 92%; margin: auto }
   .sky { background: #051ba2 url(sky-portrait.webp) center bottom / 100% 100% no-repeat }
-  .positioning:lang(zh) { font-size: clamp(14px, 4.1vw, 18px) }
+  .positioning:lang(zh), .native-intro:lang(zh) { font-size: clamp(14px, 4.1vw, 18px) }
 }
 @media (max-width: 370px) {
   .hero .cta { padding: 0 12px; font-size: 13px }
