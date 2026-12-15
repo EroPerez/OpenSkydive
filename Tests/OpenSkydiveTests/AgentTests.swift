@@ -56,9 +56,9 @@ private final class Fixture: Desktop {
             }, verified: { self.verifies })
     }
 
-    func session(_ replies: [Proposal]) -> Session {
+    func session(_ replies: [Proposal], defaults: UserDefaults = .standard) -> Session {
         plans = replies
-        let session = Session(desktop: self)
+        let session = Session(desktop: self, defaults: defaults)
         session.configured = true
         session.pace = .fast
         return session
@@ -241,5 +241,72 @@ struct AgentTests {
         session.stop()
         session.approve()
         #expect(session.draft == nil && desktop.applied.isEmpty)
+    }
+
+    @Test func guideOnlyBlocksEarlyNavigationAndModelActions() async throws {
+        let name = UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let desktop = Fixture()
+        desktop.controlAccess = false
+        let open = Proposal(destination: .calculator, kind: .open, reply: "Open", mark: nil, text: nil, draft: nil)
+        let insert = Proposal(kind: .insert, reply: "Insert", mark: nil, text: "sample", draft: nil)
+        let mail = Draft(recipient: "", subject: "Sample", body: "Review")
+        let draft = Proposal(kind: .draft, reply: "Draft", mark: nil, text: nil, draft: mail)
+        let session = desktop.session([open, insert, draft, action], defaults: defaults)
+        session.setGuideOnly(true)
+        #expect(Session(defaults: defaults).guideOnly)
+        session.voice.onSpeech("Open Calculator", false)
+        try await Task.sleep(for: .milliseconds(730))
+        session.voice.onSpeech("Open Calculator", true)
+        try await until { session.phase == .result }
+        for request in ["Insert sample", "Draft an email", "Change this chart"] {
+            session.submit(request)
+            try await until { session.phase == .result }
+            #expect(session.proposal == nil && session.action == nil && session.draft == nil)
+        }
+        #expect(desktop.requests.count == 4)
+        #expect(desktop.contexts.allSatisfy { $0.contains("Guidance only") })
+        #expect(session.marker == action.mark)
+        #expect(desktop.applied.isEmpty && desktop.opened.isEmpty)
+    }
+
+    @Test func exclusionsBlockSourceAndDestinationBeforeCapture() async throws {
+        let name = UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let desktop = Fixture()
+        let session = desktop.session([done], defaults: defaults)
+        session.exclude("FiXtUrE", enabled: true)
+        #expect(Session(defaults: defaults).excludedApps == ["fixture"])
+        session.submit("Where is this?")
+        #expect(session.phase == .result && desktop.observations == 0)
+        session.exclude("fixture", enabled: false)
+        session.exclude("com.apple.Calculator", enabled: true)
+        session.voice.onSpeech("Open Calculator", false)
+        try await Task.sleep(for: .milliseconds(730))
+        session.voice.onSpeech("Open Calculator", true)
+        try await until { session.phase == .result }
+        #expect(desktop.opened.isEmpty && desktop.requests.isEmpty && desktop.observations == 0)
+        session.submit("Where is this?")
+        try await until { session.phase == .result }
+        #expect(desktop.requests.count == 1)
+    }
+
+    @Test(arguments: [true, false])
+    func changingPrivacyCancelsPendingPlan(guideOnly: Bool) async throws {
+        let name = UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let desktop = Fixture()
+        desktop.delayed = true
+        let session = desktop.session([action], defaults: defaults)
+        session.submit("Change this chart")
+        try await until { desktop.gate != nil }
+        if guideOnly { session.setGuideOnly(true) } else { session.exclude("fixture", enabled: true) }
+        desktop.gate?.resume()
+        try await Task.sleep(for: .milliseconds(520))
+        #expect(session.phase == .ready && session.marker == nil)
+        #expect(desktop.applied.isEmpty && session.request.isEmpty)
     }
 }

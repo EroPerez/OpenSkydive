@@ -8,9 +8,11 @@ The HTTPS site at `openskydive.run` uses Umami at `track.ullrai.com` for pagevie
 
 ## Mac preview 0.1
 
-The [native client](mac.md) uses only OpenRouter for hosted inference. Each decision sends one JPEG of the foreground window, which can include covered areas, the application identifier, supported control names and positions, instructions, recent task context, step receipts and any draft being revised. There may be multiple decisions per request. A planned app switch changes the window being shared. Audio stays in on-device recognition. A transcript is submitted after a pause. The connection test uses the app icon. Offline chart practice makes no model calls.
+The [native client](mac.md) uses only OpenRouter for hosted inference. Each decision sends one JPEG of the foreground window, which can include covered areas, the application identifier, supported control names and positions, instructions, recent task context, step receipts and any draft being revised. There may be multiple decisions per request. A planned app switch changes the window being shared. Audio stays in on-device recognition. Continuous listening submits after a pause. Hold-to-talk only submits after release and final local transcription. The connection test uses the app icon. Offline chart practice makes no model calls.
 
 Read [OpenRouter data collection](https://openrouter.ai/docs/guides/privacy/data-collection) and [provider policies](https://openrouter.ai/docs/guides/privacy/provider-logging) before use. Routing, pricing and retention depend on your account and model. Close sensitive content first. The protected-app list and secure field checks cannot detect every secret.
+
+Guide only uses the same hosted vision route and prevents actions. Excluded apps are matched locally by bundle identifier before capture or direct navigation. Exclusions cannot hide content mirrored in other windows or prevent a user from mentioning sensitive information. They do not change the system mail service used for a manually approved draft. Changing the mode or exclusions cancels pending work and clears session context. Already dispatched requests cannot be recalled.
 
 The app stores its key in a bundle-specific Keychain service and explicit preferences in UserDefaults. Custom instructions persist and are included in model requests. Stop clears task context. Hide disconnects voice and stops capture. Lock or quit clears the session. No recording archive or app analytics are included. Draft handoff uses the system mail service and can trigger mail sync. Sending is manual.
 

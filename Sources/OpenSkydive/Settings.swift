@@ -1,5 +1,8 @@
+import AVFoundation
 import AppKit
+import Speech
 import SwiftUI
+import UniformTypeIdentifiers
 
 enum Access: String, CaseIterable {
     case screen = "ScreenCapture"
@@ -20,6 +23,42 @@ enum Access: String, CaseIterable {
         if self == .screen, !CGPreflightScreenCaptureAccess() { _ = CGRequestScreenCaptureAccess() }
         NSWorkspace.shared.open(
             URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_\(rawValue)")!)
+    }
+
+    var granted: Bool {
+        switch self {
+        case .screen: CGPreflightScreenCaptureAccess()
+        case .control: AXIsProcessTrusted()
+        case .mic: AVAudioApplication.shared.recordPermission == .granted
+        case .speech: SFSpeechRecognizer.authorizationStatus() == .authorized
+        }
+    }
+
+    var needsRequest: Bool {
+        switch self {
+        case .mic: AVAudioApplication.shared.recordPermission == .undetermined
+        case .speech: SFSpeechRecognizer.authorizationStatus() == .notDetermined
+        default: false
+        }
+    }
+
+    @MainActor func request() async {
+        switch self {
+        case .mic: _ = await AVAudioApplication.requestRecordPermission()
+        case .speech:
+            await withCheckedContinuation { continuation in
+                SFSpeechRecognizer.requestAuthorization { @Sendable _ in continuation.resume() }
+            }
+        default: open()
+        }
+    }
+}
+
+struct GuideToggle: View {
+    let session: Session
+
+    var body: some View {
+        Toggle(t("Guide only", "只引导，不操作"), isOn: Binding(get: { session.guideOnly }, set: session.setGuideOnly))
     }
 }
 
@@ -43,6 +82,7 @@ struct Settings: View {
     @State private var custom = ""
     @State private var feedback = ""
     @State private var testing: Task<Void, Never>?
+    @State private var granted = Set(Access.allCases.filter(\.granted))
     private var selected: String { model.isEmpty ? custom.trimmingCharacters(in: .whitespacesAndNewlines) : model }
     private var trimmed: String { key.trimmingCharacters(in: .whitespacesAndNewlines) }
 
@@ -59,6 +99,14 @@ struct Settings: View {
                 Button(t("Try offline", "离线体验"), action: session.openSample)
             }.padding(.horizontal, 24).padding(.vertical, 14)
             Form {
+                Section {
+                    GuideToggle(session: session)
+                } footer: {
+                    Text(
+                        t(
+                            "Point out the next step without opening apps, clicking or typing. Uses OpenRouter.",
+                            "只标出下一步，不打开应用、不点击、不输入。仍会调用 OpenRouter。"))
+                }
                 Section {
                     SecureField(
                         t("API key", "API 密钥"), text: $key,
@@ -132,6 +180,8 @@ struct Settings: View {
                         Text(t("Shortcut in use. Choose another or use the menu bar.", "快捷键已被占用，请换一个或使用菜单栏。"))
                             .foregroundStyle(.orange)
                     }
+                    Toggle(t("Hold shortcut to talk, release to submit", "按住快捷键说话，松开提交"), isOn: $session.holdToTalk)
+                        .disabled(session.conflict)
                     Picker(t("On-device speech", "本机语音识别"), selection: $session.locale) {
                         Text("English (US)").tag("en-US")
                         Text("普通话").tag("zh-CN")
@@ -139,18 +189,57 @@ struct Settings: View {
                     Picker(t("Action speed", "操作速度"), selection: $session.pace) {
                         ForEach(Pace.allCases, id: \.self) { Text($0.title).tag($0) }
                     }
-                    HStack {
-                        ForEach(Access.allCases, id: \.self) { access in
-                            Button(access.title) { access.open() }
-                        }
-                    }.buttonStyle(.link)
                 } header: {
-                    Text(t("Controls & permissions", "操作与权限"))
+                    Text(t("Controls", "操作"))
+                }
+                Section {
+                    ForEach(Access.allCases, id: \.self) { access in
+                        LabeledContent(access.title) {
+                            if granted.contains(access) {
+                                Label(t("Allowed", "已允许"), systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+                            } else if access.needsRequest {
+                                Button(t("Request access", "请求授权")) {
+                                    Task {
+                                        await access.request()
+                                        granted = Set(Access.allCases.filter(\.granted))
+                                    }
+                                }
+                            } else {
+                                Button(t("Not enabled · Open Settings", "未启用 · 前往系统设置")) { access.open() }
+                                    .buttonStyle(.link)
+                            }
+                        }
+                    }
+                } header: {
+                    Text(t("Permissions", "权限"))
                 } footer: {
                     Text(
                         t(
                             "Use Screen Recording for guidance and Accessibility for actions. ⌘D in the input switches voice on or off. When listening, speech is submitted after a pause. No audio is uploaded.",
                             "屏幕引导需要录屏权限，操作需要辅助功能权限。输入时按 ⌘D 开关语音。聆听时停顿后会自动提交文字，音频不上传。"))
+                }
+                Section {
+                    ForEach(session.excludedApps.sorted(), id: \.self) { id in
+                        HStack {
+                            if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: id) {
+                                Image(nsImage: NSWorkspace.shared.icon(forFile: url.path)).resizable().frame(
+                                    width: 22, height: 22)
+                                Text(FileManager.default.displayName(atPath: url.path)).help(id)
+                            } else {
+                                Text(id)
+                            }
+                            Spacer()
+                            Button(t("Remove", "移除")) { session.exclude(id, enabled: false) }
+                        }
+                    }
+                    Button(t("Choose an app…", "选择应用…"), action: chooseExcludedApp)
+                } header: {
+                    Text(t("Excluded apps", "排除的应用"))
+                } footer: {
+                    Text(
+                        t(
+                            "These apps are never captured. Changes take effect immediately. Built-in protections stay on.",
+                            "不截取这些应用的窗口。更改立即生效，内置的敏感应用保护始终开启。"))
                 }
             }.formStyle(.grouped)
             Divider()
@@ -168,6 +257,9 @@ struct Settings: View {
             custom = model.isEmpty ? session.model : ""
         }
         .onChange(of: selected) { cancelTest() }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            granted = Set(Access.allCases.filter(\.granted))
+        }
         .onChange(of: key) { cancelTest() }
         .onDisappear {
             cancelTest()
@@ -178,6 +270,18 @@ struct Settings: View {
     private var canUse: Bool {
         OpenRouter.validModel(selected) && (!trimmed.isEmpty || session.configured)
             && !trimmed.contains(where: \.isWhitespace)
+    }
+
+    private func chooseExcludedApp() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.applicationBundle]
+        panel.directoryURL = URL(fileURLWithPath: "/Applications")
+        panel.allowsMultipleSelection = true
+        guard panel.runModal() == .OK else { return }
+        for url in panel.urls {
+            guard let id = Bundle(url: url)?.bundleIdentifier, !SensitiveApps.contains(bundleID: id) else { continue }
+            session.exclude(id, enabled: true)
+        }
     }
 
     private func cancelTest() {

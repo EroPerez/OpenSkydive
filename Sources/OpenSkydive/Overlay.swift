@@ -160,9 +160,12 @@ private struct Control: View {
         if session.phase == .paused { return t("Paused", "已暂停") }
         if session.phase == .working { return t("Working", "处理中") }
         if session.voice.connecting { return t("Connecting…", "连接中…") }
+        if session.voice.finishing { return t("Transcribing…", "正在转写…") }
+        if session.voice.held { return t("Release to submit", "松开提交") }
         if session.voice.listening { return t("Listening", "聆听中") }
         if session.phase == .review { return t("Review", "请核对") }
-        return session.sample ? t("Practice", "离线练习") : t("Ask", "提问")
+        if session.sample { return t("Practice", "离线练习") }
+        return session.guideOnly ? t("Guide only", "只引导") : t("Ask", "提问")
     }
 
     private func button(_ symbol: String, _ title: String, _ action: @escaping () -> Void) -> some View {
@@ -226,7 +229,10 @@ private struct Control: View {
                         button("stop.circle.fill", t("Stop task", "停止任务"), session.stop)
                     }
                     Menu {
-                        if !session.sample { Text(session.usage) }
+                        if !session.sample {
+                            Text(session.usage)
+                            GuideToggle(session: session)
+                        }
                         Button(t("Settings…", "设置…"), action: session.showSettings)
                         Button(t("Clear session", "清除会话")) {
                             session.stop()
@@ -250,10 +256,15 @@ private struct Control: View {
                     .onHover { hovering = $0 }
             }
             if session.phase != .ready || !session.message.isEmpty || session.voice.active
+                || (session.guideOnly && !session.sample && !session.compact)
                 || !session.voiceNotice.isEmpty
             {
                 surface(19) {
                     VStack(alignment: .leading, spacing: 9) {
+                        if session.guideOnly && !session.sample {
+                            Label(t("Guide only · You make the changes", "只引导 · 由你来操作"), systemImage: "eye")
+                                .font(.callout.weight(.medium)).foregroundStyle(.blue)
+                        }
                         if session.phase == .working || session.voice.active {
                             HStack {
                                 if session.phase == .working { ProgressView().controlSize(.small) }

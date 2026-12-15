@@ -33,21 +33,56 @@ final class HotKey {
     private var hotKey: EventHotKeyRef?
     private var handler: EventHandlerRef?
     var toggle: () -> Void = {}
+    var beginHold: () -> Void = {}
+    var endHold: () -> Void = {}
+    var holdEnabled = false
+    private var pending: Task<Void, Never>?
+    private var held = false
+
+    func press() {
+        guard pending == nil else { return }
+        guard holdEnabled else { return toggle() }
+        pending = Task {
+            try? await Task.sleep(for: .milliseconds(350))
+            guard !Task.isCancelled else { return }
+            held = true
+            beginHold()
+        }
+    }
+
+    func release() {
+        guard pending != nil else { return }
+        let wasHeld = held
+        cancel()
+        if wasHeld { endHold() } else { toggle() }
+    }
+
+    func cancel() {
+        pending?.cancel()
+        pending = nil
+        held = false
+    }
 
     func register(_ shortcut: Shortcut) -> Bool {
+        cancel()
         if let hotKey { UnregisterEventHotKey(hotKey) }
         hotKey = nil
         guard !shortcut.reserved else { return false }
         if handler == nil {
-            var type = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
+            var types = [kEventHotKeyPressed, kEventHotKeyReleased].map {
+                EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32($0))
+            }
             let status = InstallEventHandler(
                 GetApplicationEventTarget(),
-                { _, _, context in
-                    guard let context else { return OSStatus(eventNotHandledErr) }
+                { _, event, context in
+                    guard let context, let event else { return OSStatus(eventNotHandledErr) }
                     let hotKey = Unmanaged<HotKey>.fromOpaque(context).takeUnretainedValue()
-                    MainActor.assumeIsolated { hotKey.toggle() }
+                    let pressed = GetEventKind(event) == UInt32(kEventHotKeyPressed)
+                    MainActor.assumeIsolated {
+                        if pressed { hotKey.press() } else { hotKey.release() }
+                    }
                     return noErr
-                }, 1, &type, Unmanaged.passUnretained(self).toOpaque(), &handler)
+                }, types.count, &types, Unmanaged.passUnretained(self).toOpaque(), &handler)
             guard status == noErr else { return false }
         }
         return RegisterEventHotKey(

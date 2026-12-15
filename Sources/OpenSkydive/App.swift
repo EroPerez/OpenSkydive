@@ -20,6 +20,12 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         menus()
         session.hotKey.toggle = { [weak self] in self?.toggle() }
+        session.hotKey.beginHold = { [weak self] in
+            guard let self, self.window == nil || self.session.sample else { return }
+            if !self.overlay.visible { self.show() }
+            if self.overlay.visible { self.session.beginHold() }
+        }
+        session.hotKey.endHold = { [weak self] in self?.session.voice.release() }
         session.showSettings = { [weak self] in self?.settings() }
         session.openSample = { [weak self] in self?.practice() }
         session.hide = { [weak self] in self?.hide() }
@@ -133,6 +139,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     private func hide() {
+        session.hotKey.cancel()
         session.disconnect()
         session.pause()
         if session.phase == .result || session.phase == .access { session.stop() }

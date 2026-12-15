@@ -4,7 +4,9 @@
 
 ## Version 0.1 runtime
 
-[App](../Sources/OpenSkydive/App.swift) owns the menu, events and windows. [Session](../Sources/OpenSkydive/Session.swift) serializes task state on the main actor. Each correction cancels the worker and advances a revision. The coordinator checks cancellation after asynchronous work and validates the window and permissions before dispatch. Explicitly named app changes are resolved locally. Navigation from partial speech is limited to opening a supported app.
+[App](../Sources/OpenSkydive/App.swift) owns the menu, events and windows. [Session](../Sources/OpenSkydive/Session.swift) serializes task state on the main actor. Each correction cancels the worker and advances a revision. The coordinator checks cancellation after asynchronous work and validates the window and permissions before dispatch. Explicitly named app changes are resolved locally. Only continuous speech can initiate early navigation. Guide only blocks navigation and restricts the coordinator to explanations and marks even if the model proposes an action. App exclusions are checked against the source window and requested destination. Changing either preference invalidates the task revision.
+
+[Freefall](https://github.com/walidboulanouar/freefall) informed the interaction design for real-window guidance, hold-to-talk, exclusions and permission checks. OpenSkydive implements these in its own Swift session and uses its existing front-window capture and OpenRouter route.
 
 [MacDesktop](../Sources/OpenSkydive/Desktop.swift) binds the coordinator to ScreenCaptureKit, Accessibility and OpenRouter. The local stream retains the latest complete frame. A decision uses one JPEG and the supported controls observed in the window. [OpenRouter](../Sources/OpenSkydive/OpenRouter.swift) accepts a closed JSON vocabulary. A proposed press must also match an actual allowed accessibility element. Text insertion requires review. The executor checks the AX result. For controls without readable state, a changed frame and positive visual verification are required before proceeding. A failed or unclear dispatch stops the loop.
 

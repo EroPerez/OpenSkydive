@@ -34,6 +34,9 @@ Run `swift test` and [package the Mac app](mac.md). Tests use a synthetic deskto
 3. With an authorized key, test the app icon first. In a clean account grant screen access and check that a question points without changing state. Grant Accessibility for a follow-up. Move the window before dispatch. Try a real scroll, an insertion in an empty test document and an email preview using example.com. Do not send.
 4. Set a one-request checkpoint and start a multi-step action. Check that the next observation waits for Resume. Interrupt with text and speech separately. Lock, hide and quit while the assistant is working and check macOS capture indicators.
 
+5. Enable Guide only. Try an explicit app switch, a press and a draft. Verify that no app opens and no approval appears. Turn it off while waiting for a response. Verify that the old request cannot act. Exclude a test app, restart and check that a request in that app does not increment the request count.
+6. Return from System Settings and check the permission indicators. Enable hold-to-talk. Tap once, then hold through a two-second speech pause. Check for exactly one submission after release. Repeat with Stop, a target switch, release during permission setup and a sleep event. Verify that none of these submit and that microphone capture stops.
+
 ## Native release gates
 
 These tests are planned for the Mac runtime. A rendered study does not pass a runtime gate.

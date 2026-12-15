@@ -45,6 +45,9 @@ final class Session {
     var legend = Legend.top
     var instructions = ""
     var keepFocus = false
+    private(set) var guideOnly = false
+    private(set) var excludedApps: Set<String> = []
+    private let defaults: UserDefaults
     var tint = "orange"
     var cost = 0.0
     var reportedCosts = 0
@@ -79,22 +82,32 @@ final class Session {
     var releaseFocus: () -> Void = {}
     var openSample: () -> Void = {}
     var hotKey = HotKey()
+    var holdToTalk = false {
+        didSet {
+            hotKey.holdEnabled = holdToTalk
+            defaults.set(holdToTalk, forKey: "holdToTalk")
+        }
+    }
     var keychain = KeychainStore()
 
-    init(desktop: Desktop = MacDesktop()) {
+    init(desktop: Desktop = MacDesktop(), defaults: UserDefaults = .standard) {
         self.desktop = desktop
+        self.defaults = defaults
+        guideOnly = defaults.bool(forKey: "guideOnly")
+        excludedApps = Set(defaults.stringArray(forKey: "excludedApps") ?? [])
         voice.onSpeech = { [weak self] text, final in self?.speech(text, final: final) }
         voice.onFailure = { [weak self] notice in
             self?.partialWork?.cancel()
             self?.hearing = false
             self?.ignoreSpeech = false
+            self?.speechTarget = nil
             self?.voiceNotice = notice
             self?.refresh()
         }
     }
 
     func load() {
-        let defaults = UserDefaults.standard
+        holdToTalk = defaults.bool(forKey: "holdToTalk")
         shortcut = Shortcut(rawValue: defaults.string(forKey: "shortcut") ?? "") ?? .controlSpace
         if let saved = defaults.string(forKey: "model") {
             model = saved
@@ -112,8 +125,35 @@ final class Session {
     func register(_ value: Shortcut) {
         shortcut = value
         conflict = !hotKey.register(value)
-        UserDefaults.standard.set(value.rawValue, forKey: "shortcut")
+        defaults.set(value.rawValue, forKey: "shortcut")
     }
+
+    func setGuideOnly(_ enabled: Bool) {
+        guard enabled != guideOnly else { return }
+        stop()
+        guideOnly = enabled
+        defaults.set(enabled, forKey: "guideOnly")
+    }
+
+    func exclude(_ bundle: String, enabled: Bool) {
+        let id = bundle.lowercased()
+        guard !id.isEmpty, excludedApps.contains(id) != enabled else { return }
+        stop()
+        if enabled { excludedApps.insert(id) } else { excludedApps.remove(id) }
+        defaults.set(excludedApps.sorted(), forKey: "excludedApps")
+    }
+
+    private func excluded(_ window: WindowTarget?) -> Bool {
+        guard let window else { return false }
+        return excludedApps.contains(window.bundle.lowercased()) || SensitiveApps.contains(bundleID: window.bundle)
+    }
+
+    private func canOpen(_ destination: Destination) -> Bool {
+        !guideOnly && !destination.bundles.contains { excludedApps.contains($0.lowercased()) }
+    }
+
+    private static let excludedNotice = t(
+        "This app is excluded. Switch apps or check Settings.", "此应用已被排除，请切换应用或检查设置。")
 
     func toggleVoice() {
         voiceNotice = ""
@@ -126,6 +166,14 @@ final class Session {
         refresh()
     }
 
+    func beginHold() {
+        guard !voice.active, phase != .checkpoint, sample || configured else { return }
+        voiceNotice = ""
+        voice.start(locale: locale, hold: true)
+        beginSpeech()
+        refresh()
+    }
+
     func disconnect() {
         partialWork?.cancel()
         voice.stop()
@@ -135,22 +183,23 @@ final class Session {
         voiceNotice = ""
     }
 
-    private func speech(_ text: String, final: Bool) {
-        if !hearing {
-            hearing = true
-            speechTarget = sample ? nil : desktop.front()
-            if !ignoreSpeech && phase != .paused && phase != .checkpoint {
-                if dispatched {
-                    steps.append(Self.uncertain)
-                    dispatched = false
-                }
-                rememberDraft()
-                invalidate()
-            }
+    private func beginSpeech() {
+        hearing = true
+        speechTarget = sample ? nil : desktop.front()
+        guard !ignoreSpeech, phase != .paused, phase != .checkpoint else { return }
+        if dispatched {
+            steps.append(Self.uncertain)
+            dispatched = false
         }
+        rememberDraft()
+        invalidate()
+    }
+
+    private func speech(_ text: String, final: Bool) {
+        if !hearing { beginSpeech() }
         partialWork?.cancel()
-        if !final, !sample, !ignoreSpeech, desktop.screenAccess,
-            let destination = Destination.explicitOpen(text), !switched.contains(destination)
+        if !final, !sample, !ignoreSpeech, !voice.held, desktop.screenAccess, !excluded(speechTarget),
+            let destination = Destination.explicitOpen(text), canOpen(destination), !switched.contains(destination)
         {
             partialWork = Task { [revision] in
                 try? await Task.sleep(for: .milliseconds(650))
@@ -200,6 +249,7 @@ final class Session {
     }
 
     func stop() {
+        if voice.held { disconnect() }
         ignoreSpeech = hearing
         invalidate()
         request = ""
@@ -216,6 +266,7 @@ final class Session {
     }
 
     func reset() {
+        hotKey.cancel()
         disconnect()
         stop()
         entry = ""
@@ -297,7 +348,10 @@ final class Session {
         if ["clear", "clear pointer", "clear drawing", "stop", "cancel", "清除", "清除标注", "停止", "取消"].contains(command) {
             return stop()
         }
-        if !spoken { ignoreSpeech = hearing }
+        if !spoken {
+            if voice.held { disconnect() }
+            ignoreSpeech = hearing
+        }
         if let mark = marker, let target, phase == .result,
             ["color", "colour", "颜色", "标注", "标记"].contains(where: command.contains)
         {
@@ -330,6 +384,10 @@ final class Session {
             return refresh()
         }
         let current = desktop.front()
+        if excluded(current) {
+            stop()
+            return finish(Self.excludedNotice)
+        }
         previousRequest = current == target ? prior : ""
         if current != target {
             context = ""
@@ -351,7 +409,7 @@ final class Session {
             defer { if revision == self.revision { desktop.stop() } }
             do {
                 try Task.checkCancellation()
-                if let destination = Destination.explicitOpen(request), !switched.contains(destination),
+                if !guideOnly, let destination = Destination.explicitOpen(request), !switched.contains(destination),
                     destination == .appearance || !destination.bundles.contains(target?.bundle ?? "")
                 {
                     try await navigate(destination)
@@ -365,6 +423,7 @@ final class Session {
     }
 
     private func navigate(_ destination: Destination) async throws {
+        guard canOpen(destination) else { throw Problem(Self.excludedNotice) }
         let followUp = destination == .appearance && destination.named(in: previousRequest)
         guard Intent(request) == .perform, destination.named(in: request) || followUp,
             switched.insert(destination).inserted
@@ -380,10 +439,11 @@ final class Session {
     }
 
     private func run() async throws {
-        let intent = Intent(request)
+        let intent: Intent = guideOnly ? .guidance : Intent(request)
         var awaitingVisualCheck: String?
         while let window = target {
             try Task.checkCancellation()
+            guard !excluded(window) else { throw Problem(Self.excludedNotice) }
             if awaitingVisualCheck != nil && (calls >= checkpoint || steps.count >= 12) {
                 throw Problem(Self.uncertain)
             }
@@ -408,7 +468,7 @@ final class Session {
                 \(context.suffix(12000))
                 \(awaitingVisualCheck.map { "Last attempted control: \($0). You MUST verify its expected effect is now visible. Include verified:true only with positive evidence. Otherwise return an answer with verified:false. Never retry." } ?? "")
                 Steps taken for this request: \(steps.joined(separator: "; ")).
-                \(intent == .guidance ? "Guidance only. Do not propose any action." : "")
+                \(intent == .guidance ? "Guidance only. Return guide or answer. Point to the next visible control and explain what the user can do manually. Never claim to have acted." : "")
                 """
             let result = try await desktop.query(
                 model: model, request: request, frame: image, context: evidence, target: window)
@@ -430,6 +490,9 @@ final class Session {
             draw(plan.mark?.point(in: window.frame))
             message = plan.reply
             if intent == .guidance || plan.kind == .answer || plan.kind == .guide {
+                if intent == .guidance && plan.kind != .answer && plan.kind != .guide {
+                    return finish(t("No action taken. ", "未执行操作。") + plan.reply)
+                }
                 context = "Previous reply: " + plan.reply
                 return finish(plan.reply)
             }
@@ -479,7 +542,7 @@ final class Session {
         try await Task.sleep(for: .milliseconds(pace.rawValue / 3))
         try Task.checkCancellation()
         try desktop.check(window)
-        guard desktop.controlAccess, !hearing else { throw Problem.changed }
+        guard !guideOnly, desktop.controlAccess, !hearing else { throw Problem.changed }
         guard try step.apply() else { throw Problem(Self.uncertain) }
         dispatched = true
         draw(nil)
@@ -499,7 +562,7 @@ final class Session {
     }
 
     func approve() {
-        guard phase == .review, let target, !hearing else { return }
+        guard !guideOnly, phase == .review, let target, !hearing else { return }
         let action = action
         let mail = draft
         invalidate()

@@ -27,7 +27,11 @@ final class Voice {
     private(set) var connecting = false
     private(set) var listening = false
     private(set) var partial = ""
-    var active: Bool { listening || connecting }
+    private(set) var held = false
+    private(set) var finishing = false
+    var active: Bool { listening || connecting || finishing }
+    private var holdTimeout: Task<Void, Never>?
+    private var completed = ""
     private var recognizer: SFSpeechRecognizer?
     private var engine: AVAudioEngine?
     private let sink = AudioSink()
@@ -37,11 +41,13 @@ final class Voice {
     var onSpeech: (String, Bool) -> Void = { _, _ in }
     var onFailure: (String) -> Void = { _ in }
 
-    func start(locale: String) {
+    func start(locale: String, hold: Bool = false) {
         guard !active else { return }
         generation += 1
+        held = hold
         connecting = true
         Task { [generation] in
+            guard generation == self.generation else { return }
             let mic = await AVAudioApplication.requestRecordPermission()
             guard generation == self.generation else { return }
             guard mic else { return fail(t("Allow Microphone access in Settings.", "请在系统设置中允许使用麦克风。")) }
@@ -79,13 +85,33 @@ final class Voice {
         connecting = false
         listening = true
         recognize(recognizer)
+        if held {
+            holdTimeout = Task {
+                try? await Task.sleep(for: .seconds(60))
+                guard !Task.isCancelled else { return }
+                fail(t("Recording limit reached. Try a shorter request.", "录音超时，请用更短的指令重试。"))
+            }
+        }
+    }
+
+    func release() {
+        guard held, !finishing else { return }
+        guard listening else { return fail(t("Hold again when ready.", "准备好后请再次按住说话。")) }
+        finishing = true
+        stopInput()
+        holdTimeout?.cancel()
+        holdTimeout = Task {
+            try? await Task.sleep(for: .seconds(3))
+            guard !Task.isCancelled else { return }
+            fail(t("Couldn’t finish transcription. Try again.", "未能完成转写，请重试。"))
+        }
     }
 
     private func recognize(_ recognizer: SFSpeechRecognizer) {
         generation += 1
         silence?.cancel()
         task?.cancel()
-        partial = ""
+        partial = completed
         let request = SFSpeechAudioBufferRecognitionRequest()
         request.requiresOnDeviceRecognition = true
         request.shouldReportPartialResults = true
@@ -96,11 +122,13 @@ final class Voice {
             let failed = error != nil
             Task { @MainActor in
                 guard let self, self.generation == generation else { return }
-                if failed { return self.fail(t("Voice paused. Reconnect or type.", "语音已断开，可重新连接或打字。")) }
                 if final { return self.finish(value) }
-                guard !value.isEmpty, value != self.partial else { return }
-                self.partial = value
-                self.onSpeech(value, false)
+                if failed { return self.fail(t("Voice paused. Reconnect or type.", "语音已断开，可重新连接或打字。")) }
+                let transcript = self.completed + value
+                guard !value.isEmpty, transcript != self.partial else { return }
+                self.partial = transcript
+                self.onSpeech(transcript, false)
+                guard !self.held else { return }
                 self.silence?.cancel()
                 self.silence = Task {
                     try? await Task.sleep(for: .milliseconds(1250))
@@ -113,6 +141,19 @@ final class Voice {
 
     private func finish(_ value: String) {
         guard let recognizer else { return }
+        if held {
+            let text = (completed + value).trimmingCharacters(in: .whitespacesAndNewlines)
+            if finishing {
+                guard !text.isEmpty else { return fail(t("No speech detected.", "没有听清，请重试。")) }
+                stop()
+                onSpeech(text, true)
+            } else {
+                // A recognizer can close a segment before the user releases the shortcut.
+                completed = text.isEmpty ? "" : text + " "
+                recognize(recognizer)
+            }
+            return
+        }
         recognize(recognizer)
         if !value.isEmpty { onSpeech(value, true) }
     }
@@ -122,19 +163,28 @@ final class Voice {
         onFailure(reason)
     }
 
-    func stop() {
-        generation += 1
-        silence?.cancel()
-        silence = nil
+    private func stopInput() {
         sink.switchTo(nil)
         engine?.stop()
         engine?.inputNode.removeTap(onBus: 0)
         engine = nil
+        listening = false
+    }
+
+    func stop() {
+        generation += 1
+        silence?.cancel()
+        silence = nil
+        holdTimeout?.cancel()
+        holdTimeout = nil
+        held = false
+        finishing = false
+        completed = ""
+        stopInput()
         recognizer = nil
         task?.cancel()
         task = nil
         partial = ""
         connecting = false
-        listening = false
     }
 }

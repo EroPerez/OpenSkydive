@@ -21,6 +21,13 @@ This builds a local, ad hoc signed app. There is no notarized installer or autom
 3. Return to the work app. Close sensitive content. Click the wing to type and press Return. Allow Screen Recording for visual help. To enable actions allow Accessibility in System Settings → Privacy & Security. Add the packaged app if missing, then reopen it if prompted. Voice needs Microphone, Speech Recognition and an installed on-device dictation language. English (US) and Mandarin are selectable. Typing works without voice.
 4. Try “Where do I switch to Dark in Appearance?” with the Appearance pane open. Ask “Turn it on for me” to request a change. For a multi-step task try “Open Calculator and calculate 12 + 3.” For text, put a caret in an empty TextEdit document, request an insertion and check the preview. In Notes, show the source lines, request a draft, revise it, enter one address, then open the compose window. Check the account, recipient and content there. Only you can send.
 
+## Try it on a real window
+
+- Enable **Guide only** in Settings or the wing’s menu. Ask “Turn on dark mode” in Appearance. The assistant can explain and point but cannot open apps, click, scroll, insert text or hand off a draft. The current window still goes to OpenRouter and requests can cost credits. Changing modes cancels pending work. Turn the switch off and give a new instruction to act.
+- In **Excluded apps**, choose one or more applications. The exclusion applies immediately and survives restart. It prevents capturing those windows and opening those apps through navigation. Removing an entry leaves the built-in protections intact.
+- **Permissions** shows the current grants. Return from System Settings to refresh. You can request microphone and speech access here before trying the shortcut.
+- Enable **Hold shortcut to talk** and disconnect continuous voice. Tap the shortcut to show or hide the control. Hold for 0.35 seconds, wait for “Release to submit”, then speak. Pauses do not submit. Releasing stops the microphone and waits up to three seconds for a final transcript. Stop cancels the recording. The 60-second limit discards the request.
+
 ## Control and correction
 
 | Control | Behavior |
@@ -52,6 +59,10 @@ This source preview does not implement unrestricted desktop automation or a cont
 
 真实任务需要自己的 [OpenRouter 密钥](https://openrouter.ai/keys)。首次使用默认选择 DeepSeek V4.1 Flash 1214。在「设置」中可切换视觉模型，或选「自定义」输入支持图片输入和文字输出的模型 ID，如 `openai/gpt-6.3-astra`。想跟随系列更新，可填 `~openai/gpt-astra-latest` 这样的别名，实际模型和价格可能随之变化。已保存的旧型号会保留在「自定义」中。「测试模型」会用应用图标发起一次可能计费的请求。保存后切回工作窗口。屏幕引导需要录屏权限，实际操作还要允许辅助功能。语音需要麦克风、语音识别权限和可用的本机听写语言。
 
+- 想先在真实窗口试用，可从设置或悬浮窗的「…」开启「只引导，不操作」。即使说「打开深色模式」，助手也只解释和标注。截图仍会发往 OpenRouter，可能计费。切换模式会取消当前任务，关闭后需重新下达指令。
+- 「排除的应用」支持多选，立即生效并自动保存。助手不会截取这些应用的窗口，也不会主动导航到这些应用。移除后内置的敏感应用保护仍然有效。
+- 「权限」会显示授权状态，从系统设置切回后刷新。首次使用按住说话，可先在这里申请麦克风和语音识别权限。
+- 开启「按住快捷键说话，松开提交」并断开持续聆听。轻按仍可显示或隐藏悬浮窗。按住约 0.35 秒，看到「松开提交」后说话，中途停顿不会提交。松手即关闭麦克风，最多等 3 秒完成转写。点击停止或录音达到 60 秒会取消本次输入。
 - 在「系统设置 → 外观」里问「深色模式在哪儿」，再说「帮我打开」。可以要求标注、清除标注，或点击标注旁的 ×。
 - 在「文本编辑」空白文档中放好光标，请助手写一段文字。核对内容后插入。切到备忘录，显示拍摄计划，要求起草邮件，再补充「只保留时间和器材」。核对收件人、主题和正文后打开邮件草稿，最后在邮件应用里自行发送。
 - 点麦克风或在输入框按 ⌘D 切换语音。停顿约 1.25 秒会提交转写文字。输入纠正或再次说话会撤销等待中的步骤。移动鼠标接管后点「继续」。停止任务会保留语音连接，隐藏控件会断开语音。

@@ -67,4 +67,44 @@ struct InteractionTests {
         #expect(Controls(items: [item]).grounded(plan).mark == item.mark)
         #expect(Controls(items: [item, item]).grounded(plan) == plan)
     }
+
+    @Test func shortcutDistinguishesTapHoldAndCancellation() async throws {
+        let key = HotKey()
+        var events: [String] = []
+        key.toggle = { events.append("toggle") }
+        key.beginHold = { events.append("start") }
+        key.endHold = { events.append("end") }
+        key.press()
+        #expect(events == ["toggle"])
+        key.release()
+        key.holdEnabled = true
+        key.press()
+        key.release()
+        key.press()
+        key.press()
+        try await Task.sleep(for: .milliseconds(450))
+        #expect(events == ["toggle", "toggle", "start"])
+        key.release()
+        key.release()
+        key.press()
+        key.cancel()
+        key.release()
+        try await Task.sleep(for: .milliseconds(450))
+        #expect(events == ["toggle", "toggle", "start", "end"])
+    }
+
+    @Test func releaseBeforeMicrophoneConnectsDoesNotSubmit() {
+        let session = Session()
+        session.sample = true
+        session.entry = "draft"
+        session.beginHold()
+        #expect(session.voice.connecting && session.voice.held)
+        session.voice.release()
+        #expect(!session.voice.active && !session.voice.held)
+        #expect(session.request.isEmpty && session.entry == "draft")
+        session.beginHold()
+        session.stop()
+        session.voice.release()
+        #expect(!session.voice.active && session.phase == .ready && session.voiceNotice.isEmpty)
+    }
 }
