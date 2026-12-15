@@ -44,9 +44,7 @@ for (const subset of ['latin', 'latin-ext', 'vietnamese', 'cyrillic']) {
   copyFileSync(`${font}/files/inter-${subset}-wght-normal.woff2`, `dist/inter-${subset}.woff2`)
 }
 copyFileSync(font + '/LICENSE', 'dist/inter-license.txt')
-for (const file of ['analytics.js', 'flight.js', 'flight.css', 'sky.webp', 'sky-portrait.webp', 'flight']) {
-  cpSync('../docs/' + file, 'dist/' + file, {recursive: true})
-}
+copyFileSync('../docs/analytics.js', 'dist/analytics.js')
 writeFileSync('dist/404.html', versionAssets(read('dist/404.html'), 'dist'))
 
 // Keep one implementation of the simulator for the offline file, Pages and the new site.

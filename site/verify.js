@@ -46,7 +46,10 @@ for (const [, file] of read('/flight.js').matchAll(/data-file="([^"]+)"/g)) {
 for (const locale of locales) {
   const dir = join('../docs', locale === 'en' ? '' : locale)
   const { document } = parseHTML(readFileSync(join(dir, 'index.html'), 'utf8'))
-  assert(document.querySelector('.sky'), dir)
+  const home = origin + (locale === 'en' ? '/' : '/' + locale + '/')
+  assert.equal(document.querySelector('header > a')?.href, home, dir)
+  assert.equal(document.querySelector('.intro-links a')?.href, home, dir)
+  assert(!document.querySelector('.sky, [src*="flight.js"], [href*="flight.css"]'), dir)
   checkAssets(document, dir)
 }
 for (const [url, doc] of pages) {
@@ -62,6 +65,7 @@ for (const [url, doc] of pages) {
   assert(preview?.href.startsWith('https://github.com/UllrAI/OpenSkydive/releases/tag/v'), url)
   releases.add(preview.href)
   if (doc.body.classList.contains('home')) {
+    assert(doc.querySelector('.sky'), url)
     assert(doc.querySelector('.hero .native-label').textContent.includes('NATIVE macOS'), url)
     assert(doc.querySelector('.native dl').textContent.includes('OpenRouter'), url)
     assert.equal(doc.querySelector('.hero .buttons a').href, preview.href, url)

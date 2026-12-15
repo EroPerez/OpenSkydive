@@ -18,7 +18,7 @@ The two long strokes echo the diver’s trails on the banner. The shorter orange
 | [English](privacy.webp) · [中文](privacy-zh.webp) · [Dark](privacy-dark.webp) · [深色](privacy-zh-dark.webp) | Permissions, 2240 × 1384 |
 | [Guide](guide.webp) · [Chart](chart.webp) · [Appearance](appearance.webp) · [Mail](mail.webp) | Website demo captures at 2× |
 
-The four browser captures use the [website sky](../sky.webp), generated from the project banner with OpenAI ImageGen. The icon is a custom vector drawing. The banner, social artwork, wallpaper and pier were created with OpenAI image generation. The SwiftUI studies use fictional material. They do not represent a released app.
+The four browser captures use the [website sky](../../site/public/sky.webp), generated from the project banner with OpenAI ImageGen. The icon is a custom vector drawing. The banner, social artwork, wallpaper and pier were created with OpenAI image generation. The SwiftUI studies use fictional material. They do not represent a released app.
 
 ## Reproduce the screens
 

@@ -1,7 +1,9 @@
 * { box-sizing: border-box }
 [hidden] { display: none !important }
 body {
-  margin: 0;
+  max-width: 1184px;
+  margin: auto;
+  padding: 0 32px;
   color: #19191d;
   font: 17px/1.5 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   background: #fbfbfc;
@@ -17,10 +19,8 @@ header, footer, nav, header strong, .toolbar, .tasks, .follow, #actions, #reply,
 header, footer, .toolbar, .follow { justify-content: space-between }
 header, footer { padding: 24px 0; font-size: 15px }
 nav { gap: 20px; flex-wrap: wrap }
-.sky header, .sky ~ main, .sky ~ footer { width: min(1120px, 100% - 64px); margin: auto }
-header { position: relative; z-index: 5; text-align: start }
-.sky nav > a { color: inherit; text-decoration: none }
-.sky nav > a:hover { text-decoration: underline }
+header { position: relative; z-index: 5 }
+header > a { color: inherit; text-decoration: none }
 .languages summary {
   display: flex;
   align-items: center;
@@ -40,7 +40,6 @@ header { position: relative; z-index: 5; text-align: start }
 }
 .languages[open] summary::after { transform: rotate(225deg); margin-top: 3px }
 .languages div {
-  color: #19191d;
   position: absolute;
   inset-inline-end: 0;
   max-height: 70vh;
@@ -60,18 +59,21 @@ header { position: relative; z-index: 5; text-align: start }
 .languages a[aria-current] { background: #579afa22; font-weight: 600 }
 header strong { font-size: 20px; letter-spacing: -.035em }
 header img { border-radius: 23%; box-shadow: 0 0 0 1px #85858026 }
-.intro-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; max-width: 65%; margin: auto }
-.intro-links a {
-  display: flex;
-  align-items: center;
-  min-height: 53px;
-  padding: 8px 22px;
-  font-size: 16px;
-  font-weight: 620;
-  border: 1px solid transparent;
-  border-radius: 100px;
-  text-decoration: none;
+h1 {
+  font-size: clamp(32px, 4.25vw, 52px);
+  max-width: 100%;
+  margin: 22px 0 16px;
+  letter-spacing: -.05em;
+  line-height: 1.08;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
+.native-label { font-size: 14px; font-weight: 650; letter-spacing: .06em; color: #145ac7; text-align: start }
+.native-label + h1 { margin-top: 10px }
+.intro-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 22px 0 32px; font-size: 15px }
+.intro-links a:first-child { background: #0965e3; color: white; padding: 10px 18px; border-radius: 24px; text-decoration: none }
+.intro-links a:first-child:hover { background: #0555c4 }
+:lang(zh, ja, ko) h1 { letter-spacing: -.035em; line-height: 1.25 }
 :lang(zh, ja, ko) h2 { line-height: 1.4 }
 :lang(zh, ja, ko) p { line-height: 1.75 }
 h2 { font-size: 23px; letter-spacing: -.03em; line-height: 1.2; margin: 0 }
@@ -251,7 +253,7 @@ mark { background: #338aff35; color: inherit }
 .info ul { padding-inline-start: 1.25em }
 .info li + li { margin-top: 10px }
 footer { flex-wrap: wrap; border-top: 1px solid #ced2da }
-figure { margin: 36px 0; text-align: center; font-size: 15px }
+figure { margin: 0 0 36px; text-align: center; font-size: 15px }
 figure img { width: 100%; height: auto; border-radius: 2% }
 
 
@@ -261,9 +263,7 @@ figure img { width: 100%; height: auto; border-radius: 2% }
   #decision button { padding: 7px 9px }
 }
 @media (max-width: 740px) {
-  .sky header, .sky ~ main, .sky ~ footer { width: calc(100% - 28px) }
-  .intro-links { max-width: none }
-  .intro-links a { min-height: 46px; padding: 8px 14px; font-size: 14px }
+  body { padding: 0 14px }
   nav { gap: 10px }
   header strong { font-size: 16px; gap: 6px }
   header { flex-wrap: wrap }
@@ -308,9 +308,9 @@ figure img { width: 100%; height: auto; border-radius: 2% }
   header { padding-bottom: 12px; gap: 16px }
 }
 @media (prefers-color-scheme: dark) {
-  .languages div { background: #232427; color: #f6f5f3 }
+  .languages div { background: #232427 }
   body { color-scheme: dark; color: #f6f5f3; background: #121315 }
-  a { color: #92bfff }
+  a, .native-label { color: #92bfff }
   p, .toolbar label { color: #bfc1c6 }
   select { color: inherit }
   .tasks, #actions button { background: #2b2c30 }
