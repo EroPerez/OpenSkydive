@@ -2,6 +2,10 @@
 
 [中文使用说明](#中文使用说明) · [Privacy](privacy.md) · [Tests](testing.md) · [Source](../Sources/OpenSkydive)
 
+## Native macOS preview
+
+[Download the Apple silicon preview](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1) for macOS 14+. The ZIP contains a native SwiftUI and AppKit app. Speech transcription runs on your Mac. Real-window visual assistance uses OpenRouter. The app is ad hoc signed and has not been notarized by Apple. If macOS blocks the downloaded app, build from source below.
+
 ## Build and launch
 
 Use macOS 14 or later and Xcode 26 or later with its Swift 6 toolchain. From the repository root run
@@ -55,7 +59,7 @@ This source preview does not implement unrestricted desktop automation or a cont
 
 ## 中文使用说明
 
-在 macOS 14 及以上系统使用 Xcode 26 或更新版本，按页首命令构建并打开应用。当前为本地签名的源码预览版，尚无公证安装包。首次打开可点「离线体验」，用图表练习提问、改口和暂停。离线图表用本地指令处理，不调用模型。
+在 macOS 14 及以上系统使用 Xcode 26 或更新版本，按页首命令构建并打开应用。也可[下载 Apple 芯片版预览包](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)。客户端基于 SwiftUI 和 AppKit 原生开发，采用本地签名，尚未通过 Apple 公证。如果 macOS 拦截下载的应用，请从源码构建。首次打开可点「离线体验」，用图表练习提问、改口和暂停。离线图表用本地指令处理，不调用模型。
 
 真实任务需要自己的 [OpenRouter 密钥](https://openrouter.ai/keys)。首次使用默认选择 DeepSeek V4.1 Flash 1214。在「设置」中可切换视觉模型，或选「自定义」输入支持图片输入和文字输出的模型 ID，如 `openai/gpt-6.3-astra`。想跟随系列更新，可填 `~openai/gpt-astra-latest` 这样的别名，实际模型和价格可能随之变化。已保存的旧型号会保留在「自定义」中。「测试模型」会用应用图标发起一次可能计费的请求。保存后切回工作窗口。屏幕引导需要录屏权限，实际操作还要允许辅助功能。语音需要麦克风、语音识别权限和可用的本机听写语言。
 

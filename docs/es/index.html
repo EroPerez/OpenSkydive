@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Una alternativa de código abierto a OpenAI Skydive para Mac | OpenSkydive</title>
-  <meta name="description" content="Conoce OpenSkydive, una alternativa de código abierto a OpenAI Skydive para macOS. Prueba tres tareas en el navegador y consulta el código en GitHub.">
+  <meta name="description" content="OpenSkydive · Un asistente nativo para macOS que puedes dirigir por voz o texto. El modo guía señala el control en la ventana activa sin hacer clic.">
   <link rel="canonical" href="https://openskydive.run/es/">
   <link rel="alternate" hreflang="en" href="https://openskydive.run/">
   <link rel="alternate" hreflang="zh-Hans" href="https://openskydive.run/zh/">
@@ -28,7 +28,7 @@
   <meta property="og:site_name" content="OpenSkydive">
   <meta property="og:url" content="https://openskydive.run/es/">
   <meta property="og:title" content="Una alternativa de código abierto a OpenAI Skydive para Mac | OpenSkydive">
-  <meta property="og:description" content="Conoce OpenSkydive, una alternativa de código abierto a OpenAI Skydive para macOS. Prueba tres tareas en el navegador y consulta el código en GitHub.">
+  <meta property="og:description" content="OpenSkydive · Un asistente nativo para macOS que puedes dirigir por voz o texto. El modo guía señala el control en la ventana activa sin hacer clic.">
   <meta property="og:image" content="https://openskydive.run/assets/openskydive-social.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
@@ -42,7 +42,7 @@
     "url": "https://openskydive.run/es/",
     "name": "Una alternativa de código abierto a OpenAI Skydive para Mac | OpenSkydive",
     "inLanguage": "es",
-    "description": "Conoce OpenSkydive, una alternativa de código abierto a OpenAI Skydive para macOS. Prueba tres tareas en el navegador y consulta el código en GitHub.",
+    "description": "OpenSkydive · Un asistente nativo para macOS que puedes dirigir por voz o texto. El modo guía señala el control en la ventana activa sin hacer clic.",
     "mainEntity": {
       "@type": "SoftwareSourceCode",
       "@id": "https://github.com/UllrAI/OpenSkydive#source",
@@ -98,9 +98,11 @@
     </nav>
   </header>
   <main>
+    <div class="native-label" dir="ltr">NATIVE macOS · SwiftUI</div>
     <h1>Una alternativa de código abierto a OpenAI Skydive para Mac</h1>
-    <p>¿Dónde se cambia el tipo de gráfico? Pide a OpenSkydive que te señale el botón y luego que haga el cambio. Queremos que puedas controlar tu Mac por voz o por escrito y corregir las instrucciones sobre la marcha.</p>
+    <p class="native-intro">Un asistente nativo para macOS que puedes dirigir por voz o texto.</p>
     <div class="intro-links">
+      <a class="mac-preview" href="https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1">Vista previa para Mac ↓</a>
       <a href="../#workspace">Probar en el navegador →</a>
       <a href="https://github.com/UllrAI/OpenSkydive">Ver código fuente</a>
     </div>
@@ -119,6 +121,8 @@
       </section>
       <section>
         <h2>¿Puedo instalar OpenSkydive en mi Mac?</h2>
+        <p><bdi>Apple silicon · macOS 14+</bdi> · La versión tiene una firma ad hoc y no está notarizada por Apple.</p>
+        <p>El modo guía señala el control en la ventana activa sin hacer clic. Mantén pulsado el atajo para hablar o escribe una corrección. El Mac transcribe tu voz. Puedes excluir apps. Las consultas visuales envían una captura de la ventana activa a OpenRouter.</p>
         <p>En macOS 14 o posterior puedes compilar la <a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/mac.md">versión preliminar para Mac</a>. Prueba el gráfico sin conexión y añade tu clave de OpenRouter para pedir indicaciones y corregir acciones por voz o texto.</p>
         <a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/PRD.md">Requisitos del producto →</a>
       </section>

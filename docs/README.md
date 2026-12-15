@@ -6,7 +6,7 @@
 
 [Interactive demo](https://openskydive.run/demo/)
 
-The [Mac source preview](mac.md) includes window guidance, voice and interruptible actions through OpenRouter. It adapts [SayKuku](https://github.com/UllrAI/SayKuku). The browser prototype covers chart editing, appearance and a Notes to Mail workflow. The design screenshots remain SwiftUI studies.
+The [native SwiftUI app](mac.md) ([Mac preview download](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)) includes window guidance, voice and interruptible actions through OpenRouter. It adapts [SayKuku](https://github.com/UllrAI/SayKuku). The browser prototype covers chart editing, appearance and a Notes to Mail workflow. The design screenshots remain SwiftUI studies.
 
 | Start here | What you will find |
 | --- | --- |

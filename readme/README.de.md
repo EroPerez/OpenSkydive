@@ -6,6 +6,9 @@
 
 [![OpenSkydive · Ein Fallschirmspringer über den Wolken](../docs/assets/openskydive.webp)](https://openskydive.run/de/)
 
+**[NATIVE macOS · Mac-Vorschau ↗](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)** · SwiftUI · Apple silicon · macOS 14+<br>
+Die Vorschau ist ad hoc signiert und wurde von Apple nicht notarisiert.
+
 Wo lässt sich der Diagrammtyp ändern? Lass dir die Stelle zeigen und gib dann die Änderung in Auftrag. Mit OpenSkydive sollst du deinen Mac per Sprache oder Text steuern und auch während der Ausführung eingreifen können.
 
 **[Website](https://openskydive.run/de/)** · [Im Browser ausprobieren](https://openskydive.run/de/demo/) · [Produktanforderungen](../docs/PRD.md) · [Vergleich](https://openskydive.run/de/openai-skydive/) · [Oberfläche der Mac-App](../docs/design.md) · [Architektur](../docs/architecture.md)
@@ -32,12 +35,12 @@ Bewege den Zeiger ins Arbeitsfenster, um zu pausieren. **Resume** setzt die Aufg
 
 Mit deiner Erlaubnis kann [OpenAI Skydive](https://openai.com/index/meet-skydive/) den Bildschirminhalt erfassen und Mac-Apps bedienen. Bei OpenSkydive kannst du heute den Browserprototyp ausprobieren und den Quellcode der SwiftUI-Entwürfe sowie die Architektur einsehen. [Funktionen vergleichen](../docs/skydive.md)
 
-| Funktion | Heute im Browser | Für die Mac-App geplant |
+| Funktion | Heute im Browser | Mac-Vorschau |
 | --- | --- | --- |
-| Orientierung | Hinweise in Beispielfenstern | Bedienelemente auf dem freigegebenen Bildschirm erkennen |
-| Eingabe | Englische Vorschläge und Stichwörter | Sprache und Text in derselben Sitzung kombinieren |
-| App-Steuerung | Diagramm, Darstellung und Entwurf ändern | App-übergreifend klicken, scrollen, tippen und Ergebnisse prüfen |
-| Datenschutz | Keine Modellaufrufe | Anbieter wählen und den Versand ausdrücklich bestätigen |
+| Orientierung | Hinweise in Beispielfenstern | Im Hinweismodus zeigt die App auf ein Bedienelement im aktiven Fenster, ohne zu klicken. |
+| Eingabe | Englische Vorschläge und Stichwörter | Zum Sprechen die Tastenkombination halten oder Korrekturen tippen. Die Spracherkennung läuft auf dem Mac. |
+| App-Steuerung | Diagramm, Darstellung und Entwurf ändern | Pausieren und unterstützte Aktionen nach einer erneuten Fensterprüfung fortsetzen. |
+| Datenschutz | Keine Modellaufrufe | Apps lassen sich ausschließen. Bei Bildanfragen geht ein Bild des aktiven Fensters an OpenRouter. |
 
 ## Kann ich OpenSkydive auf dem Mac installieren?
 

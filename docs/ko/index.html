@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mac용 OpenAI Skydive 오픈 소스 대안 | OpenSkydive</title>
-  <meta name="description" content="OpenSkydive는 macOS용 오픈 소스 AI 도우미입니다. 브라우저에서 차트 수정과 메일 초안 작성을 체험하고 OpenAI Skydive와의 차이점과 소스 코드를 확인하세요.">
+  <meta name="description" content="OpenSkydive · 음성이나 텍스트로 지시하는 macOS 네이티브 도우미입니다. 안내 모드에서는 현재 창에서 누를 곳만 표시합니다.">
   <link rel="canonical" href="https://openskydive.run/ko/">
   <link rel="alternate" hreflang="en" href="https://openskydive.run/">
   <link rel="alternate" hreflang="zh-Hans" href="https://openskydive.run/zh/">
@@ -28,7 +28,7 @@
   <meta property="og:site_name" content="OpenSkydive">
   <meta property="og:url" content="https://openskydive.run/ko/">
   <meta property="og:title" content="Mac용 OpenAI Skydive 오픈 소스 대안 | OpenSkydive">
-  <meta property="og:description" content="OpenSkydive는 macOS용 오픈 소스 AI 도우미입니다. 브라우저에서 차트 수정과 메일 초안 작성을 체험하고 OpenAI Skydive와의 차이점과 소스 코드를 확인하세요.">
+  <meta property="og:description" content="OpenSkydive · 음성이나 텍스트로 지시하는 macOS 네이티브 도우미입니다. 안내 모드에서는 현재 창에서 누를 곳만 표시합니다.">
   <meta property="og:image" content="https://openskydive.run/assets/openskydive-social.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
@@ -42,7 +42,7 @@
     "url": "https://openskydive.run/ko/",
     "name": "Mac용 OpenAI Skydive 오픈 소스 대안 | OpenSkydive",
     "inLanguage": "ko",
-    "description": "OpenSkydive는 macOS용 오픈 소스 AI 도우미입니다. 브라우저에서 차트 수정과 메일 초안 작성을 체험하고 OpenAI Skydive와의 차이점과 소스 코드를 확인하세요.",
+    "description": "OpenSkydive · 음성이나 텍스트로 지시하는 macOS 네이티브 도우미입니다. 안내 모드에서는 현재 창에서 누를 곳만 표시합니다.",
     "mainEntity": {
       "@type": "SoftwareSourceCode",
       "@id": "https://github.com/UllrAI/OpenSkydive#source",
@@ -98,9 +98,11 @@
     </nav>
   </header>
   <main>
+    <div class="native-label" dir="ltr">NATIVE macOS · SwiftUI</div>
     <h1>Mac용 OpenAI Skydive 오픈 소스 대안</h1>
-    <p>차트 종류를 어디서 바꾸는지 물어본 다음, 직접 바꿔 달라고 해 보세요. OpenSkydive는 Mac에서 작업 화면을 보면서 말이나 글로 지시하고, 작업 도중에도 방향을 바꿀 수 있는 AI 도우미를 목표로 합니다.</p>
+    <p class="native-intro">음성이나 텍스트로 지시하는 macOS 네이티브 도우미입니다.</p>
     <div class="intro-links">
+      <a class="mac-preview" href="https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1">Mac 미리보기 ↓</a>
       <a href="../#workspace">브라우저에서 체험하기 →</a>
       <a href="https://github.com/UllrAI/OpenSkydive">소스 코드 보기</a>
     </div>
@@ -119,6 +121,8 @@
       </section>
       <section>
         <h2>Mac에 설치할 수 있나요?</h2>
+        <p><bdi>Apple silicon · macOS 14+</bdi> · 미리보기 버전은 임시 서명되었으며 Apple 공증을 받지 않았습니다.</p>
+        <p>안내 모드에서는 현재 창에서 누를 곳만 표시합니다. 단축키를 누른 채 말하거나 텍스트로 수정하세요. 음성은 Mac에서 텍스트로 변환됩니다. 캡처에서 앱을 제외할 수 있습니다. 화면 관련 요청은 현재 창의 이미지를 OpenRouter에 전송합니다.</p>
         <p>macOS 14 이상에서 <a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/mac.md">Mac 미리 보기 버전</a>을 소스에서 빌드할 수 있습니다. 오프라인으로 차트 편집을 연습한 다음 OpenRouter 키를 설정하면 음성이나 텍스트로 화면 안내와 작업을 요청할 수 있습니다.</p>
         <a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/PRD.md">제품 요구사항 →</a>
       </section>

@@ -6,6 +6,9 @@
 
 [![OpenSkydive · Bulutların üzerinde serbest düşüş yapan paraşütçü](../docs/assets/openskydive.webp)](https://openskydive.run/tr/)
 
+**[NATIVE macOS · Mac önizlemesi ↗](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)** · SwiftUI · Apple silicon · macOS 14+<br>
+Bu önizleme ad hoc imzalıdır ve Apple tarafından noter onayı almamıştır.
+
 Grafik türünü nereden değiştireceğinizi sorun. Asistan düğmeyi göstersin, ardından grafiği değiştirmesini isteyin. OpenSkydive ile Mac’inizi sesle veya yazıyla yönlendirip işlem sırasında fikrinizi değiştirebilmeniz amaçlanıyor.
 
 **[Demoyu dene](https://openskydive.run/tr/demo/)** · [Karşılaştırma](https://openskydive.run/tr/openai-skydive/) · [Ürün gereksinimleri](../docs/PRD.md) · [Mac arayüzü](../docs/design.md) · [Mimari](../docs/architecture.md)
@@ -32,12 +35,12 @@ Duraklatmak için işaretçiyi çalışma penceresine taşıyın. Devam etmek i�
 
 [OpenAI Skydive](https://openai.com/index/meet-skydive/) izninizle Mac ekranını görüp uygulamaları yönetebilir. OpenSkydive projesinde tarayıcı demosunu deneyebilir, SwiftUI tasarımlarının kodunu ve mimariyi inceleyebilirsiniz. [OpenAI Skydive ↔ OpenSkydive](../docs/skydive.md)
 
-| Özellik | Tarayıcı demosu | Planlanan Mac uygulaması |
+| Özellik | Tarayıcı demosu | Mac önizlemesi |
 | --- | --- | --- |
-| Yardım | Örnek pencerede bir düğme gösterir. | İzin verilen ekrandaki denetimleri bulur. |
-| Giriş | Öneriler ve İngilizce anahtar kelimeler. | Aynı görev içinde ses ve yazı arasında geçiş. |
-| Denetim | Grafiği düzenlerken duraklatıp sonraki adımı değiştirin. | Devam etmeden önce etkin uygulamayı yeniden kontrol eder. |
-| Gizlilik | Mikrofon, ekran veya model erişimi yoktur. | Paylaşılan verileri inceleyip gönderimi onaylayın. |
+| Yardım | Örnek pencerede bir düğme gösterir. | Rehber modu etkin pencerede tıklanacak yeri gösterir, tıklamaz. |
+| Giriş | Öneriler ve İngilizce anahtar kelimeler. | Konuşmak için kısayolu basılı tutun veya düzeltmenizi yazın. Ses Mac üzerinde metne dönüşür. |
+| Denetim | Grafiği düzenlerken duraklatıp sonraki adımı değiştirin. | Duraklatmadan sonra desteklenen işlemlere devam etmeden önce pencereyi yeniden kontrol eder. |
+| Gizlilik | Mikrofon, ekran veya model erişimi yoktur. | Uygulamaları hariç tutabilirsiniz. Görsel istekler etkin pencerenin görüntüsünü OpenRouter’a gönderir. |
 
 ## OpenSkydive’ı Mac’e yükleyebilir miyim?
 

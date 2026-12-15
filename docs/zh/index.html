@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OpenAI Skydive 的开源替代方案 | OpenSkydive for Mac</title>
-  <meta name="description" content="OpenSkydive 是 OpenAI Skydive 的开源替代方案，面向 macOS。在线体验屏幕引导、修改图表和跨应用起草邮件，了解与 Skydive 的区别，查看 GitHub 源码和 Mac 客户端构建方法。">
+  <meta name="description" content="OpenSkydive · 原生 macOS 助手，用语音或文字指挥，随时改口。 开启「只引导」，在当前窗口标出控件，由你决定是否点击。">
   <link rel="canonical" href="https://openskydive.run/zh/">
   <link rel="alternate" hreflang="en" href="https://openskydive.run/">
   <link rel="alternate" hreflang="zh-Hans" href="https://openskydive.run/zh/">
@@ -28,7 +28,7 @@
   <meta property="og:site_name" content="OpenSkydive">
   <meta property="og:url" content="https://openskydive.run/zh/">
   <meta property="og:title" content="OpenAI Skydive 的开源替代方案 | OpenSkydive for Mac">
-  <meta property="og:description" content="OpenSkydive 是 OpenAI Skydive 的开源替代方案，面向 macOS。在线体验屏幕引导、修改图表和跨应用起草邮件，了解与 Skydive 的区别，查看 GitHub 源码和 Mac 客户端构建方法。">
+  <meta property="og:description" content="OpenSkydive · 原生 macOS 助手，用语音或文字指挥，随时改口。 开启「只引导」，在当前窗口标出控件，由你决定是否点击。">
   <meta property="og:image" content="https://openskydive.run/assets/openskydive-social.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
@@ -42,7 +42,7 @@
     "url": "https://openskydive.run/zh/",
     "name": "OpenAI Skydive 的开源替代方案 | OpenSkydive for Mac",
     "inLanguage": "zh-Hans",
-    "description": "OpenSkydive 是 OpenAI Skydive 的开源替代方案，面向 macOS。在线体验屏幕引导、修改图表和跨应用起草邮件，了解与 Skydive 的区别，查看 GitHub 源码和 Mac 客户端构建方法。",
+    "description": "OpenSkydive · 原生 macOS 助手，用语音或文字指挥，随时改口。 开启「只引导」，在当前窗口标出控件，由你决定是否点击。",
     "mainEntity": {
       "@type": "SoftwareSourceCode",
       "@id": "https://github.com/UllrAI/OpenSkydive#source",
@@ -98,9 +98,11 @@
     </nav>
   </header>
   <main>
+    <div class="native-label" dir="ltr">NATIVE macOS · SwiftUI</div>
     <h1>OpenAI Skydive 的开源替代方案</h1>
-    <p>OpenSkydive 是为 macOS 设计的开源桌面 AI 助手。我们希望你能用语音或文字指挥 Mac，在当前应用里找到控件、修改图表，或把备忘录里的拍摄计划写成一封邮件。</p>
+    <p class="native-intro">原生 macOS 助手，用语音或文字指挥，随时改口。</p>
     <div class="intro-links">
+      <a class="mac-preview" href="https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1">Mac 预览版 ↓</a>
       <a href="../#workspace">在线体验三个任务 →</a>
       <a href="https://github.com/UllrAI/OpenSkydive">查看 GitHub 源码</a>
     </div>
@@ -114,11 +116,13 @@
     <div class="info">
       <section>
         <h2>OpenSkydive 和 OpenAI Skydive 有什么区别？</h2>
-        <p><a href="https://openai.com/index/meet-skydive/">OpenAI Skydive</a> 集成在 Mac 版 ChatGPT 里，获得授权后可以查看屏幕并操作应用。OpenSkydive 由 UllrAI 独立开发，目前开放了浏览器原型、SwiftUI 界面源码和技术方案。原型只在网页内操作示例内容。</p>
+        <p><a href="https://openai.com/index/meet-skydive/">OpenAI Skydive</a> 集成在 Mac 版 ChatGPT 里，获得授权后可以查看屏幕并操作应用。OpenSkydive 由 UllrAI 独立开发，原生 SwiftUI 客户端可在前台窗口引导和操作，浏览器演示仅使用示例内容。</p>
         <a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/skydive.md">阅读 Skydive 功能对比 →</a>
       </section>
       <section>
         <h2>现在能在 Mac 上安装吗？</h2>
+        <p><bdi>Apple silicon · macOS 14+</bdi> · 预览版采用本地签名，尚未通过 Apple 公证。</p>
+        <p>开启「只引导」，在当前窗口标出控件，由你决定是否点击。 按住快捷键说话，松开提交，也可打字纠正。语音在本机转写。 可排除指定应用。视觉请求会把当前窗口截图发给 OpenRouter。</p>
         <p>在 macOS 14 及以上系统可从源码<a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/mac.md#中文使用说明">构建 Mac 预览版</a>。先离线练习改图，再配置 OpenRouter 密钥，用语音或文字请求屏幕引导，操作途中也能改口。</p>
         <a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/PRD.md">查看 macOS 版开发计划 →</a>
       </section>

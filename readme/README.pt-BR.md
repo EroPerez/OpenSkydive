@@ -6,6 +6,9 @@
 
 [![OpenSkydive · Paraquedista acima das nuvens](../docs/assets/openskydive.webp)](https://openskydive.run/pt-br/)
 
+**[NATIVE macOS · Prévia para Mac ↗](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)** · SwiftUI · Apple silicon · macOS 14+<br>
+Esta prévia tem assinatura ad hoc e não foi autenticada pela Apple.
+
 Onde fica a opção de trocar o tipo de gráfico? Peça ao OpenSkydive para mostrar o botão e depois fazer a alteração. A proposta é controlar o Mac por voz ou texto e ajustar as instruções enquanto a tarefa está em andamento.
 
 **[Site do projeto](https://openskydive.run/pt-br/)** · [Testar no navegador](https://openskydive.run/pt-br/demo/) · [Requisitos do produto](../docs/PRD.md) · [Comparação](https://openskydive.run/pt-br/openai-skydive/) · [Design do app para Mac](../docs/design.md) · [Arquitetura](../docs/architecture.md)
@@ -32,12 +35,12 @@ Mova o ponteiro para a janela de trabalho para pausar. Clique em **Resume** para
 
 Com sua permissão, o [OpenAI Skydive](https://openai.com/index/meet-skydive/) pode ver a tela e interagir com os apps do Mac. O OpenSkydive disponibiliza o código do protótipo web, as telas em SwiftUI e a documentação da arquitetura para você examinar cada etapa. [Comparar recursos](../docs/skydive.md)
 
-| Recurso | Protótipo web | Planejado para o Mac |
+| Recurso | Protótipo web | Prévia para Mac |
 | --- | --- | --- |
-| Orientação na tela | Destaques nas janelas de exemplo | Identificar controles na tela autorizada |
-| Entrada | Sugestões e palavras-chave em inglês | Alternar entre voz e texto na mesma sessão |
-| Ações | Alterar o gráfico, a aparência e o rascunho | Clicar, rolar, digitar e conferir o resultado em vários apps |
-| Privacidade | Sem chamadas a modelos | Escolher o provedor e confirmar antes de enviar |
+| Orientação na tela | Destaques nas janelas de exemplo | O modo de orientação mostra onde clicar na janela ativa sem executar ações. |
+| Entrada | Sugestões e palavras-chave em inglês | Segure o atalho para falar ou digite uma correção. A transcrição é feita no Mac. |
+| Ações | Alterar o gráfico, a aparência e o rascunho | Ao retomar, o app verifica a janela antes de continuar as ações compatíveis. |
+| Privacidade | Sem chamadas a modelos | Você pode excluir apps da captura. Consultas visuais enviam uma imagem da janela ativa ao OpenRouter. |
 
 ## Já posso instalar no Mac?
 

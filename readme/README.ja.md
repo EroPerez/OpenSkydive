@@ -6,6 +6,9 @@
 
 [![雲海を背に赤いスーツのスカイダイバーが降下する OpenSkydive のバナー](../docs/assets/openskydive.webp)](https://openskydive.run/ja/)
 
+**[NATIVE macOS · Mac プレビュー版 ↗](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)** · SwiftUI · Apple silicon · macOS 14+<br>
+プレビュー版はアドホック署名済みで、Apple の公証は受けていません。
+
 **「どこで変えるの？」と聞いてから、「じゃあ、お願い」と頼める。** OpenSkydive は、Mac で使っているアプリを見ながら、声や文字で操作を指示できるオープンソースの AI アシスタントを目指しています。作業の途中で指示を変えることもできます。
 
 [公式サイト](https://openskydive.run/ja/) · **[ブラウザで試す](https://openskydive.run/ja/demo/)** · [製品要件](../docs/PRD.md) · [機能比較](https://openskydive.run/ja/openai-skydive/) · [画面設計](../docs/design.md) · [アーキテクチャ](../docs/architecture.md)
@@ -51,12 +54,12 @@ open docs/index.html  # macOS
 
 [OpenAI Skydive](https://openai.com/index/meet-skydive/) では、音声や文字で Mac を操作し、途中で指示を変更できます。グラフとダークモードの例は [Mac 向けガイド](https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac) を参考にしました。[調査メモ](../docs/skydive.md)に、観察した挙動と独自の設計判断をまとめています。
 
-| 機能 | 現在のブラウザ版 | Mac アプリの計画 |
+| 機能 | 現在のブラウザ版 | Mac プレビュー版 |
 | --- | --- | --- |
-| 画面上のガイド | サンプル画面のボタンを示す | 許可された画面内の操作対象を特定する |
-| 音声と文字 | 入力状態の切り替え、英語の選択肢とキーワード | 同じセッションで音声と文字の両方を使って指示を修正する |
-| アプリの操作 | ページ内でグラフ、外観、下書きを変更する | 対応アプリでクリック、スクロール、入力を行い、結果を確認する |
-| モデルとプライバシー | モデルの呼び出しや他のアプリへのアクセスはない | モデルを選び、共有範囲や送信内容を確認する |
+| 画面上のガイド | サンプル画面のボタンを示す | 案内モードでは手前のウインドウの操作箇所を示し、クリックはしません。 |
+| 音声と文字 | 入力状態の切り替え、英語の選択肢とキーワード | キーを押しながら話すか、文字で修正できます。音声は Mac 上で文字に変換されます。 |
+| アプリの操作 | ページ内でグラフ、外観、下書きを変更する | 一時停止後、ウインドウを再確認して対応する操作を続けます。 |
+| モデルとプライバシー | モデルの呼び出しや他のアプリへのアクセスはない | 対象外のアプリを指定できます。画面に関する質問では手前のウインドウの画像を OpenRouter に送ります。 |
 
 初版は [SayKuku](https://github.com/UllrAI/SayKuku) のフローティングパネル、音声入力、ショートカットを活用しています。[移植計画](../docs/saykuku.md)、[権限の設計](../docs/privacy.md)、[検証項目](../docs/testing.md)をご覧ください。
 

@@ -80,6 +80,8 @@ function renderPage(locale, page) {
   const demo = path + paths.demo
   const compare = path + paths.compare
   const demoButton = `<a class="cta" href="${demo}">${play}${ui.tryDemo}</a>`
+  const preview = doc.querySelector('.mac-preview')
+  const macButton = `<a class="cta mac-preview" href="${preview.href}">${preview.textContent}</a>`
   const nav = header(locale, page, ui, docs)
   const compareTitle = comparison.querySelector('h2').textContent
   const faq = questions.map(original => {
@@ -97,12 +99,19 @@ function renderPage(locale, page) {
   if (page === 'home') {
     body = `<div class="sky">${nav}
       <div class="hero">
+        ${doc.querySelector('.native-label').outerHTML}
         <div class="wordmark" dir="ltr">OpenSkydive</div>
-        <div class="positioning"><h1>${ui.pitch}</h1><p>${ui.tagline}</p></div>
-        <div class="buttons">${demoButton}<a class="cta secondary" href="${github}">${githubIcon}${ui.source}</a></div>
+        <div class="positioning"><h1>${ui.pitch}</h1>${doc.querySelector('.native-intro').outerHTML}</div>
+        <div class="buttons">${macButton}${demoButton}</div>
+        <div class="requirements" dir="ltr">Apple silicon · macOS 14+</div>
       </div>
     </div>
     <main>
+      <section class="native wrap">
+        <h2><img src="/assets/icon.webp" alt="" width="52" height="52"> ${ui.columns[2]}</h2>
+        <dl>${ui.rows.map(([name, , , detail]) =>
+          `<div><dt>${name}</dt><dd>${detail}</dd></div>`).join('')}</dl>
+      </section>
       <section class="showcase wrap">
         <h2>${ui.heading}</h2>
         <p>${ui.intro}</p>
@@ -129,14 +138,15 @@ function renderPage(locale, page) {
       <div class="simulator" lang="en" dir="ltr">${simulator}</div>
       <section class="instructions"><h2>${ui.demo} · OpenSkydive</h2>
         ${ui.tasks.map(([name, detail], i) => `<p><a href="?task=${tasks[i]}#workspace">${name}</a> · ${detail}</p>`).join('')}
+        ${macButton}
       </section>
     </main>`
   } else {
     title = `OpenSkydive vs. OpenAI Skydive | ${ui.compare} · macOS`
     description = comparison.querySelector('p').textContent
     const install = questions.find(q => q.querySelector('[href$="/PRD.md"]'))
-    const [featureLabel, browser, planned] = ui.columns
-    const labels = ['OpenAI Skydive', 'OpenSkydive · ' + browser, 'OpenSkydive · ' + planned]
+    const [featureLabel, browser, native] = ui.columns
+    const labels = ['OpenAI Skydive', 'OpenSkydive · ' + browser, 'OpenSkydive · ' + native]
     body = `${nav}<main class="wrap interior article">
       <h1>${compareTitle}</h1>
       ${comparison.querySelector('p').outerHTML}
@@ -148,7 +158,7 @@ function renderPage(locale, page) {
       </table>
       ${comparison.querySelector(':scope > a').outerHTML}
       ${install.innerHTML}
-      <div class="buttons">${demoButton}</div>
+      <div class="buttons">${macButton}${demoButton}</div>
     </main>`
   }
 
@@ -197,7 +207,7 @@ function renderPage(locale, page) {
     <nav>
       <a href="${compare}">${ui.compare}</a>
       <a href="${docs.href}">${docs.textContent}</a>
-      <a href="${github}">GitHub ↗</a>
+      <a href="${github}">${ui.source} ↗</a>
       <a href="${pages}${path}">GitHub Pages ↗</a>
     </nav>
     <div class="legal">${doc.querySelector('footer span').innerHTML} · <a href="${github}/blob/main/LICENSE">Apache 2.0</a></div>

@@ -6,9 +6,12 @@
 
 [![OpenSkydive — a skydiver above the clouds](docs/assets/openskydive.webp)](https://openskydive.run/)
 
+**[NATIVE macOS · Mac preview ↗](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)** · SwiftUI · Apple silicon · macOS 14+<br>
+The preview is ad hoc signed and has not been notarized by Apple.
+
 **“Where do I change this chart?”** OpenSkydive points to the control. Ask for a bar chart, then change your mind about where the legend belongs. Only the unfinished step changes.
 
-OpenSkydive is an independent, open-source alternative to OpenAI Skydive for macOS. The project explores how you can guide a Mac by voice or text while staying in the app you’re using.
+OpenSkydive is an independent, open-source alternative to OpenAI Skydive for macOS. The native SwiftUI app lets you ask for help by voice or text without leaving the window you’re working in.
 
 **[Try the browser demo](https://openskydive.run/demo/)** · [Product requirements](docs/PRD.md) · [Comparison](https://openskydive.run/openai-skydive/) · [Mac interface](docs/design.md) · [Architecture](docs/architecture.md)
 
@@ -60,10 +63,10 @@ open docs/index.html  # macOS
 
 | Capability | Browser today | Mac preview |
 | --- | --- | --- |
-| Screen guidance | Pointers over sample windows | Point to controls in the front window |
-| Voice and text | Input states, English presets and typed keywords | Streaming speech and typed corrections in one session |
-| App control | Local changes to a chart, appearance and a draft | Check named controls, scroll, review text insertions and open mail drafts |
-| Model and privacy | No inference or access to other apps | Choose a vision model on OpenRouter. Send mail manually. |
+| Screen guidance | Pointers over sample windows | Point to a control in the front window without clicking it. |
+| Voice and text | Input states, English presets and typed keywords | Hold the shortcut to talk or type a correction. Speech is transcribed on your Mac. |
+| App control | Local changes to a chart, appearance and a draft | Pause, check the window again and resume supported actions. |
+| Model and privacy | No inference or access to other apps | Exclude apps from capture. Visual requests send the front window to OpenRouter. |
 
 The first native version adapts [SayKuku](https://github.com/UllrAI/SayKuku) for its floating panel, audio capture and shortcuts. See the [adaptation notes](docs/saykuku.md), [permission design](docs/privacy.md) and [release checks](docs/testing.md).
 
@@ -76,7 +79,7 @@ The demo runs a [local state machine](docs/prototype.js). It uses sample windows
 | Stage | What to look for |
 | --- | --- |
 | Available now | Three offline browser tasks, [SwiftUI interface studies](docs/design.md) and reproducible [interaction checks](docs/testing.md) |
-| Mac source preview | Window guidance, on-device speech, typed corrections and checked app actions |
+| Native Mac preview | Window guidance, on-device speech, typed corrections and checked app actions |
 | Private alpha | Verify app compatibility, interruption timing and draft handoff with a test mailbox |
 
 See the [release criteria](docs/PRD.md#milestones-and-release-gates) for the checks required at each stage.

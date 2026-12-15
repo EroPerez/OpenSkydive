@@ -6,6 +6,9 @@
 
 [![OpenSkydive · Un paracadutista sopra le nuvole](../docs/assets/openskydive.webp)](https://openskydive.run/it/)
 
+**[NATIVE macOS · Anteprima Mac ↗](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)** · SwiftUI · Apple silicon · macOS 14+<br>
+Questa anteprima ha una firma ad hoc e non è stata autenticata da Apple.
+
 Dove si cambia il tipo di grafico? Chiedi a OpenSkydive di mostrarti il comando e poi di usarlo. L’obiettivo è permetterti di controllare il Mac con la voce o la tastiera e di correggere le istruzioni mentre il lavoro procede.
 
 **[Sito del progetto](https://openskydive.run/it/)** · [Prova nel browser](https://openskydive.run/it/demo/) · [Requisiti del prodotto](../docs/PRD.md) · [Confronto](https://openskydive.run/it/openai-skydive/) · [Interfaccia dell’app per Mac](../docs/design.md) · [Architettura](../docs/architecture.md)
@@ -32,12 +35,12 @@ Sposta il puntatore nella finestra di lavoro per mettere in pausa. **Resume** ri
 
 Con il tuo consenso, [OpenAI Skydive](https://openai.com/index/meet-skydive/) può vedere lo schermo e usare le app del Mac. OpenSkydive mette a disposizione il codice del prototipo web, le schermate in SwiftUI e l’architettura per esaminare come viene eseguito ogni passaggio. [Confronta le funzionalità](../docs/skydive.md)
 
-| Funzione | Prototipo web | In programma per Mac |
+| Funzione | Prototipo web | Anteprima Mac |
 | --- | --- | --- |
-| Guida sullo schermo | Evidenzia i pulsanti di esempio | Individuare i comandi sullo schermo autorizzato |
-| Comandi | Suggerimenti e parole chiave in inglese | Alternare voce e testo nella stessa sessione |
-| Azioni | Modifiche al grafico, all’aspetto e alla bozza | Usare più app e verificare i risultati |
-| Privacy | Nessuna chiamata a modelli | Scegliere il fornitore e confermare prima dell’invio |
+| Guida sullo schermo | Evidenzia i pulsanti di esempio | La guida indica dove fare clic nella finestra attiva senza intervenire. |
+| Comandi | Suggerimenti e parole chiave in inglese | Tieni premuta la scorciatoia per parlare o digita una correzione. La trascrizione avviene sul Mac. |
+| Azioni | Modifiche al grafico, all’aspetto e alla bozza | Dopo una pausa, verifica la finestra prima di riprendere le azioni supportate. |
+| Privacy | Nessuna chiamata a modelli | Puoi escludere le app. Le richieste visive inviano una schermata della finestra attiva a OpenRouter. |
 
 ## Posso installarlo sul Mac?
 

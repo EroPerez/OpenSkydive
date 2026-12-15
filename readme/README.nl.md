@@ -6,6 +6,9 @@
 
 [![OpenSkydive · Een parachutist boven de wolken](../docs/assets/openskydive.webp)](https://openskydive.run/nl/)
 
+**[NATIVE macOS · Mac-preview ↗](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)** · SwiftUI · Apple silicon · macOS 14+<br>
+Deze preview is ad hoc ondertekend en niet door Apple genotariseerd.
+
 Waar verander je het grafiektype? Vraag OpenSkydive de knop aan te wijzen en daarna de wijziging uit te voeren. We werken aan een assistent waarmee je je Mac via spraak of tekst bedient en tussendoor je instructies kunt aanpassen.
 
 **[Website](https://openskydive.run/nl/)** · [Probeer in je browser](https://openskydive.run/nl/demo/) · [Productvereisten](../docs/PRD.md) · [Vergelijking](https://openskydive.run/nl/openai-skydive/) · [Ontwerp van de Mac-app](../docs/design.md) · [Architectuur](../docs/architecture.md)
@@ -32,12 +35,12 @@ Beweeg de aanwijzer naar het werkvenster om te pauzeren. Kies **Resume** om verd
 
 Met jouw toestemming kan [OpenAI Skydive](https://openai.com/index/meet-skydive/) meekijken op je scherm en apps op de Mac bedienen. Van OpenSkydive zijn de broncode van het webprototype, de SwiftUI-ontwerpen en de architectuur openbaar. Zo kun je elke stap bekijken. [Vergelijk de functies](../docs/skydive.md)
 
-| Functie | Nu in de browser | Gepland voor de Mac |
+| Functie | Nu in de browser | Mac-preview |
 | --- | --- | --- |
-| Schermhulp | Markeringen in voorbeeldvensters | Bedieningselementen op het gedeelde scherm herkennen |
-| Invoer | Engelse suggesties en trefwoorden | Spraak en tekst in één sessie combineren |
-| Bediening | Grafiek, weergave en concept wijzigen | In meerdere apps klikken, scrollen, typen en het resultaat controleren |
-| Privacy | Geen modelaanroepen | Zelf een aanbieder kiezen en verzending bevestigen |
+| Schermhulp | Markeringen in voorbeeldvensters | De gids wijst een knop in het actieve venster aan zonder te klikken. |
+| Invoer | Engelse suggesties en trefwoorden | Houd de sneltoets ingedrukt om te praten of typ een correctie. Je Mac zet spraak om in tekst. |
+| Bediening | Grafiek, weergave en concept wijzigen | Na een pauze controleert de app het venster voordat ondersteunde acties verdergaan. |
+| Privacy | Geen modelaanroepen | Je kunt apps uitsluiten. Bij visuele vragen gaat een afbeelding van het actieve venster naar OpenRouter. |
 
 ## Kan ik OpenSkydive op mijn Mac installeren?
 

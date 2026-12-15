@@ -6,7 +6,10 @@
 
 [![OpenSkydive 主视觉，红衣跳伞者俯冲穿过云层](../docs/assets/openskydive.webp)](https://openskydive.run/zh/)
 
-**先问「在哪儿改」，再说「帮我改」。** OpenSkydive 是面向 macOS 的 OpenAI Skydive 开源替代方案。我们希望你能一边看着手头的应用，一边用语音或文字指挥 Mac，做到一半也能改口。
+**[NATIVE macOS · Mac 预览版 ↗](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)** · SwiftUI · Apple silicon · macOS 14+<br>
+预览版采用本地签名，尚未通过 Apple 公证。
+
+**先问「在哪儿改」，再说「帮我改」。** OpenSkydive 是面向 macOS 的 OpenAI Skydive 开源替代方案。原生 SwiftUI 客户端让你留在当前窗口，用语音或文字指挥 Mac，做到一半也能改口。
 
 **[中文官网](https://openskydive.run/zh/)** · [在线体验](https://openskydive.run/zh/demo/) · [对标调研](../docs/skydive.md) · [产品需求](../docs/PRD.md) · [功能对比](https://openskydive.run/zh/openai-skydive/) · [界面设计](../docs/design.md) · [技术架构](../docs/architecture.md)
 
@@ -58,10 +61,10 @@ open docs/index.html  # macOS
 
 | 能力 | 当前网页 | Mac 预览版 |
 | --- | --- | --- |
-| 屏幕引导 | 在示例窗口里标出控件 | 在前台窗口标注控件 |
-| 语音和文字 | 输入状态切换、英文预设和关键词 | 同一会话中持续接收语音和文字纠正 |
-| 应用操作 | 在网页里修改图表、外观和草稿 | 操作已支持的控件、滚动、核对文字插入和打开邮件草稿 |
-| 模型和隐私 | 不调用模型，不访问其他应用 | 通过 OpenRouter 选择视觉模型，邮件手动发送 |
+| 屏幕引导 | 在示例窗口里标出控件 | 开启「只引导」，在当前窗口标出控件，由你决定是否点击。 |
+| 语音和文字 | 输入状态切换、英文预设和关键词 | 按住快捷键说话，松开提交，也可打字纠正。语音在本机转写。 |
+| 应用操作 | 在网页里修改图表、外观和草稿 | 随时暂停，继续前重新检查窗口，再执行支持的操作。 |
+| 模型和隐私 | 不调用模型，不访问其他应用 | 可排除指定应用。视觉请求会把当前窗口截图发给 OpenRouter。 |
 
 首版基于 [SayKuku](https://github.com/UllrAI/SayKuku) 改造悬浮窗、音频采集和快捷键。详见[改造方案](../docs/saykuku.md)、[权限设计](../docs/privacy.md)和[验收用例](../docs/testing.md)。
 
@@ -74,7 +77,7 @@ open docs/index.html  # macOS
 | 阶段 | 内容 |
 | --- | --- |
 | 已可体验 | 三个可离线运行的网页任务、[SwiftUI 界面设计](../docs/design.md)和[可复现的交互用例](../docs/testing.md) |
-| Mac 源码预览版 | 窗口引导、本地语音识别、文字纠正和连续操作 |
+| 原生 Mac 预览版 | 窗口引导、本地语音识别、文字纠正和连续操作 |
 | 内测计划 | 验证不同应用的兼容性、中途改口和测试邮箱的草稿交接 |
 
 各阶段的发布条件见[里程碑与验收标准](../docs/PRD.md#milestones-and-release-gates)。

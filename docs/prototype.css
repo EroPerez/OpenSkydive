@@ -67,6 +67,8 @@ h1 {
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
+.native-label { font-size: 14px; font-weight: 650; letter-spacing: .06em; color: #145ac7; text-align: start }
+.native-label + h1 { margin-top: 10px }
 .intro-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 22px 0 32px; font-size: 15px }
 .intro-links a:first-child { background: #0965e3; color: white; padding: 10px 18px; border-radius: 24px; text-decoration: none }
 .intro-links a:first-child:hover { background: #0555c4 }
@@ -307,7 +309,7 @@ figure img { width: 100%; height: auto; border-radius: 2% }
 @media (prefers-color-scheme: dark) {
   .languages div { background: #232427 }
   body { color-scheme: dark; color: #f6f5f3; background: #121315 }
-  a { color: #92bfff }
+  a, .native-label { color: #92bfff }
   p, .toolbar label { color: #bfc1c6 }
   select { color: inherit }
   .tasks, #actions button { background: #2b2c30 }

@@ -6,6 +6,9 @@
 
 [![OpenSkydive · Un paracaidista sobre las nubes](../docs/assets/openskydive.webp)](https://openskydive.run/es/)
 
+**[NATIVE macOS · Vista previa para Mac ↗](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)** · SwiftUI · Apple silicon · macOS 14+<br>
+La versión tiene una firma ad hoc y no está notarizada por Apple.
+
 ¿Dónde se cambia el tipo de gráfico? Pide a OpenSkydive que te señale el botón y luego que haga el cambio. Queremos que puedas controlar tu Mac por voz o por escrito y corregir las instrucciones sobre la marcha.
 
 **[Sitio web](https://openskydive.run/es/)** · [Probar en el navegador](https://openskydive.run/es/demo/) · [Requisitos del producto](../docs/PRD.md) · [Comparativa](https://openskydive.run/es/openai-skydive/) · [Diseño de la app para Mac](../docs/design.md) · [Arquitectura](../docs/architecture.md)
@@ -32,12 +35,12 @@ Mueve el puntero a la ventana de trabajo para pausar. Pulsa **Resume** para cont
 
 Con tu permiso, [OpenAI Skydive](https://openai.com/index/meet-skydive/) puede ver la pantalla y manejar las apps del Mac. OpenSkydive publica el código del prototipo web, los diseños en SwiftUI y la arquitectura para que puedas examinar cómo se ejecuta cada paso. [Comparar funciones](../docs/skydive.md)
 
-| Función | Prototipo web | Previsto para Mac |
+| Función | Prototipo web | Vista previa para Mac |
 | --- | --- | --- |
-| Guía en pantalla | Señala botones de ejemplo | Identificar controles en la pantalla autorizada |
-| Entrada | Sugerencias y palabras clave en inglés | Combinar voz y texto en la misma sesión |
-| Acciones | Cambios en el gráfico, el aspecto y el borrador | Hacer clic, desplazarse, escribir y verificar el resultado en varias apps |
-| Privacidad | Sin llamadas a modelos | Elegir proveedor y confirmar antes de enviar |
+| Guía en pantalla | Señala botones de ejemplo | El modo guía señala el control en la ventana activa sin hacer clic. |
+| Entrada | Sugerencias y palabras clave en inglés | Mantén pulsado el atajo para hablar o escribe una corrección. El Mac transcribe tu voz. |
+| Acciones | Cambios en el gráfico, el aspecto y el borrador | Al reanudar, comprueba la ventana antes de continuar con las acciones compatibles. |
+| Privacidad | Sin llamadas a modelos | Puedes excluir apps. Las consultas visuales envían una captura de la ventana activa a OpenRouter. |
 
 ## ¿Puedo instalar OpenSkydive en mi Mac?
 

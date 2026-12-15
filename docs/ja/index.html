@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OpenAI Skydive のオープンソース代替 | OpenSkydive for Mac</title>
-  <meta name="description" content="OpenSkydive は音声や文字で Mac を操作するためのオープンソースの AI アシスタントです。ブラウザでグラフの編集やメールの下書きを試し、設計とソースコードを確認できます。">
+  <meta name="description" content="OpenSkydive · 声や文字で指示できる macOS ネイティブアシスタント。 案内モードでは手前のウインドウの操作箇所を示し、クリックはしません。">
   <link rel="canonical" href="https://openskydive.run/ja/">
   <link rel="alternate" hreflang="en" href="https://openskydive.run/">
   <link rel="alternate" hreflang="zh-Hans" href="https://openskydive.run/zh/">
@@ -28,7 +28,7 @@
   <meta property="og:site_name" content="OpenSkydive">
   <meta property="og:url" content="https://openskydive.run/ja/">
   <meta property="og:title" content="OpenAI Skydive のオープンソース代替 | OpenSkydive for Mac">
-  <meta property="og:description" content="OpenSkydive は音声や文字で Mac を操作するためのオープンソースの AI アシスタントです。ブラウザでグラフの編集やメールの下書きを試し、設計とソースコードを確認できます。">
+  <meta property="og:description" content="OpenSkydive · 声や文字で指示できる macOS ネイティブアシスタント。 案内モードでは手前のウインドウの操作箇所を示し、クリックはしません。">
   <meta property="og:image" content="https://openskydive.run/assets/openskydive-social.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
@@ -42,7 +42,7 @@
     "url": "https://openskydive.run/ja/",
     "name": "OpenAI Skydive のオープンソース代替 | OpenSkydive for Mac",
     "inLanguage": "ja",
-    "description": "OpenSkydive は音声や文字で Mac を操作するためのオープンソースの AI アシスタントです。ブラウザでグラフの編集やメールの下書きを試し、設計とソースコードを確認できます。",
+    "description": "OpenSkydive · 声や文字で指示できる macOS ネイティブアシスタント。 案内モードでは手前のウインドウの操作箇所を示し、クリックはしません。",
     "mainEntity": {
       "@type": "SoftwareSourceCode",
       "@id": "https://github.com/UllrAI/OpenSkydive#source",
@@ -98,9 +98,11 @@
     </nav>
   </header>
   <main>
+    <div class="native-label" dir="ltr">NATIVE macOS · SwiftUI</div>
     <h1>OpenAI Skydive に代わる Mac 向けオープンソースプロジェクト</h1>
-    <p>「どこをクリックすればいい？」と聞いてから、操作を任せる。OpenSkydive は、Mac で作業中の画面を見ながら、声や文字で途中からでも指示を変えられるようにするプロジェクトです。</p>
+    <p class="native-intro">声や文字で指示できる macOS ネイティブアシスタント。</p>
     <div class="intro-links">
+      <a class="mac-preview" href="https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1">Mac プレビュー版 ↓</a>
       <a href="../#workspace">ブラウザで試す →</a>
       <a href="https://github.com/UllrAI/OpenSkydive">ソースコードを見る</a>
     </div>
@@ -119,6 +121,8 @@
       </section>
       <section>
         <h2>Mac にインストールできますか？</h2>
+        <p><bdi>Apple silicon · macOS 14+</bdi> · プレビュー版はアドホック署名済みで、Apple の公証は受けていません。</p>
+        <p>案内モードでは手前のウインドウの操作箇所を示し、クリックはしません。 キーを押しながら話すか、文字で修正できます。音声は Mac 上で文字に変換されます。 対象外のアプリを指定できます。画面に関する質問では手前のウインドウの画像を OpenRouter に送ります。</p>
         <p>macOS 14 以降ではソースから <a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/mac.md">Mac プレビュー版</a>をビルドできます。オフラインでグラフの編集を試し、OpenRouter の API キーを設定すると、音声や文字で画面の案内や操作を依頼できます。</p>
         <a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/PRD.md">製品要件 →</a>
       </section>

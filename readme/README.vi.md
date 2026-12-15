@@ -6,6 +6,9 @@
 
 [![OpenSkydive · Người nhảy dù trên biển mây](../docs/assets/openskydive.webp)](https://openskydive.run/vi/)
 
+**[NATIVE macOS · Bản xem trước cho Mac ↗](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)** · SwiftUI · Apple silicon · macOS 14+<br>
+Bản này được ký ad hoc và chưa được Apple công chứng.
+
 Nút đổi kiểu biểu đồ nằm ở đâu? Hãy nhờ trợ lý chỉ chỗ, đổi kiểu rồi sửa lệnh khi tác vụ đang chạy. OpenSkydive hướng tới việc điều khiển máy Mac bằng giọng nói hoặc văn bản.
 
 **[Dùng thử ngay](https://openskydive.run/vi/demo/)** · [So sánh](https://openskydive.run/vi/openai-skydive/) · [Yêu cầu sản phẩm](../docs/PRD.md) · [Thiết kế ứng dụng Mac](../docs/design.md) · [Kiến trúc](../docs/architecture.md)
@@ -32,12 +35,12 @@ Di chuyển con trỏ vào cửa sổ làm việc để tạm dừng. Chọn **R
 
 Khi bạn cho phép, [OpenAI Skydive](https://openai.com/index/meet-skydive/) có thể xem màn hình và thao tác trong các ứng dụng trên Mac. Với OpenSkydive, bạn có thể thử ba tác vụ trên trình duyệt và xem mã nguồn giao diện SwiftUI cùng thiết kế kiến trúc. [OpenAI Skydive ↔ OpenSkydive](../docs/skydive.md)
 
-| Tính năng | Bản thử trên web | Dự kiến trên Mac |
+| Tính năng | Bản thử trên web | Bản xem trước cho Mac |
 | --- | --- | --- |
-| Hướng dẫn | Chỉ nút trong cửa sổ mẫu. | Tìm nút trên màn hình được cấp quyền. |
-| Nhập lệnh | Chọn gợi ý hoặc nhập từ khóa tiếng Anh. | Chuyển giữa nói và gõ trong cùng tác vụ. |
-| Điều khiển | Tạm dừng sửa biểu đồ để đổi bước tiếp theo. | Kiểm tra lại ứng dụng trước khi tiếp tục. |
-| Riêng tư | Không dùng micrô, đọc màn hình hay gọi mô hình. | Xem dữ liệu chia sẻ và xác nhận trước khi gửi. |
+| Hướng dẫn | Chỉ nút trong cửa sổ mẫu. | Chế độ hướng dẫn chỉ vị trí nút trong cửa sổ hiện tại mà không nhấp. |
+| Nhập lệnh | Chọn gợi ý hoặc nhập từ khóa tiếng Anh. | Giữ phím tắt để nói hoặc gõ nội dung sửa đổi. Giọng nói được chuyển thành văn bản trên máy Mac. |
+| Điều khiển | Tạm dừng sửa biểu đồ để đổi bước tiếp theo. | Sau khi tạm dừng, ứng dụng kiểm tra lại cửa sổ trước khi tiếp tục các thao tác được hỗ trợ. |
+| Riêng tư | Không dùng micrô, đọc màn hình hay gọi mô hình. | Bạn có thể loại trừ ứng dụng. Yêu cầu về hình ảnh sẽ gửi ảnh chụp cửa sổ hiện tại đến OpenRouter. |
 
 ## Đã có thể cài OpenSkydive trên Mac chưa?
 

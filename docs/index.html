@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Open-source alternative to OpenAI Skydive for Mac | OpenSkydive</title>
-  <meta name="description" content="Explore OpenSkydive, an open-source alternative to OpenAI Skydive for macOS. Try screen guidance, chart edits and email drafting, or get the source on GitHub.">
+  <meta name="description" content="OpenSkydive · A native Mac assistant you can guide by voice or text. Point to a control in the front window without clicking it.">
   <link rel="canonical" href="https://openskydive.run/">
   <link rel="alternate" hreflang="en" href="https://openskydive.run/">
   <link rel="alternate" hreflang="zh-Hans" href="https://openskydive.run/zh/">
@@ -28,7 +28,7 @@
   <meta property="og:site_name" content="OpenSkydive">
   <meta property="og:url" content="https://openskydive.run/">
   <meta property="og:title" content="Open-source alternative to OpenAI Skydive for Mac | OpenSkydive">
-  <meta property="og:description" content="Explore OpenSkydive, an open-source alternative to OpenAI Skydive for macOS. Try screen guidance, chart edits and email drafting, or get the source on GitHub.">
+  <meta property="og:description" content="OpenSkydive · A native Mac assistant you can guide by voice or text. Point to a control in the front window without clicking it.">
   <meta property="og:image" content="https://openskydive.run/assets/openskydive-social.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
@@ -42,7 +42,7 @@
     "url": "https://openskydive.run/",
     "name": "Open-source alternative to OpenAI Skydive for Mac | OpenSkydive",
     "inLanguage": "en",
-    "description": "Explore OpenSkydive, an open-source alternative to OpenAI Skydive for macOS. Try screen guidance, chart edits and email drafting, or get the source on GitHub.",
+    "description": "OpenSkydive · A native Mac assistant you can guide by voice or text. Point to a control in the front window without clicking it.",
     "mainEntity": {
       "@type": "SoftwareSourceCode",
       "@id": "https://github.com/UllrAI/OpenSkydive#source",
@@ -99,8 +99,13 @@
     </nav>
   </header>
   <main>
+    <div class="native-label" dir="ltr">NATIVE macOS · SwiftUI</div>
     <h1>An open-source alternative to OpenAI Skydive</h1>
-    <p>OpenSkydive is a voice and text AI assistant in development for macOS. Try the browser prototype to find a setting, change a chart mid-task or turn notes into an email draft.</p>
+    <p class="native-intro">A native Mac assistant you can guide by voice or text.</p>
+    <div class="intro-links">
+      <a class="mac-preview" href="https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1">Mac preview ↓</a>
+      <a href="#workspace">Try the browser demo →</a>
+    </div>
     <div class="toolbar">
       <div class="tasks" role="group" aria-label="Choose a task">
         <button data-task="chart">Edit a chart</button>
@@ -216,7 +221,7 @@
     <div class="info">
       <section>
         <h2>OpenSkydive vs. OpenAI Skydive</h2>
-        <p><a href="https://openai.com/index/meet-skydive/">OpenAI Skydive</a> can see your screen and act across Mac apps with your permission. OpenSkydive is an independent, open-source project. Today you can try three tasks in your browser and inspect the code behind each interaction.</p>
+        <p><a href="https://openai.com/index/meet-skydive/">OpenAI Skydive</a> can see your screen and act across Mac apps with your permission. OpenSkydive is an independent, open-source project. The native SwiftUI app works with your front window. Three browser examples use sample data.</p>
         <a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/skydive.md">Compare the two projects →</a>
       </section>
       <section>
@@ -226,6 +231,8 @@
       </section>
       <section>
         <h2>Can I install OpenSkydive on my Mac?</h2>
+        <p><bdi>Apple silicon · macOS 14+</bdi> · The preview is ad hoc signed and has not been notarized by Apple.</p>
+        <p>Point to a control in the front window without clicking it. Hold the shortcut to talk or type a correction. Speech is transcribed on your Mac. Exclude apps from capture. Visual requests send the front window to OpenRouter.</p>
         <p>Build the <a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/mac.md">Mac preview</a> from source on macOS 14+. Try the offline chart, then add your OpenRouter key for voice, screen guidance and interruptible actions.</p>
         <a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/PRD.md">Read the macOS roadmap →</a>
       </section>

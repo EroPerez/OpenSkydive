@@ -17,6 +17,7 @@ assert.equal(pages.size, urls.length)
 assert(read('/robots.txt').includes('Sitemap: ' + origin + '/sitemap.xml'))
 const titles = new Set()
 const descriptions = new Set()
+const releases = new Set()
 for (const [url, doc] of pages) {
   const lang = doc.documentElement.lang
   const description = doc.querySelector('meta[name=description]').content
@@ -25,7 +26,13 @@ for (const [url, doc] of pages) {
   assert(doc.title && description && lang && !doc.querySelector('meta[name=robots]'), url)
   assert.equal(doc.querySelectorAll('h1').length, 1, url)
   assert.equal(doc.documentElement.getAttribute('dir'), lang === 'ar' ? 'rtl' : 'ltr', url)
+  const preview = doc.querySelector('a.mac-preview')
+  assert(preview?.href.startsWith('https://github.com/UllrAI/OpenSkydive/releases/tag/v'), url)
+  releases.add(preview.href)
   if (doc.body.classList.contains('home')) {
+    assert(doc.querySelector('.hero .native-label').textContent.includes('NATIVE macOS'), url)
+    assert(doc.querySelector('.native dl').textContent.includes('OpenRouter'), url)
+    assert.equal(doc.querySelector('.hero .buttons a').href, preview.href, url)
     assert(doc.querySelector('h1').textContent.includes('OpenAI Skydive'), url)
     if (lang === 'en') assert.equal(doc.querySelector('h1').textContent, 'An open-source alternative to OpenAI Skydive')
   }
@@ -59,5 +66,6 @@ for (const [url, doc] of pages) {
   }
 }
 assert.equal(titles.size, pages.size)
+assert.equal(releases.size, 1)
 assert.equal(descriptions.size, pages.size)
 console.log(`Checked ${pages.size} pages across ${locales.length} languages.`)

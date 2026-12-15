@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>بديل مفتوح المصدر لتطبيق OpenAI Skydive على Mac | OpenSkydive</title>
-  <meta name="description" content="OpenSkydive بديل مفتوح المصدر لتطبيق OpenAI Skydive على macOS. جرّب تعديل رسم بياني وتفعيل الوضع الداكن وكتابة مسودة بريد في المتصفح.">
+  <meta name="description" content="OpenSkydive · مساعد أصلي لنظام macOS توجّهه بالصوت أو الكتابة. يشير وضع الإرشاد إلى الزر في النافذة النشطة دون النقر عليه.">
   <link rel="canonical" href="https://openskydive.run/ar/">
   <link rel="alternate" hreflang="en" href="https://openskydive.run/">
   <link rel="alternate" hreflang="zh-Hans" href="https://openskydive.run/zh/">
@@ -28,7 +28,7 @@
   <meta property="og:site_name" content="OpenSkydive">
   <meta property="og:url" content="https://openskydive.run/ar/">
   <meta property="og:title" content="بديل مفتوح المصدر لتطبيق OpenAI Skydive على Mac | OpenSkydive">
-  <meta property="og:description" content="OpenSkydive بديل مفتوح المصدر لتطبيق OpenAI Skydive على macOS. جرّب تعديل رسم بياني وتفعيل الوضع الداكن وكتابة مسودة بريد في المتصفح.">
+  <meta property="og:description" content="OpenSkydive · مساعد أصلي لنظام macOS توجّهه بالصوت أو الكتابة. يشير وضع الإرشاد إلى الزر في النافذة النشطة دون النقر عليه.">
   <meta property="og:image" content="https://openskydive.run/assets/openskydive-social.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
@@ -42,7 +42,7 @@
     "url": "https://openskydive.run/ar/",
     "name": "بديل مفتوح المصدر لتطبيق OpenAI Skydive على Mac | OpenSkydive",
     "inLanguage": "ar",
-    "description": "OpenSkydive بديل مفتوح المصدر لتطبيق OpenAI Skydive على macOS. جرّب تعديل رسم بياني وتفعيل الوضع الداكن وكتابة مسودة بريد في المتصفح.",
+    "description": "OpenSkydive · مساعد أصلي لنظام macOS توجّهه بالصوت أو الكتابة. يشير وضع الإرشاد إلى الزر في النافذة النشطة دون النقر عليه.",
     "mainEntity": {
       "@type": "SoftwareSourceCode",
       "@id": "https://github.com/UllrAI/OpenSkydive#source",
@@ -98,9 +98,11 @@
     </nav>
   </header>
   <main>
+    <div class="native-label" dir="ltr">NATIVE macOS · SwiftUI</div>
     <h1>بديل مفتوح المصدر لتطبيق OpenAI Skydive</h1>
-    <p>أين أغيّر نوع الرسم البياني؟ اطلب من المساعد أن يريك الزر ثم اطلب منه إجراء التعديل. يهدف OpenSkydive إلى تمكينك من توجيه جهاز Mac بالصوت أو الكتابة وتغيير التعليمات أثناء التنفيذ.</p>
+    <p class="native-intro">مساعد أصلي لنظام macOS توجّهه بالصوت أو الكتابة.</p>
     <div class="intro-links">
+      <a class="mac-preview" href="https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1">نسخة Mac التجريبية ↓</a>
       <a href="../#workspace">جرّب الآن ←</a>
       <a href="https://github.com/UllrAI/OpenSkydive">الكود على GitHub</a>
     </div>
@@ -119,6 +121,8 @@
       </section>
       <section>
         <h2>هل يمكن تثبيت OpenSkydive على جهاز Mac؟</h2>
+        <p><bdi>Apple silicon · macOS 14+</bdi> · هذه النسخة موقعة محليًا بتوقيع ad hoc ولم تحصل على توثيق Apple.</p>
+        <p>يشير وضع الإرشاد إلى الزر في النافذة النشطة دون النقر عليه. اضغط مطولًا على الاختصار للتحدث أو اكتب التصحيح. يتحول الصوت إلى نص على جهاز Mac. يمكنك استبعاد تطبيقات من الالتقاط. ترسل الطلبات المرئية صورة النافذة النشطة إلى OpenRouter.</p>
         <p>يمكنك <a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/mac.md">بناء النسخة التجريبية لأجهزة Mac</a> من المصدر على macOS 14 أو أحدث. جرّب تعديل الرسم البياني دون اتصال، ثم أضف مفتاح OpenRouter لطلب المساعدة وتوجيه الإجراءات بالصوت أو الكتابة.</p>
         <a href="https://github.com/UllrAI/OpenSkydive/blob/main/docs/PRD.md">متطلبات المنتج ←</a>
       </section>

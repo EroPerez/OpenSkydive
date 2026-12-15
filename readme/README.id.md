@@ -6,6 +6,9 @@
 
 [![OpenSkydive · Penerjun payung di atas awan](../docs/assets/openskydive.webp)](https://openskydive.run/id/)
 
+**[NATIVE macOS · Pratinjau Mac ↗](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)** · SwiftUI · Apple silicon · macOS 14+<br>
+Versi ini menggunakan tanda tangan ad hoc dan belum dinotarisasi oleh Apple.
+
 Di mana tombol untuk mengubah jenis grafik? Minta asisten menunjukkannya, lalu ubah grafik dan koreksi langkah berikutnya. OpenSkydive dirancang agar Anda dapat mengarahkan Mac dengan suara atau teks.
 
 **[Coba demo](https://openskydive.run/id/demo/)** · [Perbandingan](https://openskydive.run/id/openai-skydive/) · [Persyaratan produk](../docs/PRD.md) · [Desain aplikasi Mac](../docs/design.md) · [Arsitektur](../docs/architecture.md)
@@ -32,12 +35,12 @@ Arahkan penunjuk ke jendela kerja untuk menjeda tugas. Pilih **Resume** untuk me
 
 Dengan izin Anda, [OpenAI Skydive](https://openai.com/index/meet-skydive/) dapat melihat layar dan mengoperasikan aplikasi Mac. OpenSkydive menyediakan demo di peramban, kode desain SwiftUI, dan rancangan arsitektur yang bisa Anda pelajari. [OpenAI Skydive ↔ OpenSkydive](../docs/skydive.md)
 
-| Fitur | Demo di peramban | Rencana aplikasi Mac |
+| Fitur | Demo di peramban | Pratinjau Mac |
 | --- | --- | --- |
-| Panduan | Menunjukkan tombol di jendela contoh. | Mencari tombol pada layar yang Anda izinkan. |
-| Masukan | Saran atau kata kunci bahasa Inggris. | Beralih antara bicara dan mengetik dalam satu tugas. |
-| Kendali | Jeda pengeditan dan ubah langkah berikutnya. | Periksa lagi aplikasi aktif sebelum melanjutkan. |
-| Privasi | Tanpa mikrofon, akses layar, atau panggilan model. | Tinjau data yang dibagikan dan konfirmasi pengiriman. |
+| Panduan | Menunjukkan tombol di jendela contoh. | Mode panduan menunjukkan tombol di jendela aktif tanpa mengekliknya. |
+| Masukan | Saran atau kata kunci bahasa Inggris. | Tahan pintasan untuk berbicara atau ketik koreksi. Suara ditranskripsikan di Mac. |
+| Kendali | Jeda pengeditan dan ubah langkah berikutnya. | Setelah jeda, aplikasi memeriksa kembali jendela sebelum melanjutkan tindakan yang didukung. |
+| Privasi | Tanpa mikrofon, akses layar, atau panggilan model. | Anda dapat mengecualikan aplikasi. Permintaan visual mengirim gambar jendela aktif ke OpenRouter. |
 
 ## Apakah OpenSkydive sudah bisa diinstal di Mac?
 

@@ -6,6 +6,9 @@
 
 [![OpenSkydive 主視覺，身穿紅色飛行服的跳傘者飛越雲海](../docs/assets/openskydive.webp)](https://openskydive.run/zh-tw/)
 
+**[NATIVE macOS · Mac 預覽版 ↗](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)** · SwiftUI · Apple silicon · macOS 14+<br>
+預覽版採用本機簽署，尚未通過 Apple 公證。
+
 **先問「在哪裡改」，再說「幫我改」。** OpenSkydive 是一款為 macOS 設計的開源桌面 AI 助理。我們希望你能一邊看著手上的 App，一邊用語音或文字操作 Mac，做到一半也能改口。
 
 [官方網站](https://openskydive.run/zh-tw/) · **[線上體驗](https://openskydive.run/zh-tw/demo/)** · [互動研究](../docs/skydive.md) · [產品需求](../docs/PRD.md) · [功能比較](https://openskydive.run/zh-tw/openai-skydive/) · [介面設計](../docs/design.md) · [技術架構](../docs/architecture.md)
@@ -51,12 +54,12 @@ open docs/index.html  # macOS
 
 [OpenAI Skydive](https://openai.com/index/meet-skydive/) 支援用語音或文字操作 Mac，也能在操作途中改變方向。圖表與深色模式兩個情境取自 [Mac 使用指南](https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac)。[研究筆記](../docs/skydive.md)整理了官方操作流程、現場報導和我們的設計考量。
 
-| 功能 | 目前的網頁 | 原生 App 規劃 |
+| 功能 | 目前的網頁 | Mac 預覽版 |
 | --- | --- | --- |
-| 螢幕引導 | 在範例視窗中標示按鈕 | 辨識已授權螢幕上的控制項 |
-| 語音與文字 | 切換輸入狀態、英文預設與關鍵字 | 在同一次工作階段中用語音和文字修正指令 |
-| App 操作 | 在網頁中調整圖表、外觀與草稿 | 在支援的 App 之間點選、捲動、輸入並核對結果 |
-| 模型與隱私 | 不呼叫模型，也不存取其他 App | 自選模型服務，檢視資料範圍，寄出前確認 |
+| 螢幕引導 | 在範例視窗中標示按鈕 | 開啟「只引導」，在目前視窗標出控制項，由你決定是否點選。 |
+| 語音與文字 | 切換輸入狀態、英文預設與關鍵字 | 按住快速鍵說話，放開送出，也能打字修正。語音在 Mac 上轉錄。 |
+| App 操作 | 在網頁中調整圖表、外觀與草稿 | 可隨時暫停，繼續前會重新檢查視窗，再執行支援的操作。 |
+| 模型與隱私 | 不呼叫模型，也不存取其他 App | 可排除指定 App。視覺請求會將目前視窗的截圖傳給 OpenRouter。 |
 
 首版以 [SayKuku](https://github.com/UllrAI/SayKuku) 的浮動視窗、音訊擷取和快速鍵為基礎。詳見[改造計畫](../docs/saykuku.md)、[權限設計](../docs/privacy.md)和[驗收項目](../docs/testing.md)。
 
