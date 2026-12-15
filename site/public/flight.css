@@ -96,7 +96,16 @@
   font-weight: 620;
   letter-spacing: .05em;
 }
-.requirements { font-size: 14px; margin-top: 14px; text-shadow: 0 1px 5px #123680 }
+.requirements {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 14px;
+  margin-top: 14px;
+  text-shadow: 0 1px 5px #123680;
+}
+.requirements a { color: inherit; font-weight: 600 }
 .hero .wordmark {
   font-size: min(8.65vw, 174px);
   letter-spacing: -.045em;

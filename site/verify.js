@@ -68,7 +68,11 @@ for (const [url, doc] of pages) {
     assert(doc.querySelector('.sky'), url)
     assert(doc.querySelector('.hero .native-label').textContent.includes('NATIVE macOS'), url)
     assert(doc.querySelector('.native dl').textContent.includes('OpenRouter'), url)
-    assert.equal(doc.querySelector('.hero .buttons a').href, preview.href, url)
+    const [star, demo] = doc.querySelectorAll('.hero .buttons a')
+    assert.equal(star.href, 'https://github.com/UllrAI/OpenSkydive', url)
+    assert.equal(star.textContent, copy[new URL(url).pathname.split('/')[1] || 'en'].star, url)
+    assert.equal(new URL(demo.href, url).href, url + 'demo/', url)
+    assert.equal(doc.querySelector('.hero .requirements a'), preview, url)
     assert(doc.querySelector('h1').textContent.includes('OpenAI Skydive'), url)
     if (lang === 'en') assert.equal(doc.querySelector('h1').textContent, 'An open-source alternative to OpenAI Skydive')
   }

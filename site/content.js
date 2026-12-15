@@ -1,5 +1,6 @@
 export const copy = {
   en: {
+    star: 'Star on GitHub',
     demo: 'Demo', compare: 'Comparison', faq: 'FAQ', tryDemo: 'Try the demo', source: 'View on GitHub',
     pitch: 'An open-source alternative to OpenAI Skydive',
     heading: 'Try it in your browser',
@@ -20,6 +21,7 @@ export const copy = {
     ]
   },
   zh: {
+    star: '在 GitHub 上加星',
     demo: '在线演示', compare: '功能对比', faq: '常见问题', tryDemo: '在线体验', source: '查看 GitHub',
     pitch: 'OpenAI Skydive 的开源替代方案',
     heading: '在浏览器里试一试',
@@ -40,6 +42,7 @@ export const copy = {
     ]
   },
   'zh-tw': {
+    star: '在 GitHub 上給星',
     demo: '線上示範', compare: '功能比較', faq: '常見問題', tryDemo: '線上體驗', source: '查看 GitHub',
     pitch: 'OpenAI Skydive 的開源替代方案',
     heading: '在瀏覽器裡試試看',
@@ -60,6 +63,7 @@ export const copy = {
     ]
   },
   ja: {
+    star: 'GitHub でスターを付ける',
     demo: 'デモ', compare: '機能比較', faq: 'よくある質問', tryDemo: 'デモを試す', source: 'GitHub で見る',
     pitch: 'OpenAI Skydive に代わるオープンソースの選択肢',
     heading: 'ブラウザで試す',
@@ -80,6 +84,7 @@ export const copy = {
     ]
   },
   ko: {
+    star: 'GitHub에서 스타 누르기',
     demo: '데모', compare: '기능 비교', faq: '자주 묻는 질문', tryDemo: '데모 체험', source: 'GitHub에서 보기',
     pitch: 'OpenAI Skydive를 대체할 오픈 소스 프로젝트',
     heading: '브라우저에서 체험하기',
@@ -100,6 +105,7 @@ export const copy = {
     ]
   },
   de: {
+    star: 'Auf GitHub einen Stern geben',
     demo: 'Demo', compare: 'Vergleich', faq: 'FAQ', tryDemo: 'Demo starten', source: 'Auf GitHub ansehen',
     pitch: 'Eine Open-Source-Alternative zu OpenAI Skydive',
     heading: 'Direkt im Browser testen',
@@ -120,6 +126,7 @@ export const copy = {
     ]
   },
   fr: {
+    star: 'Ajouter une étoile sur GitHub',
     demo: 'Démo', compare: 'Comparatif', faq: 'FAQ', tryDemo: 'Essayer la démo', source: 'Voir sur GitHub',
     pitch: 'Une alternative open source à OpenAI Skydive',
     heading: 'Essayez dans votre navigateur',
@@ -140,6 +147,7 @@ export const copy = {
     ]
   },
   es: {
+    star: 'Dar una estrella en GitHub',
     demo: 'Demo', compare: 'Comparativa', faq: 'Preguntas', tryDemo: 'Probar la demo', source: 'Ver en GitHub',
     pitch: 'Una alternativa de código abierto a OpenAI Skydive',
     heading: 'Pruébalo en tu navegador',
@@ -160,6 +168,7 @@ export const copy = {
     ]
   },
   'pt-br': {
+    star: 'Dar uma estrela no GitHub',
     demo: 'Demo', compare: 'Comparação', faq: 'Dúvidas', tryDemo: 'Testar a demo', source: 'Ver no GitHub',
     pitch: 'Uma alternativa de código aberto ao OpenAI Skydive',
     heading: 'Teste no navegador',
@@ -180,6 +189,7 @@ export const copy = {
     ]
   },
   it: {
+    star: 'Dai una stella su GitHub',
     demo: 'Demo', compare: 'Confronto', faq: 'FAQ', tryDemo: 'Prova la demo', source: 'Vedi su GitHub',
     pitch: 'Un’alternativa open source a OpenAI Skydive',
     heading: 'Prova nel browser',
@@ -200,6 +210,7 @@ export const copy = {
     ]
   },
   nl: {
+    star: 'Geef een ster op GitHub',
     demo: 'Demo', compare: 'Vergelijking', faq: 'Vragen', tryDemo: 'Probeer de demo', source: 'Bekijk op GitHub',
     pitch: 'Een opensource-alternatief voor OpenAI Skydive',
     heading: 'Probeer het in je browser',
@@ -220,6 +231,7 @@ export const copy = {
     ]
   },
   id: {
+    star: 'Beri bintang di GitHub',
     demo: 'Demo', compare: 'Perbandingan', faq: 'Tanya jawab', tryDemo: 'Coba demo', source: 'Lihat di GitHub',
     pitch: 'Alternatif sumber terbuka untuk OpenAI Skydive',
     heading: 'Coba langsung di peramban',
@@ -240,6 +252,7 @@ export const copy = {
     ]
   },
   vi: {
+    star: 'Gắn sao trên GitHub',
     demo: 'Dùng thử', compare: 'So sánh', faq: 'Hỏi đáp', tryDemo: 'Dùng thử ngay', source: 'Xem trên GitHub',
     pitch: 'Giải pháp mã nguồn mở thay thế OpenAI Skydive',
     heading: 'Dùng thử trên trình duyệt',
@@ -260,6 +273,7 @@ export const copy = {
     ]
   },
   tr: {
+    star: 'GitHub’da yıldız ver',
     demo: 'Demo', compare: 'Karşılaştırma', faq: 'SSS', tryDemo: 'Demoyu dene', source: 'GitHub’da gör',
     pitch: 'OpenAI Skydive’a açık kaynaklı bir alternatif',
     heading: 'Tarayıcınızda deneyin',
@@ -280,6 +294,7 @@ export const copy = {
     ]
   },
   ru: {
+    star: 'Поставить звезду на GitHub',
     demo: 'Демо', compare: 'Сравнение', faq: 'Вопросы', tryDemo: 'Открыть демо', source: 'Код на GitHub',
     pitch: 'Альтернатива OpenAI Skydive с открытым кодом',
     heading: 'Попробуйте в браузере',
@@ -300,6 +315,7 @@ export const copy = {
     ]
   },
   ar: {
+    star: 'أضف نجمة على GitHub',
     demo: 'التجربة', compare: 'المقارنة', faq: 'الأسئلة الشائعة', tryDemo: 'جرّب الآن', source: 'الكود على GitHub',
     pitch: 'بديل مفتوح المصدر لتطبيق OpenAI Skydive',
     heading: 'جرّب في متصفحك',

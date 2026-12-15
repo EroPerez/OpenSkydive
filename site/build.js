@@ -62,6 +62,7 @@ const githubIcon = `<svg viewBox="0 0 24 24" aria-hidden="true" width="21" heigh
   <path fill="currentColor" stroke="none" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54l-.02-2.07c-3.09.66-3.74-1.31-3.74-1.31-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.14 1.71 1.14 1 1.72 2.62 1.22 3.25.93.1-.72.4-1.21.71-1.49-2.46-.28-5.05-1.23-5.05-5.49 0-1.21.43-2.2 1.14-2.98-.12-.28-.49-1.41.11-2.94 0 0 .93-.29 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.43 3.05-1.14 3.05-1.14.6 1.53.23 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.27-2.6 5.21-5.07 5.48.4.35.75 1.02.75 2.06l-.01 3.05c0 .3.2.64.76.53A11.1 11.1 0 0 0 12 .9Z"/>
 </svg>`
 const play = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8a1.2 1.2 0 0 1 1.8-1l9 5.2a1.2 1.2 0 0 1 0 2l-9 5.2a1.2 1.2 0 0 1-1.8-1z"/></svg>'
+const star = '<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m12 2 3.1 6.5 7.1 1-5.1 5 1.2 7.1-6.3-3.4-6.3 3.4 1.2-7.1-5.1-5 7.1-1Z"/></svg>'
 const translateIcon = english.querySelector('.languages svg').outerHTML
 const menu = '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M2 5h18M2 11h18M2 17h18"/></svg>'
 
@@ -121,8 +122,11 @@ function renderPage(locale, page) {
         ${doc.querySelector('.native-label').outerHTML}
         <div class="wordmark" dir="ltr">OpenSkydive</div>
         <div class="positioning"><h1>${ui.pitch}</h1>${doc.querySelector('.native-intro').outerHTML}</div>
-        <div class="buttons">${macButton}${demoButton}</div>
-        <div class="requirements" dir="ltr">Apple silicon · macOS 14+</div>
+        <div class="buttons">
+          <a class="cta" href="${github}">${star}${ui.star}</a>
+          ${demoButton}
+        </div>
+        <div class="requirements">${preview.outerHTML} <span dir="ltr">Apple silicon · macOS 14+</span></div>
       </div>
     </div>
     <main>
