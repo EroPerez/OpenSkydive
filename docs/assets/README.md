@@ -16,9 +16,9 @@ The two long strokes echo the diver’s trails on the banner. The shorter orange
 | [English](home.webp) · [中文](home-zh.webp) · [Dark](home-dark.webp) · [深色](home-zh-dark.webp) | Notes and Mail, 2240 × 1384 |
 | [English](overlay.webp) · [中文](overlay-zh.webp) · [Dark](overlay-dark.webp) · [深色](overlay-zh-dark.webp) | Three control states, 1000 × 820 |
 | [English](privacy.webp) · [中文](privacy-zh.webp) · [Dark](privacy-dark.webp) · [深色](privacy-zh-dark.webp) | Permissions, 2240 × 1384 |
-| [Guide](guide.webp) · [Chart](chart.webp) · [Appearance](appearance.webp) · [Mail](mail.webp) | Browser captures at 2× |
+| [Guide](guide.webp) · [Chart](chart.webp) · [Appearance](appearance.webp) · [Mail](mail.webp) | Website demo captures at 2× |
 
-The icon is a custom vector drawing. The banner, social artwork, wallpaper and pier were created with OpenAI image generation. The SwiftUI studies use fictional material. They do not represent a released app.
+The four browser captures use the [website sky](../../site/public/sky.webp), generated from the project banner with OpenAI ImageGen. The icon is a custom vector drawing. The banner, social artwork, wallpaper and pier were created with OpenAI image generation. The SwiftUI studies use fictional material. They do not represent a released app.
 
 ## Reproduce the screens
 
@@ -36,4 +36,4 @@ rmdir "$work"
 
 Omit `--overlay` for Notes and Mail or replace it with `--privacy` for permissions. Omit `--zh` for English. Live glass requires macOS 26 or later. Exports use translucent fills and a fine rim.
 
-For [browser screenshots](../index.html), use a 1120 × 640 desktop surface at 2× with square outer corners. Capture the initial chart, the revised legend on the right, dark appearance after the request and the shortened email at review. Use the light appearance for the other three scenes.
+For [browser screenshots](https://openskydive.run/demo/), use a 1120 × 640 desktop surface at 2× with square outer corners. Capture the initial chart, the revised legend on the right, dark appearance after the request and the shortened email at review. Use the light appearance for the other three scenes.

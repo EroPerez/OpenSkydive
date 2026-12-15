@@ -40,7 +40,9 @@ header { position: relative; z-index: 5 }
 .languages[open] summary::after { transform: rotate(225deg); margin-top: 3px }
 .languages div {
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
+  max-height: 70vh;
+  overflow: auto;
   margin-top: 12px;
   width: min(340px, 100%);
   padding: 8px;
@@ -245,7 +247,7 @@ mark { background: #338aff35; color: inherit }
 
 .info { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin: 48px 0 }
 .info section { min-width: 0; overflow-wrap: anywhere }
-.info ul { padding-left: 1.25em }
+.info ul { padding-inline-start: 1.25em }
 .info li + li { margin-top: 10px }
 footer { flex-wrap: wrap; border-top: 1px solid #ced2da }
 figure { margin: 0 0 36px; text-align: center; font-size: 15px }

@@ -1,0 +1,72 @@
+# OpenSkydive · بديل مفتوح المصدر لتطبيق OpenAI Skydive على Mac
+
+[English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
+[Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md)<br>
+[Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · **العربية**
+
+<div dir="rtl">
+
+[![OpenSkydive · مظلي يحلق فوق السحب](../docs/assets/openskydive.webp)](https://openskydive.run/ar/)
+
+أين أغيّر نوع الرسم البياني؟ اطلب من المساعد أن يريك الزر ثم اطلب منه إجراء التعديل. يهدف OpenSkydive إلى تمكينك من توجيه جهاز Mac بالصوت أو الكتابة وتغيير التعليمات أثناء التنفيذ.
+
+**[جرّب الآن](https://openskydive.run/ar/demo/)** · [المقارنة](https://openskydive.run/ar/openai-skydive/) · [متطلبات المنتج](../docs/PRD.md) · [تصميم تطبيق Mac](../docs/design.md) · [بنية التطبيق](../docs/architecture.md)
+
+تستخدم التجربة واجهة إنجليزية وبيانات تجريبية دون حساب أو مفتاح API. لا تصل إلى الشاشة أو الميكروفون ولا تتصل بنموذج ذكاء اصطناعي أو ترسل بريدًا.
+
+## ما الذي يمكنني تجربته في المتصفح؟
+
+- **[تعديل رسم بياني](https://openskydive.run/ar/demo/?task=chart#workspace)** · حوّل الخطوط إلى أعمدة ثم انقل وسيلة الإيضاح إلى اليمين. ستبقى الأعمدة كما هي.
+- **[العثور على الوضع الداكن](https://openskydive.run/ar/demo/?task=theme#workspace)** · اعرف مكان الإعداد ثم انقر عليه بنفسك أو اطلب من المساعد تفعيله.
+- **[كتابة مسودة رسالة](https://openskydive.run/ar/demo/?task=mail#workspace)** · حوّل ملاحظات جلسة التصوير إلى رسالة. احتفظ بوقت اللقاء وقائمة المعدات فقط ثم راجع المسودة.
+
+| تحديد زر نوع الرسم | الإبقاء على الأعمدة ونقل وسيلة الإيضاح إلى اليمين |
+| --- | --- |
+| ![تحديد زر نوع الرسم](../docs/assets/guide.webp) | ![الإبقاء على الأعمدة ونقل وسيلة الإيضاح إلى اليمين](../docs/assets/chart.webp) |
+| **العثور على الوضع الداكن** | **كتابة مسودة رسالة** |
+| ![العثور على الوضع الداكن](../docs/assets/appearance.webp) | ![كتابة مسودة رسالة](../docs/assets/mail.webp) |
+
+انقر على الجناح واكتب الكلمات المفتاحية بالإنجليزية. جرّب `bars` ثم `right` للرسم و`dark` للمظهر و`draft` ثم `gear` للبريد. الإدخال الصوتي محاكاة فقط.
+
+حرّك المؤشر داخل نافذة العمل لإيقاف المهمة مؤقتًا. اختر **Resume** للمتابعة أو **Stop** للإنهاء. عندما يكون الحقل فارغًا يمكنك أيضًا ضغط **Esc** مرتين خلال ثانية.
+
+## ما الفرق بين OpenSkydive وOpenAI Skydive؟
+
+يمكن لتطبيق [OpenAI Skydive](https://openai.com/index/meet-skydive/) رؤية شاشة جهاز Mac والتحكم في التطبيقات بإذنك. يتيح لك مشروع OpenSkydive تجربة ثلاث مهام في المتصفح والاطلاع على كود تصاميم SwiftUI وبنية التطبيق المقترحة. [OpenAI Skydive ↔ OpenSkydive](../docs/skydive.md)
+
+| الميزة | تجربة المتصفح | المخطط لتطبيق Mac |
+| --- | --- | --- |
+| الإرشاد | يشير إلى زر في نافذة تجريبية. | تحديد الأزرار على الشاشة التي تسمح بالوصول إليها. |
+| الإدخال | اقتراحات وكلمات مفتاحية بالإنجليزية. | التبديل بين الصوت والكتابة أثناء المهمة. |
+| التحكم | أوقف تعديل الرسم مؤقتًا وغيّر الخطوة التالية. | التحقق من التطبيق النشط قبل المتابعة. |
+| الخصوصية | لا وصول إلى الشاشة أو الميكروفون ولا اتصال بنموذج. | مراجعة البيانات المشتركة والتأكيد قبل الإرسال. |
+
+## هل يمكن تثبيت OpenSkydive على جهاز Mac؟
+
+تطبيق Mac قيد التصميم ولا تتوفر حزمة تثبيت بعد. نخطط للاستفادة من اللوحة العائمة والتقاط الصوت واختصارات لوحة المفاتيح في [SayKuku](https://github.com/UllrAI/SayKuku) للإصدار الأول. [SayKuku → OpenSkydive](../docs/saykuku.md) · [الخصوصية وإحصاءات الزيارات](../docs/privacy.md)
+
+## التجربة دون اتصال
+
+نزّل المستودع من [GitHub](https://github.com/UllrAI/OpenSkydive) وفك الضغط ثم افتح [docs/index.html](../docs/index.html) في المتصفح. لا حاجة إلى بناء المشروع.
+
+</div>
+
+```sh
+git clone https://github.com/UllrAI/OpenSkydive.git
+cd OpenSkydive
+open docs/index.html  # macOS
+```
+
+<div dir="rtl">
+
+## التطوير
+
+[كود التجربة](../docs/prototype.js) · [SwiftUI](../docs/screens/Render.swift) · [الاختبارات](../docs/testing.md) · [الموقع](../site/README.md) · [GitHub Pages](https://ullrai.github.io/OpenSkydive/ar/)
+
+## المساهمة
+
+استخدم بيانات خيالية واشرح في أي خطوة ستقاطع المهمة وما التعليمة الجديدة وأي جزء من النتيجة يجب أن يبقى كما هو. [GitHub Issues](https://github.com/UllrAI/OpenSkydive/issues/new) · [التوثيق](../docs/README.md)
+
+[Apache 2.0](../LICENSE) · مشروع مستقل من [UllrAI](https://github.com/UllrAI) لا يتبع OpenAI.
+
+</div>

@@ -1,0 +1,64 @@
+# OpenSkydive · Alternatif OpenAI Skydive sumber terbuka untuk Mac
+
+[English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
+[Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md)<br>
+**Bahasa Indonesia** · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
+
+[![OpenSkydive · Penerjun payung di atas awan](../docs/assets/openskydive.webp)](https://openskydive.run/id/)
+
+Di mana tombol untuk mengubah jenis grafik? Minta asisten menunjukkannya, lalu ubah grafik dan koreksi langkah berikutnya. OpenSkydive dirancang agar Anda dapat mengarahkan Mac dengan suara atau teks.
+
+**[Coba demo](https://openskydive.run/id/demo/)** · [Perbandingan](https://openskydive.run/id/openai-skydive/) · [Persyaratan produk](../docs/PRD.md) · [Desain aplikasi Mac](../docs/design.md) · [Arsitektur](../docs/architecture.md)
+
+Demo berbahasa Inggris ini memakai data contoh tanpa akun atau kunci API. Demo tidak mengakses layar, mikrofon, atau model AI dan tidak mengirim email.
+
+## Apa yang bisa dicoba di peramban?
+
+- **[Edit grafik](https://openskydive.run/id/demo/?task=chart#workspace)** · Ubah grafik garis menjadi grafik batang, lalu pindahkan legenda ke kanan. Batangnya tetap ada.
+- **[Cari mode gelap](https://openskydive.run/id/demo/?task=theme#workspace)** · Lihat letak pengaturannya, lalu klik sendiri atau minta asisten mengaktifkannya.
+- **[Tulis draf email](https://openskydive.run/id/demo/?task=mail#workspace)** · Buat draf dari catatan pemotretan. Sisakan waktu dan daftar peralatan, lalu periksa hasilnya.
+
+| Temukan tombol jenis grafik | Pertahankan batang dan pindahkan legenda ke kanan |
+| --- | --- |
+| ![Temukan tombol jenis grafik](../docs/assets/guide.webp) | ![Pertahankan batang dan pindahkan legenda ke kanan](../docs/assets/chart.webp) |
+| **Cari mode gelap** | **Tulis draf email** |
+| ![Cari mode gelap](../docs/assets/appearance.webp) | ![Tulis draf email](../docs/assets/mail.webp) |
+
+Klik ikon sayap dan masukkan kata kunci bahasa Inggris. Coba `bars` lalu `right` untuk grafik, `dark` untuk tampilan, atau `draft` lalu `gear` untuk email. Masukan suara hanya simulasi.
+
+Arahkan penunjuk ke jendela kerja untuk menjeda tugas. Pilih **Resume** untuk melanjutkan atau **Stop** untuk berhenti. Saat kolom kosong, Anda juga bisa menekan **Esc** dua kali dalam satu detik.
+
+## Apa bedanya dengan OpenAI Skydive?
+
+Dengan izin Anda, [OpenAI Skydive](https://openai.com/index/meet-skydive/) dapat melihat layar dan mengoperasikan aplikasi Mac. OpenSkydive menyediakan demo di peramban, kode desain SwiftUI, dan rancangan arsitektur yang bisa Anda pelajari. [OpenAI Skydive ↔ OpenSkydive](../docs/skydive.md)
+
+| Fitur | Demo di peramban | Rencana aplikasi Mac |
+| --- | --- | --- |
+| Panduan | Menunjukkan tombol di jendela contoh. | Mencari tombol pada layar yang Anda izinkan. |
+| Masukan | Saran atau kata kunci bahasa Inggris. | Beralih antara bicara dan mengetik dalam satu tugas. |
+| Kendali | Jeda pengeditan dan ubah langkah berikutnya. | Periksa lagi aplikasi aktif sebelum melanjutkan. |
+| Privasi | Tanpa mikrofon, akses layar, atau panggilan model. | Tinjau data yang dibagikan dan konfirmasi pengiriman. |
+
+## Apakah OpenSkydive sudah bisa diinstal di Mac?
+
+Aplikasi Mac masih dalam tahap desain dan belum tersedia untuk diunduh. Versi pertama direncanakan memakai panel mengambang, perekaman suara, dan pintasan dari [SayKuku](https://github.com/UllrAI/SayKuku). [SayKuku → OpenSkydive](../docs/saykuku.md) · [Privasi dan analitik](../docs/privacy.md)
+
+## Coba tanpa internet
+
+Unduh repositori dari [GitHub](https://github.com/UllrAI/OpenSkydive), ekstrak isinya, lalu buka [docs/index.html](../docs/index.html) di peramban. Anda tidak perlu melakukan kompilasi.
+
+```sh
+git clone https://github.com/UllrAI/OpenSkydive.git
+cd OpenSkydive
+open docs/index.html  # macOS
+```
+
+## Pengembangan
+
+[Kode demo](../docs/prototype.js) · [SwiftUI](../docs/screens/Render.swift) · [Pengujian](../docs/testing.md) · [Situs web](../site/README.md) · [GitHub Pages](https://ullrai.github.io/OpenSkydive/id/)
+
+## Cara berkontribusi
+
+Gunakan contoh rekaan. Jelaskan kapan Anda akan menyela tugas, apa yang akan Anda ubah, dan bagian mana yang harus dipertahankan. [GitHub Issues](https://github.com/UllrAI/OpenSkydive/issues/new) · [Dokumentasi](../docs/README.md)
+
+[Apache 2.0](../LICENSE) · Proyek independen dari [UllrAI](https://github.com/UllrAI) yang tidak berafiliasi dengan OpenAI.

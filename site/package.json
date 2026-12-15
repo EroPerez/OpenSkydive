@@ -1,0 +1,13 @@
+{
+  "name": "openskydive-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js && node verify.js",
+    "preview": "python3 -m http.server --directory dist --bind 127.0.0.1 4387"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.1",
+    "linkedom": "0.18.15"
+  }
+}

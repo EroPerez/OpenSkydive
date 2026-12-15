@@ -1,36 +1,51 @@
-# OpenSkydive · An open-source alternative to OpenAI Skydive for macOS
+# OpenSkydive · An open-source alternative to OpenAI Skydive
 
-**English** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
-[Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md)
+**English** · [简体中文](readme/README.zh-CN.md) · [繁體中文](readme/README.zh-TW.md) · [日本語](readme/README.ja.md) · [한국어](readme/README.ko.md)<br>
+[Deutsch](readme/README.de.md) · [Français](readme/README.fr.md) · [Español](readme/README.es.md) · [Português (Brasil)](readme/README.pt-BR.md) · [Italiano](readme/README.it.md) · [Nederlands](readme/README.nl.md)<br>
+[Bahasa Indonesia](readme/README.id.md) · [Tiếng Việt](readme/README.vi.md) · [Türkçe](readme/README.tr.md) · [Русский](readme/README.ru.md) · [العربية](readme/README.ar.md)
 
 [![OpenSkydive — a skydiver above the clouds](docs/assets/openskydive.webp)](https://openskydive.run/)
 
-**Ask where to click. Then ask your Mac to do it.** OpenSkydive is an independent, open-source computer-use agent project for macOS. The goal is to let you speak or type while you watch a task unfold in the app you already have open.
+**“Where do I change this chart?”** OpenSkydive points to the control. Ask for a bar chart, then change your mind about where the legend belongs. Only the unfinished step changes.
 
-**[Try OpenSkydive](https://openskydive.run/)** · [Product requirements](docs/PRD.md) · [Mac interface](docs/design.md) · [Architecture](docs/architecture.md)
+OpenSkydive is an independent, open-source alternative to OpenAI Skydive for macOS. The project explores how you can guide a Mac by voice or text while staying in the app you’re using.
+
+**[Try the browser demo](https://openskydive.run/demo/)** · [Product requirements](docs/PRD.md) · [Comparison](https://openskydive.run/openai-skydive/) · [Mac interface](docs/design.md) · [Architecture](docs/architecture.md)
 
 The browser prototype runs three built-in tasks. No account, API key, microphone or screen access is needed. The native Mac app is in design. There is no installer yet.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/home-dark.webp">
-  <img src="docs/assets/home.webp" alt="OpenSkydive above Notes and Mail on Mac, with a short draft ready for review">
-</picture>
-
-[Light appearance](docs/assets/home.webp) · [Dark appearance](docs/assets/home-dark.webp) · [Voice and typing controls](docs/assets/overlay.webp)
-
 ## Try changing your mind halfway through
 
-Choose **Edit a chart** and ask for bars with the legend below. While the chart changes, choose **Put the legend on the right**. The bars stay put and the new instruction replaces just the pending step.
+1. Open [Edit a chart](https://openskydive.run/demo/?task=chart#workspace) and set **Action speed** to **Deliberate**.
+2. Select **Use bars and move the legend below**. As soon as the bars appear, choose **Put the legend on the right**.
+3. Wait six seconds. The legend should still be on the right. The earlier request to put it below has been cancelled.
 
-| Find the control | Redirect the edit |
+| Point to the chart type | Keep the bars and move the legend |
 | --- | --- |
-| ![A pointer shows where to change the chart type](docs/assets/guide.webp) | ![A bar chart with its legend moved to the right](docs/assets/chart.webp) |
+| ![Point to the chart type](docs/assets/guide.webp) | ![Keep the bars and move the legend](docs/assets/chart.webp) |
+| **Find dark mode** | **Draft an email** |
+| ![Find dark mode](docs/assets/appearance.webp) | ![Draft an email](docs/assets/mail.webp) |
 
-- **Find dark mode** points to the setting. Ask to turn it on or click it yourself.
-- **Draft an email** takes a shoot plan from Notes into Mail. Ask for just the time and gear, then review the result. Nothing leaves the page.
-- **Take over** by moving into the work window. Resume when ready. Stop ends the task. Click the floating icon to type a follow-up such as “right” or “clear”.
+### Two more ways to try it
+
+- [Find dark mode](https://openskydive.run/demo/?task=theme#workspace). Notice that the pointer alone leaves the setting untouched. Click **Dark** yourself or choose **Turn on dark mode**. Only the demo desktop changes.
+- [Draft an email](https://openskydive.run/demo/?task=mail#workspace). Select **Draft in Mail**, then **Just the time and gear**. Check the recipient and shortened draft. **Keep draft** and **Send** both finish the simulation without sending mail.
+
+### Interrupt a task
+
+Click the wing and enter a keyword for the current task. Try `bars` then `right` for the chart, `dark` for appearance, or `draft` then `gear` for email. The browser recognizes these English commands and simulates voice input.
+
+Move into the work window during an edit to take over. Choose **Resume** to continue, or **Stop** to end the task. With the input empty, pressing **Esc** twice within a second also stops it.
+
+## Run the demo offline
 
 To run offline, download the repository and open [docs/index.html](docs/index.html) in a browser. No build step is required.
+
+```sh
+git clone https://github.com/UllrAI/OpenSkydive.git
+cd OpenSkydive
+open docs/index.html  # macOS
+```
 
 ## How does it compare with OpenAI Skydive?
 
@@ -44,6 +59,24 @@ To run offline, download the repository and open [docs/index.html](docs/index.ht
 | Model and privacy | No inference or access to other apps | Choose a provider, review its data scope and confirm external actions |
 
 The first native version will adapt [SayKuku](https://github.com/UllrAI/SayKuku) for its floating panel, audio capture and shortcuts. See the [port plan](docs/saykuku.md), [permission design](docs/privacy.md) and [release checks](docs/testing.md).
+
+## What stays on your device?
+
+The demo runs a [local state machine](docs/prototype.js). It uses sample windows, timers and preset replies. Typed instructions and drafts stay in the page. The [hosted site records pageviews](docs/privacy.md) with Umami. Opening the downloaded HTML file skips analytics entirely.
+
+## Roadmap
+
+| Stage | What to look for |
+| --- | --- |
+| Available now | Three offline browser tasks, [SwiftUI interface studies](docs/design.md) and reproducible [interaction checks](docs/testing.md) |
+| Mac proof of concept | Planned screen guidance in a controlled app, typed commands and permission handling |
+| Private alpha | Planned voice input, interruptible edits and a test mailbox with a review step |
+
+See the [release criteria](docs/PRD.md#milestones-and-release-gates) for the checks required at each stage.
+
+## Project map
+
+[Browser logic](docs/prototype.js) · [SwiftUI renderer](docs/screens/Render.swift) · [Build the website](site/README.md) · [GitHub Pages](https://ullrai.github.io/OpenSkydive/)
 
 ## Contribute
 
