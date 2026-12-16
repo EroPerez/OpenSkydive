@@ -4,6 +4,8 @@
 [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md)<br>
 [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
+**[⭐ GitHub で OpenSkydive にスターを付けて応援してください！](https://github.com/UllrAI/OpenSkydive)**
+
 [![雲海を背に赤いスーツのスカイダイバーが降下する OpenSkydive のバナー](../docs/assets/openskydive.webp)](https://openskydive.run/ja/)
 
 **[NATIVE macOS · Mac プレビュー版 ↗](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)** · SwiftUI · Apple silicon · macOS 14+<br>
@@ -77,3 +79,5 @@ open docs/index.html  # macOS
 </picture>
 
 [Apache License 2.0](../LICENSE) · [ブランド素材](../docs/assets/README.md) · [UllrAI](https://github.com/UllrAI) による独立したプロジェクトです。OpenAI との提携関係はありません。
+
+Mac で音声入力するなら、[SayKuku](https://github.com/UllrAI/SayKuku) がおすすめです。

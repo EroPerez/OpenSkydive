@@ -4,6 +4,8 @@
 [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md)<br>
 [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
+**[⭐ 到 GitHub 為 OpenSkydive 點顆星，支持這個專案！](https://github.com/UllrAI/OpenSkydive)**
+
 [![OpenSkydive 主視覺，身穿紅色飛行服的跳傘者飛越雲海](../docs/assets/openskydive.webp)](https://openskydive.run/zh-tw/)
 
 **[NATIVE macOS · Mac 預覽版 ↗](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)** · SwiftUI · Apple silicon · macOS 14+<br>
@@ -77,3 +79,5 @@ open docs/index.html  # macOS
 </picture>
 
 [Apache 2.0 授權條款](../LICENSE) · [品牌素材](../docs/assets/README.md) · 由 [UllrAI](https://github.com/UllrAI) 獨立開發，與 OpenAI 無隸屬關係。
+
+想在 Mac 上用語音打字？試試 [SayKuku](https://github.com/UllrAI/SayKuku)。

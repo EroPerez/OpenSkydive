@@ -4,6 +4,8 @@
 [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md)<br>
 [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · **Türkçe** · [Русский](README.ru.md) · [العربية](README.ar.md)
 
+**[⭐ GitHub’da OpenSkydive’a yıldız verin!](https://github.com/UllrAI/OpenSkydive)**
+
 [![OpenSkydive · Bulutların üzerinde serbest düşüş yapan paraşütçü](../docs/assets/openskydive.webp)](https://openskydive.run/tr/)
 
 **[NATIVE macOS · Mac önizlemesi ↗](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)** · SwiftUI · Apple silicon · macOS 14+<br>
@@ -65,3 +67,5 @@ open docs/index.html  # macOS
 Kurgusal bir örnekle hangi adımda araya gireceğinizi, yeni komutunuzu ve hangi sonucun korunması gerektiğini anlatın. [GitHub Issues](https://github.com/UllrAI/OpenSkydive/issues/new) · [Belgeler](../docs/README.md)
 
 [Apache 2.0](../LICENSE) · [UllrAI](https://github.com/UllrAI) tarafından geliştirilen bağımsız bir projedir. OpenAI ile bağlantısı yoktur.
+
+Mac’inizde sesle yazmak için [SayKuku](https://github.com/UllrAI/SayKuku)’yu deneyin.

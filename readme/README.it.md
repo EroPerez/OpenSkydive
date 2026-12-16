@@ -4,6 +4,8 @@
 [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · **Italiano** · [Nederlands](README.nl.md)<br>
 [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
+**[⭐ Dai una stella a OpenSkydive su GitHub!](https://github.com/UllrAI/OpenSkydive)**
+
 [![OpenSkydive · Un paracadutista sopra le nuvole](../docs/assets/openskydive.webp)](https://openskydive.run/it/)
 
 **[NATIVE macOS · Anteprima Mac ↗](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)** · SwiftUI · Apple silicon · macOS 14+<br>
@@ -70,3 +72,5 @@ Usa un esempio inventato per spiegare quando cambieresti le istruzioni e quali r
 </picture>
 
 [Apache 2.0](../LICENSE) · Progetto indipendente di [UllrAI](https://github.com/UllrAI), senza affiliazione con OpenAI.
+
+Per dettare sul Mac, prova [SayKuku](https://github.com/UllrAI/SayKuku).

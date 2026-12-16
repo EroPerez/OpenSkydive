@@ -4,6 +4,8 @@
 **Deutsch** · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md)<br>
 [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
+**[⭐ Gib OpenSkydive auf GitHub einen Stern!](https://github.com/UllrAI/OpenSkydive)**
+
 [![OpenSkydive · Ein Fallschirmspringer über den Wolken](../docs/assets/openskydive.webp)](https://openskydive.run/de/)
 
 **[NATIVE macOS · Mac-Vorschau ↗](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)** · SwiftUI · Apple silicon · macOS 14+<br>
@@ -70,3 +72,5 @@ Beschreibe anhand eines fiktiven Beispiels, wann du eine Anweisung ändern würd
 </picture>
 
 [Apache 2.0](../LICENSE) · Ein unabhängiges Projekt von [UllrAI](https://github.com/UllrAI) ohne Verbindung zu OpenAI.
+
+Zum Diktieren auf dem Mac empfehlen wir [SayKuku](https://github.com/UllrAI/SayKuku).

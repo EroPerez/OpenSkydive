@@ -4,6 +4,8 @@
 [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · **Nederlands**<br>
 [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
+**[⭐ Geef OpenSkydive een ster op GitHub!](https://github.com/UllrAI/OpenSkydive)**
+
 [![OpenSkydive · Een parachutist boven de wolken](../docs/assets/openskydive.webp)](https://openskydive.run/nl/)
 
 **[NATIVE macOS · Mac-preview ↗](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)** · SwiftUI · Apple silicon · macOS 14+<br>
@@ -70,3 +72,5 @@ Beschrijf met een fictief voorbeeld wanneer je de opdracht zou aanpassen en welk
 </picture>
 
 [Apache 2.0](../LICENSE) · Een onafhankelijk project van [UllrAI](https://github.com/UllrAI), zonder banden met OpenAI.
+
+Probeer [SayKuku](https://github.com/UllrAI/SayKuku) om tekst te dicteren op je Mac.

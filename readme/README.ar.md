@@ -6,6 +6,8 @@
 
 <div dir="rtl">
 
+**[⭐ ادعم OpenSkydive بنجمة على GitHub!](https://github.com/UllrAI/OpenSkydive)**
+
 [![OpenSkydive · مظلي يحلق فوق السحب](../docs/assets/openskydive.webp)](https://openskydive.run/ar/)
 
 **[NATIVE macOS · نسخة Mac التجريبية ↗](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)** · SwiftUI · Apple silicon · macOS 14+<br>
@@ -73,3 +75,5 @@ open docs/index.html  # macOS
 [Apache 2.0](../LICENSE) · مشروع مستقل من [UllrAI](https://github.com/UllrAI) لا يتبع OpenAI.
 
 </div>
+
+للإملاء الصوتي على جهاز Mac، جرّب [SayKuku](https://github.com/UllrAI/SayKuku).

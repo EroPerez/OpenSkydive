@@ -4,6 +4,8 @@
 [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md)<br>
 **Bahasa Indonesia** · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
+**[⭐ Beri OpenSkydive bintang di GitHub!](https://github.com/UllrAI/OpenSkydive)**
+
 [![OpenSkydive · Penerjun payung di atas awan](../docs/assets/openskydive.webp)](https://openskydive.run/id/)
 
 **[NATIVE macOS · Pratinjau Mac ↗](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)** · SwiftUI · Apple silicon · macOS 14+<br>
@@ -65,3 +67,5 @@ open docs/index.html  # macOS
 Gunakan contoh rekaan. Jelaskan kapan Anda akan menyela tugas, apa yang akan Anda ubah, dan bagian mana yang harus dipertahankan. [GitHub Issues](https://github.com/UllrAI/OpenSkydive/issues/new) · [Dokumentasi](../docs/README.md)
 
 [Apache 2.0](../LICENSE) · Proyek independen dari [UllrAI](https://github.com/UllrAI) yang tidak berafiliasi dengan OpenAI.
+
+Untuk mengetik dengan suara di Mac, coba [SayKuku](https://github.com/UllrAI/SayKuku).

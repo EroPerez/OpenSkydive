@@ -4,6 +4,8 @@
 [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md)<br>
 [Bahasa Indonesia](README.id.md) · **Tiếng Việt** · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
+**[⭐ Hãy tặng OpenSkydive một sao trên GitHub!](https://github.com/UllrAI/OpenSkydive)**
+
 [![OpenSkydive · Người nhảy dù trên biển mây](../docs/assets/openskydive.webp)](https://openskydive.run/vi/)
 
 **[NATIVE macOS · Bản xem trước cho Mac ↗](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)** · SwiftUI · Apple silicon · macOS 14+<br>
@@ -65,3 +67,5 @@ open docs/index.html  # macOS
 Hãy dùng dữ liệu giả để mô tả thời điểm bạn muốn ngắt tác vụ, nội dung lệnh mới và phần kết quả cần giữ lại. [GitHub Issues](https://github.com/UllrAI/OpenSkydive/issues/new) · [Tài liệu](../docs/README.md)
 
 [Apache 2.0](../LICENSE) · Dự án độc lập của [UllrAI](https://github.com/UllrAI), không liên kết với OpenAI.
+
+Để nhập văn bản bằng giọng nói trên máy Mac, hãy thử [SayKuku](https://github.com/UllrAI/SayKuku).

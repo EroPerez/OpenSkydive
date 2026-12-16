@@ -4,6 +4,8 @@
 [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md)<br>
 [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
+**[⭐ GitHub에서 OpenSkydive에 스타를 눌러 응원해 주세요!](https://github.com/UllrAI/OpenSkydive)**
+
 [![OpenSkydive · 구름 위를 활강하는 스카이다이버](../docs/assets/openskydive.webp)](https://openskydive.run/ko/)
 
 **[NATIVE macOS · Mac 미리보기 ↗](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)** · SwiftUI · Apple silicon · macOS 14+<br>
@@ -70,3 +72,5 @@ open docs/index.html  # macOS
 </picture>
 
 [Apache 2.0](../LICENSE) · [UllrAI](https://github.com/UllrAI)의 독립 프로젝트이며 OpenAI와 제휴 관계가 없습니다.
+
+Mac에서 음성으로 입력하려면 [SayKuku](https://github.com/UllrAI/SayKuku)를 사용해 보세요.

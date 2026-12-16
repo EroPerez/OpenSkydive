@@ -4,6 +4,8 @@
 [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · **Português (Brasil)** · [Italiano](README.it.md) · [Nederlands](README.nl.md)<br>
 [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
+**[⭐ Dê uma estrela ao OpenSkydive no GitHub!](https://github.com/UllrAI/OpenSkydive)**
+
 [![OpenSkydive · Paraquedista acima das nuvens](../docs/assets/openskydive.webp)](https://openskydive.run/pt-br/)
 
 **[NATIVE macOS · Prévia para Mac ↗](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)** · SwiftUI · Apple silicon · macOS 14+<br>
@@ -70,3 +72,5 @@ Use um exemplo fictício para contar em que momento você mudaria o pedido e o q
 </picture>
 
 [Apache 2.0](../LICENSE) · Projeto independente da [UllrAI](https://github.com/UllrAI), sem vínculo com a OpenAI.
+
+Para ditar texto no Mac, experimente o [SayKuku](https://github.com/UllrAI/SayKuku).

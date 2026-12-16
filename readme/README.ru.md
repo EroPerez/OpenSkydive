@@ -4,6 +4,8 @@
 [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md)<br>
 [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · **Русский** · [العربية](README.ar.md)
 
+**[⭐ Поставьте OpenSkydive звезду на GitHub!](https://github.com/UllrAI/OpenSkydive)**
+
 [![OpenSkydive · Парашютист над облаками](../docs/assets/openskydive.webp)](https://openskydive.run/ru/)
 
 **[NATIVE macOS · Версия для Mac ↗](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)** · SwiftUI · Apple silicon · macOS 14+<br>
@@ -65,3 +67,5 @@ open docs/index.html  # macOS
 На вымышленном примере опишите, на каком шаге вы бы прервали задачу, какую команду дали бы и что должно остаться без изменений. [GitHub Issues](https://github.com/UllrAI/OpenSkydive/issues/new) · [Документация](../docs/README.md)
 
 [Apache 2.0](../LICENSE) · Независимый проект [UllrAI](https://github.com/UllrAI), не связанный с OpenAI.
+
+Для голосового ввода на Mac попробуйте [SayKuku](https://github.com/UllrAI/SayKuku).

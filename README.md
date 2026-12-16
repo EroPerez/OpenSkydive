@@ -4,6 +4,8 @@
 [Deutsch](readme/README.de.md) · [Français](readme/README.fr.md) · [Español](readme/README.es.md) · [Português (Brasil)](readme/README.pt-BR.md) · [Italiano](readme/README.it.md) · [Nederlands](readme/README.nl.md)<br>
 [Bahasa Indonesia](readme/README.id.md) · [Tiếng Việt](readme/README.vi.md) · [Türkçe](readme/README.tr.md) · [Русский](readme/README.ru.md) · [العربية](readme/README.ar.md)
 
+**[⭐ Star OpenSkydive on GitHub](https://github.com/UllrAI/OpenSkydive)**
+
 [![OpenSkydive — a skydiver above the clouds](docs/assets/openskydive.webp)](https://openskydive.run/)
 
 **[NATIVE macOS · Mac preview ↗](https://github.com/UllrAI/OpenSkydive/releases/tag/v0.1.0-preview.1)** · SwiftUI · Apple silicon · macOS 14+<br>
@@ -98,3 +100,5 @@ See the [release criteria](docs/PRD.md#milestones-and-release-gates) for the che
 </picture>
 
 [Apache License 2.0](LICENSE) · [Brand assets](docs/assets/README.md) · Independent project by [UllrAI](https://github.com/UllrAI). OpenSkydive is unaffiliated with OpenAI.
+
+For voice typing on your Mac, try [SayKuku](https://github.com/UllrAI/SayKuku).
