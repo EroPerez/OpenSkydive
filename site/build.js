@@ -279,6 +279,7 @@ open Build/OpenSkydive.app</code></pre>
   <script defer src="/site.js"></script>
   ${page === 'home' ? '<script defer src="/flight.js"></script>' : ''}
   <script defer src="/analytics.js"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6240926964927016" crossorigin="anonymous"></script>
 </head>
 <body class="${page}">
   ${body}

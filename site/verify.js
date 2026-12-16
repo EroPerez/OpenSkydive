@@ -7,6 +7,9 @@ import { copy } from './content.js'
 
 const origin = 'https://openskydive.run'
 const read = file => readFileSync('dist' + file, 'utf8')
+const adScript = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
+const publisher = read('/ads.txt').match(/^google\.com, (pub-\d+), DIRECT,/m)[1]
+const adUrl = `${adScript}?client=ca-${publisher}`
 const urls = [...read('/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1])
 const locales = Object.keys(copy)
 const pages = new Map(urls.map(url => {
@@ -33,6 +36,7 @@ function checkAssets(doc, dir) {
   assert(doc.querySelector('link[rel=stylesheet]'), dir)
   for (const asset of assets) {
     const ref = asset.getAttribute('href') || asset.getAttribute('src')
+    if (ref === adUrl) continue
     const [path, query] = ref.split('?')
     const digest = createHash('sha256').update(readFileSync(join(dir, path))).digest('hex').slice(0, 12)
     assert.equal(query, 'v=' + digest, ref)
@@ -50,6 +54,7 @@ for (const locale of locales) {
   assert.equal(document.querySelector('header > a')?.href, home, dir)
   assert.equal(document.querySelector('.intro-links a')?.href, home, dir)
   assert(!document.querySelector('.sky, [src*="flight.js"], [href*="flight.css"]'), dir)
+  assert(!document.querySelector(`script[src^="${adScript}"]`), dir)
   checkAssets(document, dir)
 }
 for (const [url, doc] of pages) {
@@ -109,6 +114,12 @@ for (const [url, doc] of pages) {
   assert.equal(schema.description, description)
   assert(doc.querySelector('footer a[href^="https://ullrai.github.io/OpenSkydive/"]'), url)
   assert(doc.querySelector('script[src^="/analytics.js?v="]'), url)
+  const ads = doc.querySelectorAll(`script[src^="${adScript}"]`)
+  assert.equal(ads.length, 1, url)
+  assert.equal(ads[0].parentElement, doc.head, url)
+  assert(ads[0].hasAttribute('async'), url)
+  assert.equal(ads[0].getAttribute('crossorigin'), 'anonymous', url)
+  assert.equal(ads[0].src, adUrl, url)
   titles.add(doc.title)
   descriptions.add(description)
 

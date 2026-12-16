@@ -6,6 +6,8 @@ The [web experience](index.html) runs static examples. It does not request scree
 
 The HTTPS site at `openskydive.run` uses Umami at `track.ullrai.com` for pageviews and clicks on the GitHub star, source, demo and release links. A click records the page type and language. A visit to GitHub does not confirm a star or download. Umami receives page and referrer information, screen dimensions and browser language. Query strings and fragments are excluded and the tracker respects Do Not Track. We do not instrument typed instructions, capture draft content or send task events. GitHub Pages and local copies skip the tracker entirely.
 
+The main website also loads Google AdSense. Your browser sends Google the page URL and your IP address. Google may read or set cookies for advertising and measurement. See [how Google uses information from partner sites](https://policies.google.com/technologies/partner-sites) and [manage your ad preferences](https://myadcenter.google.com/). GitHub Pages and the offline demo do not load AdSense.
+
 ## Mac preview 0.1
 
 The [native client](mac.md) uses only OpenRouter for hosted inference. Each decision sends one JPEG of the foreground window, which can include covered areas, the application identifier, supported control names and positions, instructions, recent task context, step receipts and any draft being revised. There may be multiple decisions per request. A planned app switch changes the window being shared. Audio stays in on-device recognition. Continuous listening submits after a pause. Hold-to-talk only submits after release and final local transcription. The connection test uses the app icon. Offline chart practice makes no model calls.
