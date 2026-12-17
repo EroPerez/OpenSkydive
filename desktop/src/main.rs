@@ -48,7 +48,99 @@ impl Default for App {
     }
 }
 
-const BLUE: Color32 = Color32::from_rgb(39, 93, 211);
+const BLUE: Color32 = Color32::from_rgb(90, 224, 202);
+const BG: Color32 = Color32::from_rgb(14, 20, 32);
+const SURFACE: Color32 = Color32::from_rgb(24, 34, 51);
+const LINE: Color32 = Color32::from_rgb(51, 67, 88);
+const MUTED: Color32 = Color32::from_rgb(171, 188, 211);
+const INK: Color32 = Color32::from_rgb(241, 246, 255);
+
+fn card() -> egui::Frame {
+    egui::Frame::new()
+        .fill(SURFACE)
+        .stroke((1., LINE))
+        .corner_radius(16)
+        .inner_margin(16)
+}
+
+fn canopy(p: &egui::Painter, c: egui::Pos2, r: f32) {
+    let point = |x, y| c + Vec2::new(x, y) * r;
+    for (i, col) in [BLUE, Color32::from_rgb(214, 255, 248), BLUE]
+        .iter()
+        .enumerate()
+    {
+        let left = i as f32 * 2. / 3. - 1.;
+        let right = left + 2. / 3.;
+        let mut pts = vec![];
+        for j in 0..=20 {
+            let x = left + (right - left) * j as f32 / 20.;
+            pts.push(point(x, -(1. - x * x).max(0.).sqrt()));
+        }
+        pts.push(point(right, 0.));
+        pts.push(point(left, 0.));
+        p.add(egui::Shape::convex_polygon(pts, *col, egui::Stroke::NONE));
+        if i > 0 {
+            let x = left;
+            p.line_segment([point(x, 0.), point(x, -(1. - x * x).sqrt())], (1., BG));
+        }
+    }
+    for x in [-1., -0.33, 0.33, 1.] {
+        p.line_segment([point(x, 0.08), point(0., 0.88)], (1.3, BLUE));
+    }
+    p.circle_filled(point(0., 0.91), r * 0.12, INK);
+}
+
+fn landscape(ui: &egui::Ui) {
+    let rect = ui.available_rect_before_wrap();
+    if rect.width() < 450. {
+        return;
+    }
+    let origin = rect.right_top() + Vec2::new(-70., 43.);
+    let p = ui.painter();
+    for (x, y, r) in [
+        (-73., -23., 1.),
+        (-55., -8., 1.6),
+        (47., -28., 1.3),
+        (58., 3., 1.),
+        (-88., 7., 1.2),
+        (32., -34., 1.),
+    ] {
+        p.circle_filled(origin + Vec2::new(x, y), r, MUTED);
+    }
+    for (x, y, w, h, col) in [
+        (-40., 44., 54., 32., 0x304c67),
+        (21., 44., 50., 43., 0x396080),
+        (-4., 44., 52., 25., 0x26767c),
+        (43., 44., 30., 18., 0x319c99),
+    ] {
+        let q = origin + Vec2::new(x, y);
+        p.add(egui::Shape::convex_polygon(
+            vec![
+                q - Vec2::new(w, 0.),
+                q - Vec2::new(0., h),
+                q + Vec2::new(w, 0.),
+            ],
+            Color32::from_rgb((col >> 16) as u8, (col >> 8) as u8, col as u8),
+            egui::Stroke::NONE,
+        ));
+    }
+    canopy(p, origin + Vec2::new(-9., -13.), 21.);
+}
+
+fn tab(ui: &mut egui::Ui, name: &str, active: bool) -> bool {
+    let response = ui.add(
+        egui::Button::new(RichText::new(name).color(if active { BLUE } else { MUTED }))
+            .frame(false),
+    );
+    if active || response.hovered() {
+        let r = response.rect;
+        ui.painter().line_segment(
+            [r.left_bottom(), r.right_bottom()],
+            (2., if active { BLUE } else { MUTED }),
+        );
+    }
+    response.clicked()
+}
 
 fn ring(ui: &egui::Ui, position: egui::Pos2) {
     let painter = ui.painter();
@@ -123,9 +215,19 @@ impl App {
                 self.right = false;
             }
             if !self.bars {
-                ring(ui, b.rect.center());
+                ui.painter().rect_stroke(
+                    b.rect.expand(2.),
+                    8.,
+                    (2., BLUE),
+                    egui::StrokeKind::Outside,
+                );
             } else if !self.right {
-                ring(ui, l.rect.center());
+                ui.painter().rect_stroke(
+                    l.rect.expand(2.),
+                    8.,
+                    (2., BLUE),
+                    egui::StrokeKind::Outside,
+                );
             }
         });
         let (r, _) =
@@ -169,53 +271,84 @@ impl App {
     fn controls(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
 
-        ui.horizontal_wrapped(|ui| {
-            if ui.button("Capturar").clicked() {
-                self.load(&ctx, picture::capture);
+        card().show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            if self.preview.is_none() {
+                landscape(ui);
             }
-            if ui.button("Pegar imagen").clicked() {
-                self.load(&ctx, picture::paste);
-            }
-            if self.preview.is_some() && ui.button("Quitar imagen").clicked() {
-                self.preview = None;
-                self.answer = None;
+            ui.heading("Contexto visual");
+            ui.label(
+                RichText::new("Arrastra una imagen o añade una captura.")
+                    .size(14.)
+                    .color(MUTED),
+            );
+            ui.horizontal_wrapped(|ui| {
+                if ui.button("Capturar").clicked() {
+                    self.load(&ctx, picture::capture);
+                }
+                if ui.button("Pegar imagen").clicked() {
+                    self.load(&ctx, picture::paste);
+                }
+                if self.preview.is_some() && ui.button("Quitar imagen").clicked() {
+                    self.preview = None;
+                    self.answer = None;
+                }
+            });
+            if let Some((texture, _)) = &self.preview {
+                let size = texture.size_vec2();
+                let scale = (ui.available_width() / size.x).min(310. / size.y).min(1.);
+                let r = ui.image((texture.id(), size * scale)).rect;
+                if let Some(Mark { x, y }) = self.answer.as_ref().and_then(|a| a.mark.as_ref()) {
+                    ring(
+                        ui,
+                        r.min + Vec2::new(r.width() * x / 1000., r.height() * y / 1000.),
+                    );
+                }
             }
         });
-        if let Some((texture, _)) = &self.preview {
-            let size = texture.size_vec2();
-            let scale = (ui.available_width() / size.x).min(310. / size.y).min(1.);
-            let r = ui.image((texture.id(), size * scale)).rect;
-            if let Some(Mark { x, y }) = self.answer.as_ref().and_then(|a| a.mark.as_ref()) {
-                ring(
-                    ui,
-                    r.min + Vec2::new(r.width() * x / 1000., r.height() * y / 1000.),
-                );
-            }
-        } else {
-            ui.label("Arrastra una imagen aquí o pregunta solo por texto.");
-        }
-        ui.add_space(6.);
-        ui.separator();
-        ui.heading("Modelo local");
+        ui.add_space(4.);
         ui.horizontal_wrapped(|ui| {
-            ui.label("127.0.0.1");
+            ui.heading("Modelo local");
+            ui.label(
+                RichText::new(format!("127.0.0.1:{}", self.port))
+                    .monospace()
+                    .size(13.)
+                    .color(MUTED),
+            );
+        });
+        egui::CollapsingHeader::new("Configurar servidor").show(ui, |ui| {
+            ui.horizontal_wrapped(|ui| {
+                if ui
+                    .add(
+                        egui::DragValue::new(&mut self.port)
+                            .range(1..=65535)
+                            .prefix("Puerto "),
+                    )
+                    .changed()
+                {
+                    self.model.clear();
+                    self.models.clear();
+                }
+            });
+            ui.small("Ollama 11434    ·    LM Studio 1234    ·    llama.cpp 8080");
+        });
+        ui.horizontal(|ui| {
+            let width = (ui.available_width() - 108.).max(90.);
+            ui.add(
+                egui::TextEdit::singleline(&mut self.model)
+                    .hint_text(RichText::new("Nombre del modelo").color(MUTED))
+                    .margin(egui::Margin::symmetric(10, 9))
+                    .desired_width(width - 20.),
+            );
             if ui
-                .add(
-                    egui::DragValue::new(&mut self.port)
-                        .range(1..=65535)
-                        .prefix("Puerto "),
-                )
-                .changed()
+                .button("Detectar")
+                .on_hover_text("Buscar modelos en el servidor local")
+                .clicked()
             {
-                self.model.clear();
-                self.models.clear();
-            }
-            if ui.button("Detectar modelos").clicked() {
                 let port = self.port;
                 self.run(&ctx, move || assistant::models(port).map(Update::Models));
             }
         });
-        ui.small("Ollama 11434    ·    LM Studio 1234    ·    llama.cpp 8080");
         if !self.models.is_empty() {
             egui::ComboBox::from_id_salt("models")
                 .selected_text(&self.model)
@@ -225,70 +358,121 @@ impl App {
                     }
                 });
         }
-        ui.add(
-            egui::TextEdit::singleline(&mut self.model)
-                .hint_text("Nombre del modelo instalado")
-                .desired_width(f32::INFINITY),
-        );
-        ui.add_space(8.);
-        ui.heading("Pregunta");
-        ui.add(
-            egui::TextEdit::multiline(&mut self.question)
-                .hint_text("¿Qué quieres hacer?")
-                .char_limit(4000)
-                .desired_rows(3)
-                .desired_width(f32::INFINITY),
-        );
-        ui.small("Solo se contacta con el servidor local. Para analizar imágenes selecciona un modelo con visión.");
-        if ui
-            .add(
-                egui::Button::new(RichText::new("Enviar").color(Color32::WHITE))
-                    .fill(BLUE)
-                    .min_size(Vec2::new(ui.available_width(), 40.)),
-            )
-            .clicked()
-        {
-            if [&self.model, &self.question]
-                .iter()
-                .any(|s| s.trim().is_empty())
-            {
-                self.status = "Completa el modelo y la pregunta.".into();
-            } else {
-                let (port, model, q, photo) = (
-                    self.port,
-                    self.model.clone(),
-                    self.question.clone(),
-                    self.preview.as_ref().map(|p| p.1.clone()),
+        ui.add_space(6.);
+        card().show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            ui.heading("Tu pregunta");
+            let edit = ui.add(
+                egui::TextEdit::multiline(&mut self.question)
+                    .frame(false)
+                    .hint_text(RichText::new("¿Qué quieres hacer en esta pantalla?").color(MUTED))
+                    .desired_width(f32::INFINITY)
+                    .desired_rows(3)
+                    .char_limit(4000),
+            );
+            let shortcut = ui.is_enabled()
+                && edit.has_focus()
+                && ui.input(|i| i.modifiers.command && i.key_pressed(egui::Key::Enter));
+            ui.separator();
+            ui.horizontal_wrapped(|ui| {
+                ui.label(
+                    RichText::new(if self.preview.is_some() {
+                        "Imagen adjunta"
+                    } else {
+                        "Solo texto"
+                    })
+                    .size(14.)
+                    .color(MUTED),
                 );
-                self.run(&ctx, move || {
-                    assistant::ask(port, model, q, photo).map(Update::Guide)
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    if ui
+                        .add(
+                            egui::Button::new(RichText::new("Enviar").strong().color(BG))
+                                .fill(BLUE)
+                                .stroke(egui::Stroke::NONE)
+                                .corner_radius(10)
+                                .min_size(Vec2::new(110., 38.)),
+                        )
+                        .on_hover_text("Ctrl / Cmd + Enter")
+                        .clicked()
+                        || shortcut
+                    {
+                        if [&self.model, &self.question]
+                            .iter()
+                            .any(|s| s.trim().is_empty())
+                        {
+                            self.status = "Completa el modelo y la pregunta.".into();
+                        } else {
+                            let (port, model, q, photo) = (
+                                self.port,
+                                self.model.clone(),
+                                self.question.clone(),
+                                self.preview.as_ref().map(|p| p.1.clone()),
+                            );
+                            self.run(&ctx, move || {
+                                assistant::ask(port, model, q, photo).map(Update::Guide)
+                            });
+                        }
+                    }
                 });
-            }
-        }
+            });
+        });
+        ui.vertical_centered(|ui| {
+            ui.label(
+                RichText::new("Las consultas se envían únicamente al servidor local.")
+                    .size(13.)
+                    .color(MUTED),
+            );
+        });
     }
     fn panel(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
         ui.horizontal_wrapped(|ui| {
-            ui.heading(RichText::new("OpenSkydive").strong().size(24.));
-            if ui.checkbox(&mut self.pinned, "Siempre visible").changed() {
+            let (logo, _) = ui.allocate_exact_size(Vec2::splat(32.), egui::Sense::hover());
+            canopy(ui.painter(), logo.center(), 15.);
+            let compact = ui.available_width() < 340.;
+            ui.heading(
+                RichText::new("OpenSkydive")
+                    .strong()
+                    .size(if compact { 19. } else { 24. }),
+            );
+            let gap = ui.available_size_before_wrap().x - 176.;
+            if gap > 0. {
+                ui.add_space(gap);
+            }
+            if ui
+                .checkbox(&mut self.pinned, "Fijar")
+                .on_hover_text("Siempre visible")
+                .changed()
+            {
                 ctx.send_viewport_cmd(egui::ViewportCommand::WindowLevel(if self.pinned {
                     egui::WindowLevel::AlwaysOnTop
                 } else {
                     egui::WindowLevel::Normal
                 }));
             }
-            if ui.button("Borrar sesión").clicked() {
+            if ui
+                .button("Nueva sesión")
+                .on_hover_text("Limpiar consulta y captura")
+                .clicked()
+            {
                 let pinned = self.pinned;
                 *self = Self {
                     pinned,
+                    port: self.port,
+                    model: self.model.clone(),
+                    models: self.models.clone(),
                     ..Default::default()
                 };
             }
         });
-        ui.separator();
         ui.horizontal_wrapped(|ui| {
-            ui.selectable_value(&mut self.practice, false, "Asistente");
-            ui.selectable_value(&mut self.practice, true, "Práctica sin conexión");
+            if tab(ui, "Asistente", !self.practice) {
+                self.practice = false;
+            }
+            if tab(ui, "Práctica sin conexión", self.practice) {
+                self.practice = true;
+            }
         });
         ui.add_space(10.);
         if self.practice {
@@ -310,7 +494,14 @@ impl App {
             });
         }
         if !self.status.is_empty() {
-            ui.colored_label(ui.visuals().error_fg_color, &self.status);
+            ui.colored_label(
+                if self.status.starts_with("Se detectaron") {
+                    BLUE
+                } else {
+                    ui.visuals().error_fg_color
+                },
+                &self.status,
+            );
         }
         if let Some(a) = self.answer.as_mut() {
             ui.separator();
@@ -367,7 +558,7 @@ impl eframe::App for App {
 fn main() -> eframe::Result {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_inner_size([540., 615.])
+            .with_inner_size([550., 650.])
             .with_min_inner_size([365., 360.]),
         ..Default::default()
     };
@@ -375,16 +566,36 @@ fn main() -> eframe::Result {
         "OpenSkydive",
         options,
         Box::new(|cc| {
+            cc.egui_ctx.set_theme(egui::Theme::Dark);
             cc.egui_ctx.style_mut(|s| {
+                s.visuals.panel_fill = BG;
+                s.visuals.window_fill = SURFACE;
+                s.visuals.extreme_bg_color = SURFACE;
+                s.visuals.override_text_color = Some(INK);
+
+                for w in [
+                    &mut s.visuals.widgets.inactive,
+                    &mut s.visuals.widgets.hovered,
+                    &mut s.visuals.widgets.active,
+                ] {
+                    w.corner_radius = egui::CornerRadius::same(9);
+                    w.bg_stroke = egui::Stroke::new(1_f32, LINE);
+                    w.weak_bg_fill = LINE;
+                    w.fg_stroke.color = INK;
+                }
+                s.visuals.widgets.hovered.weak_bg_fill = Color32::from_rgb(64, 91, 117);
+                s.visuals.widgets.hovered.bg_stroke = egui::Stroke::new(1_f32, BLUE);
+                s.visuals.widgets.noninteractive.bg_stroke = egui::Stroke::new(1_f32, LINE);
+
                 for (style, font) in &mut s.text_styles {
                     font.size = match style {
                         egui::TextStyle::Small => 13.,
-                        egui::TextStyle::Heading => 20.,
+                        egui::TextStyle::Heading => 18.,
                         _ => 16.,
                     };
                 }
                 s.spacing.interact_size.y = 30.;
-                s.visuals.selection.bg_fill = BLUE;
+                s.visuals.selection.bg_fill = Color32::from_rgb(24, 99, 106);
             });
             Ok(Box::<App>::default())
         }),

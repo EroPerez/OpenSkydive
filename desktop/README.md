@@ -15,10 +15,10 @@ En Linux necesitas una sesión X11 o Wayland y OpenGL. El botón Capturar usa el
 ## Usar un modelo local
 
 1. Inicia un servidor de inferencia local con API compatible con OpenAI y un modelo descargado. La aplicación no instala modelos. Para probar la interfaz sin servidor, selecciona **Práctica sin conexión**.
-2. Ajusta el puerto con doble clic o arrastrando el número. Prueba 11434 para Ollama, 1234 para LM Studio u 8080 para llama.cpp según la configuración del servidor.
-3. Pulsa **Detectar modelos** o escribe el identificador exacto. Puedes definir OPENSKYDIVE_PORT y OPENSKYDIVE_MODEL antes de arrancar para cambiar los valores iniciales.
-4. Escribe la pregunta. Para consultas visuales, usa un modelo con visión y revisa la captura antes de pulsar **Enviar**. El círculo indica una posición sugerida sobre la vista previa. Verifica el resultado y realiza tú la acción. Cada consulta es independiente.
-5. Puedes editar y copiar un borrador. **Borrar sesión** limpia el panel. No cancela una solicitud ya enviada ni borra el portapapeles o los registros del servidor.
+2. Abre **Configurar servidor** y ajusta el puerto con doble clic o arrastrando el número. Prueba 11434 para Ollama, 1234 para LM Studio u 8080 para llama.cpp según la configuración del servidor.
+3. Pulsa **Detectar** o escribe el identificador exacto. Puedes definir OPENSKYDIVE_PORT y OPENSKYDIVE_MODEL antes de arrancar para cambiar los valores iniciales.
+4. Escribe la pregunta. Para consultas visuales, usa un modelo con visión y revisa la captura antes de pulsar **Enviar** (Ctrl o Cmd + Enter). El círculo indica una posición sugerida sobre la vista previa. Verifica el resultado y realiza tú la acción. Cada consulta es independiente.
+5. Puedes editar y copiar un borrador. **Nueva sesión** limpia el panel y conserva el modelo y el puerto. No cancela una solicitud ya enviada ni borra el portapapeles o los registros del servidor.
 
 El cliente consulta GET /v1/models y POST /v1/chat/completions por HTTP exclusivamente en 127.0.0.1, sin proxy, redirecciones ni clave. Elige un servidor de confianza con inferencia local y sin reenvío a la nube. El cliente no controla el destino posterior de los datos. El modelo debe seguir la instrucción de devolver JSON con el campo reply y los campos opcionales mark (x e y de 0 a 1000) y draft.
 
