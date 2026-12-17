@@ -32,6 +32,9 @@ pub struct Tools {
     pub checkpoint: usize,
     pub limit: usize,
     pub verify: bool,
+    pub history: Vec<String>,
+    pub awaiting_check: bool,
+    pub goal: String,
     pub draft_path: String,
     pub result: String,
 }
@@ -117,6 +120,7 @@ impl App {
                     self.practice = false;
                     self.tools.action = None;
                     self.tools.target = None;
+                    self.tools.awaiting_check = false;
                     self.preview = None;
                     self.tools.point = None;
                     let exclude = self.tools.exclude.clone();
@@ -170,12 +174,28 @@ impl App {
                     _ => None,
                 };
                 let target = p.target.clone();
+                let attempted = match &p.action {
+                    Action::Click(x, y) => format!("Click at {x},{y}"),
+                    Action::Point(_, _) => "Point".into(),
+                    Action::Scroll(n) => format!("Scroll {n}"),
+                    Action::Insert(_) => "Insert text".into(),
+                };
                 match control::perform(p, &self.tools.exclude) {
                     Ok(()) => {
                         if let Some((x, y)) = point {
                             self.tools.overlay = Some((x, y, Instant::now()));
                             self.status = "Punto señalado.".into();
                         } else if self.tools.verify {
+                            let previous = self
+                                .answer
+                                .as_ref()
+                                .map(|a| a.reply.as_str())
+                                .unwrap_or_default();
+                            self.tools.history.push(format!(
+                                "{} / expected: {}",
+                                attempted,
+                                previous.chars().take(400).collect::<String>()
+                            ));
                             let exclude = self.tools.exclude.clone();
                             self.run(ctx,move||{
  std::thread::sleep(Duration::from_millis(450));
@@ -193,6 +213,7 @@ impl App {
                     Err(e) => self.status = e,
                 }
                 self.tools.target = None;
+                self.tools.awaiting_check = false;
             }
         }
     }
@@ -306,6 +327,7 @@ impl App {
             .changed()
         {
             self.tools.target = None;
+            self.tools.awaiting_check = false;
             self.preview = None;
             self.pending = None;
             self.answer = None;
@@ -451,6 +473,46 @@ impl App {
         }
         if !self.tools.enabled {
             return;
+        }
+        if let Some(a) = self.answer.as_ref() {
+            ui.colored_label(BLUE, &a.reply);
+            if let Some(action) = a.action {
+                ui.label(format!("Propuesta · {}", action.label()));
+            }
+        }
+        if self.tools.verify && !self.tools.goal.is_empty() {
+            ui.label(format!(
+                "Pasos ejecutados: {} / 12",
+                self.tools.history.len()
+            ));
+            if self.tools.history.len() >= 12 {
+                ui.label("Límite alcanzado. Envía una nueva consulta para continuar.");
+                return;
+            }
+            if self.tools.awaiting_check && self.tools.calls < self.tools.limit {
+                if ui
+                    .button("Verificar y proponer el siguiente paso")
+                    .clicked()
+                {
+                    let prompt = format!(
+                        "Verification request. Goal: {}. History: {}. Verify the last expected change in this new image. If verified, give the next step or done. Preferences: {}",
+                        self.tools.goal,
+                        self.tools.history.join("; "),
+                        self.tools.instructions
+                    );
+                    let photo = self.preview.as_ref().map(|p| p.1.clone());
+                    let model = self.model.clone();
+                    let port = self.port;
+                    self.tools.calls += 1;
+                    self.tools.awaiting_check = false;
+                    self.run(ui.ctx(), move || {
+                        assistant::ask(port, model, prompt, photo)
+                            .and_then(assistant::checked)
+                            .map(Update::Guide)
+                    });
+                    return;
+                }
+            }
         }
         ui.label("Marca un punto en la vista previa. Elige una acción y vuelve a esa ventana. Ctrl + Mayús + P cancela.");
         let mut next = None;

@@ -56,3 +56,7 @@ Los atajos y el control en Linux requieren X11. En Wayland usa los botones de di
 5. Puedes activar la recaptura opcional para comparar la imagen después de actuar. Una diferencia visual no acredita el éxito. Comprueba el resultado. No hay reintentos automáticos.
 
 La práctica incluye gráfico, apariencia y correo. Puedes pasar un borrador a ese editor y guardarlo como archivo .eml sin enviarlo. Las aplicaciones abiertas desde el panel conservan su propia configuración de red. El asistente no envía correo ni ejecuta órdenes de shell recibidas del modelo.
+
+## Tareas de varios pasos
+
+Activa Permitir control y la recaptura opcional. Captura la ventana activa, envía tu objetivo y revisa la sugerencia. Confirma la acción deseada y vuelve a la ventana. Si cambia la imagen, pulsa **Verificar y proponer el siguiente paso** para que el modelo local examine la nueva captura. Si no confirma el cambio, se detiene la propuesta. Hay un máximo de doce pasos por objetivo y un límite configurable de consultas. Cada acción requiere una confirmación humana. Una nueva consulta inicia otro objetivo y admite una corrección sobre la petición anterior.

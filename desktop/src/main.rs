@@ -183,6 +183,10 @@ impl App {
         self.pending = None;
         let result = match result {
             Ok(Update::Checked(t, p)) => {
+                self.tools.awaiting_check = self
+                    .preview
+                    .as_ref()
+                    .is_some_and(|(_, data)| *data != p.jpeg);
                 self.status = if self
                     .preview
                     .as_ref()
@@ -504,6 +508,12 @@ impl App {
                                 );
                             }
                             self.tools.previous = self.question.clone();
+                            self.tools.goal = prompt.clone();
+                            self.tools.history.clear();
+                            self.tools.awaiting_check = false;
+                            if self.tools.enabled && self.tools.target.is_some() {
+                                prompt = format!("Supervised desktop task. {prompt}");
+                            }
                             if !self.tools.instructions.is_empty() {
                                 prompt = format!("{}\n{}", self.tools.instructions, prompt);
                             }
@@ -612,8 +622,16 @@ impl App {
         }
         if let Some(a) = self.answer.as_mut() {
             ui.separator();
-            ui.heading("Siguiente paso");
-            ui.label(&a.reply);
+            if !self.tools.enabled
+                || self.tools.target.is_none()
+                || self
+                    .tools
+                    .captured
+                    .is_none_or(|t| t.elapsed().as_secs() > 90)
+            {
+                ui.heading("Siguiente paso");
+                ui.label(&a.reply);
+            }
             if let Some(t) = &mut a.draft {
                 ui.label("Borrador editable");
                 ui.text_edit_multiline(t);
