@@ -1,4 +1,5 @@
 # OpenSkydive · An open-source alternative to OpenAI Skydive
+[Portable preview for Linux and other desktop browsers](portable/README.md) · Spanish interface
 
 **English** · [简体中文](readme/README.zh-CN.md) · [繁體中文](readme/README.zh-TW.md) · [日本語](readme/README.ja.md) · [한국어](readme/README.ko.md)<br>
 [Deutsch](readme/README.de.md) · [Français](readme/README.fr.md) · [Español](readme/README.es.md) · [Português (Brasil)](readme/README.pt-BR.md) · [Italiano](readme/README.it.md) · [Nederlands](readme/README.nl.md)<br>
