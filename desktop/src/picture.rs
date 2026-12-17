@@ -5,7 +5,7 @@ pub struct Picture {
     pub pixels: eframe::egui::ColorImage,
     pub jpeg: Vec<u8>,
 }
-fn prepare(image: DynamicImage) -> Result<Picture, String> {
+pub fn prepare(image: DynamicImage) -> Result<Picture, String> {
     let mut rgb = image.thumbnail(1800, 1800).to_rgb8();
     // Composite transparent pixels over white, so hidden RGB is never sent.
     if image.color().has_alpha() {

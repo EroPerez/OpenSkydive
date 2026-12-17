@@ -20,12 +20,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: rustup default stable
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev
       - run: cargo test --locked
       - run: cargo build --locked --release
+      - run: python3 package.py
       - uses: actions/upload-artifact@v4
         with:
           name: openskydive-${{ matrix.os }}
-          path: |
-            desktop/target/release/openskydive
-            desktop/target/release/openskydive.exe
+          path: desktop/target/package/
           if-no-files-found: error

@@ -1,17 +1,25 @@
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 mod assistant;
+mod control;
+mod keys;
 mod picture;
+mod tools;
+mod voice;
 use assistant::{Answer, Mark};
 use eframe::egui::{self, Color32, RichText, Vec2};
 use std::sync::mpsc::{self, Receiver};
 
 enum Update {
+    Window(control::Target, picture::Picture),
+    Checked(control::Target, picture::Picture),
+    Voice(String),
     Models(Vec<String>),
     Image(picture::Picture),
     Guide(Answer),
 }
 type Task = Result<Update, String>;
 struct App {
+    tools: tools::Tools,
     port: u16,
     models: Vec<String>,
     model: String,
@@ -28,6 +36,12 @@ struct App {
 impl Default for App {
     fn default() -> Self {
         Self {
+            tools: tools::Tools {
+                delay: 4,
+                checkpoint: 10,
+                limit: 10,
+                ..Default::default()
+            },
             port: std::env::var("OPENSKYDIVE_PORT")
                 .ok()
                 .and_then(|s| s.parse().ok())
@@ -167,7 +181,45 @@ impl App {
             Err(_) => Err("La tarea se interrumpió.".into()),
         };
         self.pending = None;
+        let result = match result {
+            Ok(Update::Checked(t, p)) => {
+                self.status = if self
+                    .preview
+                    .as_ref()
+                    .is_some_and(|(_, data)| *data == p.jpeg)
+                {
+                    "No se detectó cambio visual. Revisa antes de repetir."
+                } else {
+                    "Cambio visual detectado. Comprueba el resultado."
+                }
+                .into();
+                self.tools.point = None;
+                Ok(Update::Window(t, p))
+            }
+            other => other,
+        };
         match result {
+            Ok(Update::Checked(..)) => unreachable!(),
+            Ok(Update::Voice(text)) => {
+                if self.tools.commands {
+                    self.question.clear();
+                }
+                if !self.question.is_empty() {
+                    self.question.push(' ');
+                }
+                self.question.push_str(&text);
+                self.question = self.question.chars().take(4000).collect();
+            }
+            Ok(Update::Window(t, p)) => {
+                self.tools.target = Some(t);
+                self.tools.captured = Some(std::time::Instant::now());
+                self.preview = Some((
+                    ctx.load_texture("window", p.pixels, Default::default()),
+                    p.jpeg,
+                ));
+                ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
+                ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
+            }
             Ok(Update::Image(p)) => {
                 self.preview = Some((
                     ctx.load_texture("preview", p.pixels, Default::default()),
@@ -179,7 +231,10 @@ impl App {
                 self.models = list;
                 self.status = format!("Se detectaron {} modelos.", self.models.len());
             }
-            Ok(Update::Guide(a)) => self.answer = Some(a),
+            Ok(Update::Guide(a)) => {
+                self.tools.text = a.draft.clone().unwrap_or_default();
+                self.answer = Some(a)
+            }
             Err(e) => self.status = e,
         }
     }
@@ -188,6 +243,8 @@ impl App {
         ctx: &egui::Context,
         f: impl FnOnce() -> Result<picture::Picture, String> + Send + 'static,
     ) {
+        self.tools.target = None;
+        self.tools.point = None;
         self.preview = None;
         self.run(ctx, move || f().map(Update::Image));
     }
@@ -271,92 +328,126 @@ impl App {
     fn controls(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
 
-        card().show(ui, |ui| {
-            ui.set_width(ui.available_width());
-            if self.preview.is_none() {
-                landscape(ui);
-            }
-            ui.heading("Contexto visual");
-            ui.label(
-                RichText::new("Arrastra una imagen o añade una captura.")
-                    .size(14.)
-                    .color(MUTED),
-            );
-            ui.horizontal_wrapped(|ui| {
-                if ui.button("Capturar").clicked() {
-                    self.load(&ctx, picture::capture);
+        if !self.tools.compact || self.preview.is_some() {
+            card().show(ui, |ui| {
+                ui.set_width(ui.available_width());
+                if self.preview.is_none() {
+                    landscape(ui);
                 }
-                if ui.button("Pegar imagen").clicked() {
-                    self.load(&ctx, picture::paste);
-                }
-                if self.preview.is_some() && ui.button("Quitar imagen").clicked() {
-                    self.preview = None;
-                    self.answer = None;
-                }
-            });
-            if let Some((texture, _)) = &self.preview {
-                let size = texture.size_vec2();
-                let scale = (ui.available_width() / size.x).min(310. / size.y).min(1.);
-                let r = ui.image((texture.id(), size * scale)).rect;
-                if let Some(Mark { x, y }) = self.answer.as_ref().and_then(|a| a.mark.as_ref()) {
-                    ring(
-                        ui,
-                        r.min + Vec2::new(r.width() * x / 1000., r.height() * y / 1000.),
-                    );
-                }
-            }
-        });
-        ui.add_space(4.);
-        ui.horizontal_wrapped(|ui| {
-            ui.heading("Modelo local");
-            ui.label(
-                RichText::new(format!("127.0.0.1:{}", self.port))
-                    .monospace()
-                    .size(13.)
-                    .color(MUTED),
-            );
-        });
-        egui::CollapsingHeader::new("Configurar servidor").show(ui, |ui| {
-            ui.horizontal_wrapped(|ui| {
-                if ui
-                    .add(
-                        egui::DragValue::new(&mut self.port)
-                            .range(1..=65535)
-                            .prefix("Puerto "),
-                    )
-                    .changed()
-                {
-                    self.model.clear();
-                    self.models.clear();
-                }
-            });
-            ui.small("Ollama 11434    ·    LM Studio 1234    ·    llama.cpp 8080");
-        });
-        ui.horizontal(|ui| {
-            let width = (ui.available_width() - 108.).max(90.);
-            ui.add(
-                egui::TextEdit::singleline(&mut self.model)
-                    .hint_text(RichText::new("Nombre del modelo").color(MUTED))
-                    .margin(egui::Margin::symmetric(10, 9))
-                    .desired_width(width - 20.),
-            );
-            if ui
-                .button("Detectar")
-                .on_hover_text("Buscar modelos en el servidor local")
-                .clicked()
-            {
-                let port = self.port;
-                self.run(&ctx, move || assistant::models(port).map(Update::Models));
-            }
-        });
-        if !self.models.is_empty() {
-            egui::ComboBox::from_id_salt("models")
-                .selected_text(&self.model)
-                .show_ui(ui, |ui| {
-                    for id in &self.models {
-                        ui.selectable_value(&mut self.model, id.clone(), id);
+                ui.heading("Contexto visual");
+                ui.label(
+                    RichText::new("Arrastra una imagen o añade una captura.")
+                        .size(14.)
+                        .color(MUTED),
+                );
+                ui.horizontal_wrapped(|ui| {
+                    if ui.button("Capturar").clicked() {
+                        self.load(&ctx, picture::capture);
+                    }
+                    if ui.button("Pegar imagen").clicked() {
+                        self.load(&ctx, picture::paste);
+                    }
+                    if self.preview.is_some() && ui.button("Quitar imagen").clicked() {
+                        self.tools.target = None;
+                        self.tools.point = None;
+                        self.preview = None;
+                        self.answer = None;
                     }
                 });
+                if let Some((texture, _)) = &self.preview {
+                    let size = texture.size_vec2();
+                    let scale = (ui.available_width() / size.x).min(310. / size.y).min(1.);
+                    let resp = ui.add(
+                        egui::Image::new((texture.id(), size * scale)).sense(egui::Sense::click()),
+                    );
+                    let r = resp.rect;
+                    if self.tools.target.is_some() && self.tools.enabled && resp.clicked() {
+                        if let Some(q) = resp.interact_pointer_pos() {
+                            self.tools.point = Some(Mark {
+                                x: (q.x - r.left()) / r.width() * 1000.,
+                                y: (q.y - r.top()) / r.height() * 1000.,
+                            });
+                        }
+                    }
+                    if let Some(Mark { x, y }) = self
+                        .tools
+                        .point
+                        .as_ref()
+                        .or_else(|| self.answer.as_ref().and_then(|a| a.mark.as_ref()))
+                    {
+                        ring(
+                            ui,
+                            r.min + Vec2::new(r.width() * x / 1000., r.height() * y / 1000.),
+                        );
+                    }
+                }
+            });
+        }
+        self.actions(ui);
+        if !self.tools.compact || self.model.is_empty() {
+            ui.add_space(4.);
+            ui.horizontal_wrapped(|ui| {
+                ui.heading("Modelo local");
+                ui.label(
+                    RichText::new(format!("127.0.0.1:{}", self.port))
+                        .monospace()
+                        .size(13.)
+                        .color(MUTED),
+                );
+            });
+            egui::CollapsingHeader::new("Configurar servidor").show(ui, |ui| {
+                ui.horizontal_wrapped(|ui| {
+                    if ui
+                        .add(
+                            egui::DragValue::new(&mut self.port)
+                                .range(1..=65535)
+                                .prefix("Puerto "),
+                        )
+                        .changed()
+                    {
+                        self.model.clear();
+                        self.models.clear();
+                    }
+                });
+                ui.small("Ollama 11434    ·    LM Studio 1234    ·    llama.cpp 8080");
+            });
+            ui.horizontal(|ui| {
+                let width = (ui.available_width() - 108.).max(90.);
+                ui.add(
+                    egui::TextEdit::singleline(&mut self.model)
+                        .hint_text(RichText::new("Nombre del modelo").color(MUTED))
+                        .margin(egui::Margin::symmetric(10, 9))
+                        .desired_width(width - 20.),
+                );
+                if ui
+                    .button("Detectar")
+                    .on_hover_text("Buscar modelos en el servidor local")
+                    .clicked()
+                {
+                    let port = self.port;
+                    self.run(&ctx, move || assistant::models(port).map(Update::Models));
+                }
+            });
+            if !self.models.is_empty() {
+                egui::ComboBox::from_id_salt("models")
+                    .selected_text(&self.model)
+                    .show_ui(ui, |ui| {
+                        for id in &self.models {
+                            ui.selectable_value(&mut self.model, id.clone(), id);
+                        }
+                    });
+            }
+        }
+        self.command(ui);
+        if self.tools.calls >= self.tools.limit {
+            ui.label(format!("Has realizado {} consultas.", self.tools.calls));
+            if ui
+                .button(format!("Permitir otras {}", self.tools.checkpoint))
+                .clicked()
+            {
+                self.tools.limit += self.tools.checkpoint;
+            }
+            return;
         }
         ui.add_space(6.);
         card().show(ui, |ui| {
@@ -403,10 +494,23 @@ impl App {
                         {
                             self.status = "Completa el modelo y la pregunta.".into();
                         } else {
+                            self.tools.point = None;
+                            self.tools.calls += 1;
+                            let mut prompt = self.question.clone();
+                            if !self.tools.previous.is_empty() {
+                                prompt = format!(
+                                    "Previous request: {}. Correction: {}",
+                                    self.tools.previous, prompt
+                                );
+                            }
+                            self.tools.previous = self.question.clone();
+                            if !self.tools.instructions.is_empty() {
+                                prompt = format!("{}\n{}", self.tools.instructions, prompt);
+                            }
                             let (port, model, q, photo) = (
                                 self.port,
                                 self.model.clone(),
-                                self.question.clone(),
+                                prompt,
                                 self.preview.as_ref().map(|p| p.1.clone()),
                             );
                             self.run(&ctx, move || {
@@ -456,14 +560,7 @@ impl App {
                 .on_hover_text("Limpiar consulta y captura")
                 .clicked()
             {
-                let pinned = self.pinned;
-                *self = Self {
-                    pinned,
-                    port: self.port,
-                    model: self.model.clone(),
-                    models: self.models.clone(),
-                    ..Default::default()
-                };
+                self.reset_session();
             }
         });
         ui.horizontal_wrapped(|ui| {
@@ -475,18 +572,28 @@ impl App {
             }
         });
         ui.add_space(10.);
-        if self.practice {
-            self.chart(ui);
+        self.toolbar(ui);
+        if self.tools.action.is_some() {
             return;
         }
-        if self.pending.is_none() {
+        if self.tools.paused {
+            ui.label("En pausa · Reanuda para continuar.");
+            return;
+        }
+        if self.practice {
+            self.practice_panel(ui);
+            return;
+        }
+        if self.pending.is_none() && self.tools.mic.is_none() {
             if let Some(path) =
                 ctx.input(|i| i.raw.dropped_files.first().and_then(|f| f.path.clone()))
             {
                 self.load(&ctx, move || picture::open(&path));
             }
         }
-        ui.add_enabled_ui(self.pending.is_none(), |ui| self.controls(ui));
+        ui.add_enabled_ui(self.pending.is_none() && self.tools.mic.is_none(), |ui| {
+            self.controls(ui)
+        });
         if self.pending.is_some() {
             ui.horizontal(|ui| {
                 ui.spinner();
@@ -510,6 +617,11 @@ impl App {
             if let Some(t) = &mut a.draft {
                 ui.label("Borrador editable");
                 ui.text_edit_multiline(t);
+                if ui.button("Editar como correo").clicked() {
+                    self.tools.body = t.clone();
+                    self.tools.practice_tab = 2;
+                    self.practice = true;
+                }
                 if ui.button("Copiar borrador").clicked() {
                     ctx.copy_text(t.clone());
                 }
@@ -518,7 +630,11 @@ impl App {
     }
 }
 impl eframe::App for App {
+    fn clear_color(&self, _: &egui::Visuals) -> [f32; 4] {
+        [0.; 4]
+    }
     fn update(&mut self, ctx: &egui::Context, _: &mut eframe::Frame) {
+        self.tick(ctx);
         self.poll(ctx);
         if std::env::args_os().nth(1).as_deref() == Some(std::ffi::OsStr::new("--screenshot")) {
             if let Some(path) = std::env::args_os().nth(2) {
@@ -558,7 +674,7 @@ impl eframe::App for App {
 fn main() -> eframe::Result {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_inner_size([550., 650.])
+            .with_inner_size([550., 740.])
             .with_min_inner_size([365., 360.]),
         ..Default::default()
     };
@@ -597,7 +713,9 @@ fn main() -> eframe::Result {
                 s.spacing.interact_size.y = 30.;
                 s.visuals.selection.bg_fill = Color32::from_rgb(24, 99, 106);
             });
-            Ok(Box::<App>::default())
+            let mut app = Box::<App>::default();
+            app.tools.keys = keys::Keys::start(&cc.egui_ctx);
+            Ok(app)
         }),
     )
 }
