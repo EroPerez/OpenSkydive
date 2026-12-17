@@ -3,8 +3,11 @@ mod assistant;
 mod control;
 mod keys;
 mod picture;
+mod pilot;
 mod tools;
 mod voice;
+#[cfg(target_os = "linux")]
+mod wayland;
 use assistant::{Answer, Mark};
 use eframe::egui::{self, Color32, RichText, Vec2};
 use std::sync::mpsc::{self, Receiver};
@@ -583,6 +586,30 @@ impl App {
         });
         ui.add_space(10.);
         self.toolbar(ui);
+        #[cfg(target_os = "linux")]
+        if self.tools.action.is_none() {
+            if !self.tools.pilot.running && !self.tools.paused {
+                self.tools
+                    .portal
+                    .panel(ui, self.tools.enabled, self.tools.delay);
+                if self.tools.portal.busy() {
+                    return;
+                }
+            }
+            if !self.tools.portal.sharing() {
+                self.auto_panel(ui);
+            }
+            if self.tools.pilot.running {
+                return;
+            }
+        }
+        #[cfg(not(target_os = "linux"))]
+        if self.tools.action.is_none() {
+            self.auto_panel(ui);
+            if self.tools.pilot.running {
+                return;
+            }
+        }
         if self.tools.action.is_some() {
             return;
         }

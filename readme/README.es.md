@@ -1,4 +1,6 @@
-# OpenSkydive · Una alternativa de código abierto a OpenAI Skydive para Mac
+# OpenSkydive · Una alternativa de código abierto a OpenAI Skydive
+
+[Edición de escritorio local para Linux, Windows y macOS](../desktop/README.md) · [Control autónomo y Wayland](../desktop/README.md#control-autónomo-local)
 
 [English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
 [Deutsch](README.de.md) · [Français](README.fr.md) · **Español** · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md)<br>

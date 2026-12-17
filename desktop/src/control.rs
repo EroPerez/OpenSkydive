@@ -75,7 +75,8 @@ impl Target {
 pub fn supported() -> bool {
     !cfg!(target_os = "linux")
         || (std::env::var_os("DISPLAY").is_some()
-            && std::env::var("XDG_SESSION_TYPE").as_deref() != Ok("wayland"))
+            && std::env::var("XDG_SESSION_TYPE").as_deref() != Ok("wayland")
+            && std::env::var_os("WAYLAND_DISPLAY").is_none())
 }
 
 #[cfg(target_os = "linux")]

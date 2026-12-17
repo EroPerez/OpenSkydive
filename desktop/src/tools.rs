@@ -5,6 +5,9 @@ use std::time::{Duration, Instant};
 
 #[derive(Default)]
 pub struct Tools {
+    #[cfg(target_os = "linux")]
+    pub portal: crate::wayland::Portal,
+    pub pilot: crate::pilot::Pilot,
     pub keys: Option<keys::Keys>,
     pub mic: Option<voice::Mic>,
     pub target: Option<control::Target>,
@@ -58,6 +61,11 @@ impl App {
         }
     }
     fn pause(&mut self) {
+        #[cfg(target_os = "linux")]
+        self.tools.portal.stop();
+        if self.tools.pilot.running {
+            self.tools.pilot.pause();
+        }
         self.pending = None;
         self.tools.action = None;
         self.tools.mic = None;
@@ -66,7 +74,11 @@ impl App {
         self.tools.overlay = None;
         self.status = "En pausa. Las acciones pendientes se descartaron.".into();
     }
-    fn resume(&mut self) {
+    pub(crate) fn resume(&mut self) {
+        if self.tools.pilot.running {
+            self.tools.pilot.resume(self.tools.delay);
+            self.tools.pilot.report = "Vuelve a la ventana original.".into();
+        }
         self.tools.paused = false;
         self.status.clear();
     }
@@ -75,6 +87,7 @@ impl App {
         ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
     }
     pub fn tick(&mut self, ctx: &egui::Context) {
+        self.tools.pilot.poll(&mut self.tools.calls);
         if ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
             if self
                 .tools
@@ -87,14 +100,21 @@ impl App {
                 self.tools.last_escape = Some(Instant::now());
             }
         }
-        for (code, down) in self
+        let events = self
             .tools
             .keys
             .as_ref()
             .map(|k| k.events())
-            .unwrap_or_default()
-        {
+            .unwrap_or_default();
+        #[cfg(target_os = "linux")]
+        let events = events.into_iter().chain(self.tools.portal.events(ctx));
+        for (code, down) in events {
             match (code, down) {
+                (c, _) if self.tools.pilot.running && c != Code::KeyP => continue,
+                #[cfg(target_os = "linux")]
+                (c, _) if self.tools.portal.busy() && c != Code::KeyP => {
+                    continue;
+                }
                 (Code::KeyJ, true) => Self::focus(ctx),
                 (Code::KeyP, true) => {
                     if self.tools.paused {
@@ -125,7 +145,11 @@ impl App {
                     self.tools.point = None;
                     let exclude = self.tools.exclude.clone();
                     self.run(ctx, move || {
-                        control::grab(&exclude).map(|(t, p)| Update::Window(t, p))
+                        if control::supported() {
+                            control::grab(&exclude).map(|(t, p)| Update::Window(t, p))
+                        } else {
+                            picture::capture().map(Update::Image)
+                        }
                     });
                 }
                 _ => {}
@@ -221,6 +245,11 @@ impl App {
         let keys = self.tools.keys.take();
         let tools = Tools {
             keys,
+            #[cfg(target_os = "linux")]
+            portal: {
+                self.tools.portal.stop();
+                std::mem::take(&mut self.tools.portal)
+            },
             exclude: self.tools.exclude.clone(),
             instructions: self.tools.instructions.clone(),
             delay: self.tools.delay,
@@ -240,6 +269,16 @@ impl App {
         };
     }
     pub fn toolbar(&mut self, ui: &mut egui::Ui) {
+        if self.tools.pilot.running {
+            if self.tools.paused {
+                if ui.button("Reanudar").clicked() {
+                    self.resume()
+                }
+            } else if ui.button("Pausa").clicked() {
+                self.pause()
+            }
+            return;
+        }
         let ctx = ui.ctx().clone();
         if let Some(p) = &self.tools.action {
             ui.colored_label(
@@ -314,7 +353,7 @@ impl App {
                 ui.label(format!("Atajos ocupados: {:?}", keys.conflicts));
             }
         } else {
-            ui.label("Atajos globales no disponibles. En Linux se requiere X11.");
+            ui.label("Solicita los atajos al portal de Wayland si está disponible.");
         }
         ui.checkbox(
             &mut self.tools.commands,

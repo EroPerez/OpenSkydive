@@ -85,7 +85,7 @@ fn payload(model: &str, question: &str, jpeg: Option<&[u8]>) -> Value {
  {"role":"user","content":parts}]})
 }
 
-fn local_client() -> Result<reqwest::blocking::Client, String> {
+pub(crate) fn local_client() -> Result<reqwest::blocking::Client, String> {
     reqwest::blocking::Client::builder()
         .no_proxy()
         .connect_timeout(Duration::from_secs(3))
@@ -94,7 +94,7 @@ fn local_client() -> Result<reqwest::blocking::Client, String> {
         .build()
         .map_err(|_| "No se pudo iniciar el cliente local.".into())
 }
-fn validate(model: &str) -> Result<(), String> {
+pub(crate) fn validate(model: &str) -> Result<(), String> {
     let name = model.trim().to_ascii_lowercase();
     if name.is_empty() || name.contains("cloud") || name.contains("://") {
         return Err("Selecciona un modelo local descargado.".into());
